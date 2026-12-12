@@ -300,7 +300,7 @@ async function prepare(slug: string, at: Next, c: Campaign, a: Row, change?: str
     for (let attempt = 1; ; attempt++) {
       const v = await ask("Fact checker", 
         z.object({ passes: z.boolean(), problems: z.string().describe("What was unsupported, in one sentence under 25 words. Empty if it passes"), corrected: def.schema }),
-        `${tag("brief", brief(c))}\n\n${tag("facts", c.Facts)}\n\n${tag("sources", c.Sources.map((s) => ({ url: s.url, snippet: s.snippet })))}\n\n${tag("draft", draft)}\n\nCheck the draft. It passes only if every claim about the business is supported by the facts or brief, every outside statistic is supported by a listed source, there are no invented testimonials or personal stories, and any offer it mentions comes with the conditions a customer needs to know, such as a card being required for a trial. {{link}} is a placeholder and is correct. Opinions, questions and general advice are fine. If it fails, return a corrected version that changes only what is unsupported. If it passes, return the draft unchanged.`,
+        `${tag("brief", brief(c))}\n\n${tag("facts", c.Facts)}\n\n${tag("sources", c.Sources.map((s) => ({ url: s.url, snippet: s.snippet })))}\n\n${tag("draft", draft)}\n\nCheck the draft. It passes only if every claim about the business is supported by the facts or brief, every outside statistic is supported by a listed source, and there are no invented testimonials or personal stories. {{link}} is a placeholder and is correct. Opinions, questions and general advice are fine. If it fails, return a corrected version that changes only what is unsupported. If it passes, return the draft unchanged.`,
       );
       if (v.passes) {
         check ||= "All claims match your website";
