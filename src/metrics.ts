@@ -156,6 +156,15 @@ export async function pullBusiness(slug: string, newWeek = false) {
   });
 }
 
+/** Keep how the business stood when a week was reviewed. Later pulls redraw Business, but not this. */
+export function saveGrowth(c: Campaign, week: number) {
+  c.Growth = c.Growth.filter((g) => g.week !== week);
+  for (const [metric] of BUSINESS) {
+    const [previous, last] = [undefined, undefined, ...c.Business.filter((b) => b.metric === metric)].slice(-2);
+    c.Growth.push({ week, metric, value: last?.value ?? "", previous: previous?.value ?? "", note: last?.note ?? "not connected" });
+  }
+}
+
 /** Follower counts from Muse, one a week: a newer count within the same week replaces the older one. */
 export function addFollowers(c: Campaign, at: string, value: number) {
   const time = Date.parse(at);

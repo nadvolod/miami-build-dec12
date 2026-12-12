@@ -2,11 +2,11 @@ import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { tavily } from "@tavily/core";
 import { z } from "zod";
-import { ACTIONS, actionByName } from "./actions.ts";
+import { ACTIONS, actionByName, isReel } from "./actions.ts";
 import { publish } from "./github.ts";
 import { renderMedia } from "./media.ts";
 import { brandOf, isFont, isHex, lookAtSite, setStyle, styleOf } from "./style.ts";
-import { pullBusiness, pullMetrics } from "./metrics.ts";
+import { pullBusiness, pullMetrics, saveGrowth } from "./metrics.ts";
 import {
   approve, autopilotMayPass, brief, currentWeek, latestStrategy, load, nextStep, update,
   type Campaign, type Next, type Row, type StepName,
@@ -69,7 +69,7 @@ export const log = (slug: string, at: { step: StepName; week: number }, who: str
   update(slug, (c) => void c.Log.push({ time: new Date().toISOString(), step: at.step, week: at.week, who, message }));
 
 const context = (c: Campaign) => {
-  const { autopilot, mode, sheet, ...about } = brief(c);
+  const { autopilot, mode, sheet, sheetSynced, ...about } = brief(c);
   return [
     tag("brief", about), tag("style_guide", styleOf(c)), tag("facts", c.Facts),
     tag("sources", c.Sources.map(({ kind, title, url, date, snippet }) => ({ kind, title, url, date, snippet: String(snippet).slice(0, 600) }))),
@@ -151,7 +151,7 @@ export async function redraw(slug: string) {
   for (const a of c.Actions.filter((x) => x.week === n.week && x.media)) {
     await log(slug, n, "Studio", `Drawing again in your style: ${a.action}`);
     const d = JSON.parse(String(a.data));
-    await renderMedia(slug, String(a.id), d.lines, d.scene, a.action === "Instagram Reel", brandOf(slug, c));
+    await renderMedia(slug, String(a.id), d.lines, d.scene, isReel(a.action, d), brandOf(slug, c));
   }
   // The page uses this to drop the old pictures it has kept.
   await update(slug, (x) => setStyle(x, { drawnAt: new Date().toISOString() }));
@@ -221,6 +221,7 @@ async function strategy(slug: string, at: Next, change?: string) {
 const Planned = z.object({
   title: z.string().describe("Under 9 words"),
   why: z.string().describe("What you will do, under 10 words, starting with a verb"),
+  idea: z.string().describe("The one situation, example or joke it is built on, under 25 words. Each action gets a different one, from a different part of this audience's life"),
   hypothesis: z.string().describe("If we do X, then Y, because Z"),
   inspiredBy: z.string().describe("URL of the trend or source behind it, or 'learning', or empty"),
   target: z.number().int(),
@@ -243,7 +244,7 @@ async function plan(slug: string, at: Next, change?: string) {
         targetSignups: z.number().int(),
         actions: z.object(Object.fromEntries(ACTIONS.map((a) => [a.key, Planned.describe(`${a.name}. Target in ${a.unit}`)])) as Record<string, typeof Planned>),
       }),
-      `${context(c)}\n\n${tag("past_actions", history)}\n\n${tag("past_metrics", c.Metrics)}\n\n${change ? `${tag("current_plan", old.map(({ action, title, why, target }) => ({ action, title, why, target })))}\n\n${tag("owner_change", change)}\n\nRevise the plan to follow the owner's change. Keep the rest.\n\n` : ""}Plan week ${week}: one objective and one entry for each action. ${week > 1 ? "Act on the learnings: repeat what worked with a variation, change what did not, and run one new test." : "There is no baseline yet, so set modest targets for a business starting from zero."} Use a trend marked "use" where it fits naturally. The target is 10 for following people and for commenting on posts.`,
+      `${context(c)}\n\n${tag("past_actions", history)}\n\n${tag("past_metrics", c.Metrics)}\n\n${change ? `${tag("current_plan", old.map(({ action, title, why, target }) => ({ action, title, why, target })))}\n\n${tag("owner_change", change)}\n\nRevise the plan to follow the owner's change. Keep the rest.\n\n` : ""}Plan week ${week}: one objective and one entry for each action. ${week > 1 ? "Act on the learnings: repeat what worked with a variation, change what did not, and run one new test." : "There is no baseline yet, so set modest targets for a business starting from zero."} The Trending Topic Reel must use a trend marked "use", with its url in inspiredBy, or leave inspiredBy empty if there is none. Elsewhere, use one only where it fits naturally. Funny Reel, Value Reel, Trending Topic Reel and Crazy Viral Content are a test of which style this audience watches: give each a different idea, and the same target in week 1 so that they can be compared. The target is 10 for following people and for commenting on posts.`,
     );
     const rows = ACTIONS.map((a) => ({
       id: `w${week}-${a.key}`, week, action: a.name, ...p.actions[a.key], target: a.find ? 10 : p.actions[a.key].target,
@@ -285,7 +286,7 @@ async function prepare(slug: string, at: Next, c: Campaign, a: Row, change?: str
     found = unique(hits.flat()).filter((f) => def.find === "people" || isPost(f.url));
     if (!found.length) throw new Error(`Tavily found nothing for "${def.name}". Try again.`);
   }
-  const base = `${context(c)}\n\n${tag("action", { action: a.action, title: a.title, why: a.why, hypothesis: a.hypothesis, inspiredBy: a.inspiredBy })}${found.length ? `\n\n${tag("found", found)}` : ""}`;
+  const base = `${context(c)}\n\n${tag("action", { action: a.action, title: a.title, why: a.why, idea: a.idea, hypothesis: a.hypothesis, inspiredBy: a.inspiredBy })}\n\n${tag("ideas_other_pieces_use", c.Actions.filter((x) => x.week === a.week && x.id !== a.id && x.idea).map((x) => x.idea))}\n\nBuild it on the idea in <action>, and keep away from the situations, examples and phrases the other pieces use.${found.length ? `\n\n${tag("found", found)}` : ""}`;
   let draft: any = await ask("Creator", def.schema, `${base}\n\n${change ? `${tag("current_version", a.text)}\n\n${tag("owner_change", change)}\n\nRewrite it to follow the owner's change.\n` : ""}${def.brief}`);
 
   let check = "";
@@ -300,7 +301,7 @@ async function prepare(slug: string, at: Next, c: Campaign, a: Row, change?: str
     for (let attempt = 1; ; attempt++) {
       const v = await ask("Fact checker", 
         z.object({ passes: z.boolean(), problems: z.string().describe("What was unsupported, in one sentence under 25 words. Empty if it passes"), corrected: def.schema }),
-        `${tag("brief", brief(c))}\n\n${tag("facts", c.Facts)}\n\n${tag("sources", c.Sources.map((s) => ({ url: s.url, snippet: s.snippet })))}\n\n${tag("draft", draft)}\n\nCheck the draft. It passes only if every claim about the business is supported by the facts or brief, every outside statistic is supported by a listed source, and there are no invented testimonials or personal stories. {{link}} is a placeholder and is correct. Opinions, questions and general advice are fine. If it fails, return a corrected version that changes only what is unsupported. If it passes, return the draft unchanged.`,
+        `${tag("brief", brief(c))}\n\n${tag("facts", c.Facts)}\n\n${tag("sources", c.Sources.map((s) => ({ url: s.url, snippet: s.snippet })))}\n\n${tag("draft", draft)}\n\nCheck the draft. It passes only if every claim about the business is supported by the facts or brief, every outside statistic is supported by a listed source, and there are no invented testimonials or personal stories. Judge what the draft says, not what it leaves out or what a picky reader might infer: it may mention an offer without its conditions, and a figure of speech or a playful scene is not a claim. {{link}} is a placeholder and is correct. Opinions, questions, general advice and jokes that nobody would take as fact are fine. If it fails, return a corrected version that changes only what is unsupported. If it passes, return the draft unchanged.`,
       );
       if (v.passes) {
         check ||= "All claims match your website";
@@ -319,8 +320,8 @@ async function prepare(slug: string, at: Next, c: Campaign, a: Row, change?: str
   draft = JSON.parse(JSON.stringify(draft).replaceAll("{{link}}", link));
   let media: string[] = [];
   if (draft.lines) {
-    await log(slug, at, "Studio", a.action === "Instagram Reel" ? "Rendering the Reel" : "Rendering the slides");
-    media = await renderMedia(slug, String(a.id), draft.lines, draft.scene, a.action === "Instagram Reel", brandOf(slug, await load(slug)));
+    await log(slug, at, "Studio", `Rendering: ${def.name}`);
+    media = await renderMedia(slug, String(a.id), draft.lines, draft.scene, isReel(a.action, draft), brandOf(slug, await load(slug)));
   }
   await update(slug, (x) => {
     const row = x.Actions.find((r) => r.id === a.id);
@@ -359,6 +360,7 @@ async function doWeek(slug: string, at: Next) {
 async function review(slug: string, at: Next) {
   await pullMetrics(slug, at.week, (who, m) => log(slug, at, who, m));
   await pullBusiness(slug, true);
+  await update(slug, (x) => saveGrowth(x, at.week));
   await log(slug, at, "Analyst", "Working out what to keep, test and change");
   const c = await load(slug);
   const card = c.Actions.filter((a) => a.week === at.week).map((a) => ({
@@ -373,7 +375,7 @@ async function review(slug: string, at: Next) {
       whatChanged: z.string().describe("What changed in the strategy and why, under 30 words"),
       strategy: Strategy,
     }),
-    `${context(c)}\n\n${tag("objective", c.Objectives.filter((o) => o.week === at.week))}\n\n${tag("scorecard", card)}\n\n${tag("totals", c.Metrics.filter((m) => m.week === at.week))}\n\n${tag("whole_business_by_week", c.Business)}\n\nReview week ${at.week}. Draw no lesson from an action that was not carried out or has no data. New MRR can be zero while free trials run. Give three or four learnings, with at least one of each type if the data allows, then the updated strategy. Copy every part the numbers do not argue against word for word, and change only what they do.`,
+    `${context(c)}\n\n${tag("objective", c.Objectives.filter((o) => o.week === at.week))}\n\n${tag("scorecard", card)}\n\n${tag("totals", c.Metrics.filter((m) => m.week === at.week))}\n\n${tag("whole_business_by_week", c.Business)}\n\nReview week ${at.week}. Draw no lesson from an action that was not carried out or has no data. Compare the views of Funny Reel, Value Reel, Trending Topic Reel and Crazy Viral Content, and say which style is ahead, or that it is too close to call. New MRR can be zero while free trials run. Give three or four learnings, with at least one of each type if the data allows, then the updated strategy. Copy every part the numbers do not argue against word for word, and change only what they do.`,
   );
   if (!r.learnings.length) throw new Error("The review came back empty. Try again.");
   await update(slug, (x) => {

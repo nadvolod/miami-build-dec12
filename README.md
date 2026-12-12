@@ -21,7 +21,7 @@ You approve the strategy and each week's plan. **Autopilot** skips those approva
 
 | Action | Who finishes it |
 | --- | --- |
-| Instagram Reel, Instagram Post, Follow 10 people, Comment on 10 posts | Meta Muse, from an open GitHub pull request. The app follows it until Muse closes it |
+| Funny Reel, Value Reel, Trending Topic Reel, Crazy Viral Content (a Reel or carousel), Instagram Post, Follow 10 people, Comment on 10 posts | Meta Muse, from an open GitHub pull request. The app follows it until Muse closes it |
 | Blog Post | GitHub Pages, as soon as you approve |
 | Email, Reddit Post | You, with everything prepared |
 
@@ -48,7 +48,7 @@ Open http://localhost:4321. Choose **Demo mode** to see two weeks without waitin
 
 Press **Connect** on a number in the app to link Google Analytics or Stripe. Meta Muse reports Instagram followers and post views in each week's pull request, so there is nothing to connect. Each one is tested before it is saved, and read-only access is enough. The keys stay on this computer, in `.env.local` and `data/`. Anything missing is shown as "Not connected", never as zero.
 
-Press **Connect Google Sheet** to have the app keep a Sheet up to date. The app writes to the Sheet and does not read changes back; to edit what the team uses, edit the Excel file.
+Press **Connect Google Sheet** and paste a link to have the app keep a Sheet up to date. It writes through the Google Sheets connector of your Claude account, so you need [Claude Code](https://claude.com/claude-code) signed in and that connector added. The app does not read changes back; to edit what the team uses, edit the Excel file.
 
 Publishing is set in `.env.local`:
 

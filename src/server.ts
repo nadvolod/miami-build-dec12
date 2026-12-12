@@ -104,7 +104,7 @@ async function api(req: IncomingMessage, res: ServerResponse, [slug, action]: st
     }
     case "sheet":
       free(slug);
-      await connectSheet(slug, text("url"), text("file"));
+      await connectSheet(slug, text("url"));
       break;
     case "style": {
       free(slug);
@@ -220,8 +220,8 @@ async function tick() {
   if (ticking) return;
   ticking = true;
   for (const slug of await list()) {
-    await syncSheet(slug); // also while the team works, so the sheet fills in step by step
     if (busy(slug)) continue;
+    void syncSheet(slug);
     try {
       if (process.env.GITHUB_REPO) await followPulls(slug);
       const c = await load(slug);

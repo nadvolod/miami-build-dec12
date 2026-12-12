@@ -38,7 +38,7 @@ export function parseGoogleKey(text: string): GoogleKey {
   return { client_email: k.client_email, private_key: k.private_key };
 }
 
-/** The key just chosen on the page, or the one saved earlier. One key serves Analytics and Sheets. */
+/** The key just chosen on the page, or the one saved earlier. */
 export function googleKey(file = ""): GoogleKey {
   if (file) return parseGoogleKey(file);
   if (!existsSync(GOOGLE_KEY)) throw new Error("Choose your Google key file first");
@@ -51,18 +51,18 @@ export async function saveGoogleKey(key: GoogleKey) {
   await chmod(GOOGLE_KEY, 0o600);
 }
 
-export async function googleToken(scope: "analytics.readonly" | "spreadsheets", key = googleKey()) {
+export async function googleToken(key = googleKey()) {
   const part = (o: object) => Buffer.from(JSON.stringify(o)).toString("base64url");
   const now = Math.floor(Date.now() / 1000);
   const aud = "https://oauth2.googleapis.com/token";
-  const head = `${part({ alg: "RS256", typ: "JWT" })}.${part({ iss: key.client_email, scope: `https://www.googleapis.com/auth/${scope}`, aud, iat: now, exp: now + 3600 })}`;
+  const head = `${part({ alg: "RS256", typ: "JWT" })}.${part({ iss: key.client_email, scope: "https://www.googleapis.com/auth/analytics.readonly", aud, iat: now, exp: now + 3600 })}`;
   const assertion = `${head}.${createSign("RSA-SHA256").update(head).sign(key.private_key, "base64url")}`;
   const r = await json(aud, { method: "POST", body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion }) });
   return r.access_token as string;
 }
 
 export async function analyticsReport(body: object, property = process.env.GA4_PROPERTY_ID, key?: GoogleKey) {
-  const token = await googleToken("analytics.readonly", key);
+  const token = await googleToken(key);
   return json(`https://analyticsdata.googleapis.com/v1beta/properties/${property}:runReport`, {
     method: "POST", headers: { authorization: `Bearer ${token}`, "content-type": "application/json" }, body: JSON.stringify(body),
   });
