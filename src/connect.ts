@@ -39,7 +39,7 @@ export function connections(website: string) {
 export async function json(url: string, init: RequestInit = {}) {
   const res = await fetch(url, { ...init, signal: AbortSignal.timeout(20_000) });
   // The body can repeat a token, so report only the status.
-  if (!res.ok) throw Object.assign(new Error(`${new URL(url).hostname} answered ${res.status}`), { status: res.status });
+  if (!res.ok) throw Object.assign(new Error(`${new URL(url).hostname} answered ${res.status}`), { status: res.status, host: new URL(url).hostname });
   return res.json() as Promise<any>;
 }
 
@@ -96,6 +96,7 @@ export async function connect(website: string, source: string, v: Record<string,
     const google = v.file ? parseGoogleKey(v.file) : accounts(website).google;
     if (!google) throw new Error("Choose your Google key file, or paste its text");
     const events = await analyticsReport({ google, property }, { dateRanges: [{ startDate: "90daysAgo", endDate: "today" }], dimensions: [{ name: "eventName" }], metrics: [{ name: "eventCount" }], limit: "1000" }).catch((e) => {
+      if (e?.host === "oauth2.googleapis.com" && e.status < 500) throw new Error("Google does not accept this key yet. A new key can take a few minutes to start working.");
       throw failed(e, `Google refused. Check that ${google.client_email} is a Viewer of this property, and that the Google Analytics Data API is turned on.`);
     });
     await save(website, { google, property, signupEvent: signupEventIn((events.rows ?? []).map((r: any) => r.dimensionValues[0].value)) });
