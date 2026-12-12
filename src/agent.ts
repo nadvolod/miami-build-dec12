@@ -281,12 +281,12 @@ async function doWeek(slug: string, at: Next) {
       await update(slug, (x) => {
         for (const a of x.Actions) {
           if (!forGitHub.some((f) => f.id === a.id)) continue;
-          a.pr = pr.url;
+          if (a.doneBy === "Meta Muse") a.pr = pr.url;
           a.status = a.doneBy === "GitHub" ? "done" : "sent";
           if (a.doneBy === "GitHub") a.postUrl = pr.pages[String(a.id)];
         }
       });
-      await log(slug, at, "GitHub", `Published and handed over: ${forGitHub.map((a) => a.action).join(", ")}`);
+      await log(slug, at, "GitHub", `${pr.number ? `Pull request #${pr.number} is open for Meta Muse. ` : ""}Published and handed over: ${forGitHub.map((a) => a.action).join(", ")}`);
     } else {
       await update(slug, (x) => void x.Actions.forEach((a) => forGitHub.some((f) => f.id === a.id) && (a.status = "held")));
       await log(slug, at, "GitHub", "Publishing is switched off, so nothing was sent");

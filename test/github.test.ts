@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { blogPage, describe, fence, mergeQueue, parseReports, type QueueItem } from "../src/github.ts";
+import { blogPage, describe, fence, parseReports, type QueueItem } from "../src/github.ts";
 
 const report = (o: Record<string, string> = {}) => {
   const r = { post: "my-shop-w1-reel", platform: "instagram", status: "published", url: "https://www.instagram.com/reel/abc/", ...o };
@@ -8,7 +8,7 @@ const report = (o: Record<string, string> = {}) => {
 };
 const by = (body: string, login = "Owner", minute = 0) => ({ body, user: { login }, created_at: `2026-12-12T18:${String(minute).padStart(2, "0")}:00Z` });
 const item = (id: string, caption = "Hello"): QueueItem => ({
-  id, title: "T", platforms: ["instagram", "facebook"], type: "reel", caption, altText: "Alt", mediaUrls: ["https://x.github.io/r/a.mp4"], aiLabel: false, reportTo: "",
+  id, title: "T", platforms: ["instagram", "facebook"], type: "reel", caption, altText: "Alt", mediaUrls: ["https://x.github.io/r/a.mp4"], aiLabel: false,
 });
 
 test("reads a report in the fixed format, plain or fenced", () => {
@@ -52,18 +52,13 @@ test("a caption cannot break out of its fence", () => {
   assert.equal(lines[0], "`````text");
   assert.equal(lines.at(-1), "`````");
   assert.ok(!lines.slice(1, -1).some((l) => /^`{5,}/.test(l)));
-  assert.ok(describe(1, [item("a-w1-reel", caption)], []).includes(fence(caption)));
+  assert.ok(describe(1, [item("a-w1-reel", caption)]).includes(fence(caption)));
 });
 
 test("the description mentions nobody outside fences", () => {
-  const body = describe(1, [item("a-w1-reel", "@one")], [{ title: "@two", url: "https://x.github.io/r/b.html" }]);
-  assert.ok(!body.replace(/(`{3,})text\n[\s\S]*?\n\1/g, "").includes("@"));
+  const body = describe(1, [item("a-w1-reel", "@one")]);
+  assert.ok(!body.replace(/(`{3,})text\n[\s\S]*?\n *\1/g, "").includes("@"));
   assert.ok(body.endsWith("🤖 Generated with [Claude Code](https://claude.com/claude-code)"));
-});
-
-test("the queue appends new items and replaces existing ones in place", () => {
-  const merged = mergeQueue([item("a"), item("b")], [item("a", "New"), item("c")]);
-  assert.deepEqual(merged.map((i) => [i.id, i.caption]), [["a", "New"], ["b", "Hello"], ["c", "Hello"]]);
 });
 
 test("blog text cannot run Liquid, add HTML or break the front matter", () => {
@@ -82,6 +77,13 @@ test("reads a finished follow or comment list from the owner only", () => {
 
 test("a comment in a task list cannot break out of its fence", () => {
   const comment = "Hi\n```\n@someone";
-  const body = describe(1, [], [], [{ id: "a-w1-comment", title: "T", platforms: ["instagram"], type: "comment", targets: [{ url: "https://www.instagram.com/p/a/", comment }], reportTo: "" }]);
+  const body = describe(1, [], [{ id: "a-w1-comment", title: "T", platforms: ["instagram"], type: "comment", targets: [{ url: "https://www.instagram.com/p/a/", comment }] }]);
   assert.ok(body.includes(fence(comment)));
+});
+
+test("the pull request tells Muse to report and then close without merging", () => {
+  const body = describe(1, [item("a-w1-reel")]);
+  assert.match(body, /## What to do/);
+  assert.match(body, /Close it, do not merge it/);
+  assert.ok(body.includes("post: <id>") && !body.includes("count: <"));
 });

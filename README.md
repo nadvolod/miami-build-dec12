@@ -20,8 +20,8 @@ You approve the strategy and each week's plan. **Autopilot** skips those approva
 
 | Action | Who finishes it |
 | --- | --- |
-| Instagram Reel, Instagram Post, Follow 10 people, Comment on 10 posts | Meta Muse, from a merged GitHub pull request |
-| Blog Post | GitHub Pages, from the same pull request |
+| Instagram Reel, Instagram Post, Follow 10 people, Comment on 10 posts | Meta Muse, from an open GitHub pull request, which Muse closes when done |
+| Blog Post | GitHub Pages, as soon as you approve |
 | Email, Reddit Post | You, with everything prepared |
 
 Muse follows and comments on at most two each a day, because Instagram can restrict accounts that do it in bulk. The lists are public in the pull request. To add an action, add one entry to [`src/actions.ts`](./src/actions.ts).
