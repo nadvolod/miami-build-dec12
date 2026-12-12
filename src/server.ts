@@ -3,8 +3,9 @@ import { createReadStream, existsSync, readFileSync } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { parseEnv } from "node:util";
-import { changeAction, changeStep, log, run } from "./agent.ts";
-import { readMuseReports } from "./github.ts";
+import { changeAction, changeStep, log, readStyle, redraw, run } from "./agent.ts";
+import { readPull } from "./github.ts";
+import { COLOURS, isFont, isHex, setStyle, styleOf } from "./style.ts";
 import { connections, pullBusiness } from "./metrics.ts";
 import { approve, autopilotMayPass, brief, create, currentWeek, DATA_DIR, fileFor, list, load, nextStep, setBrief, slugify, update } from "./store.ts";
 
@@ -62,6 +63,7 @@ async function api(req: IncomingMessage, res: ServerResponse, [slug, action]: st
       name: text("name"), website: site.toString(), location: text("location"), goal: text("goal"),
       autopilot: b.autopilot === true ? "on" : "off", mode: b.demo === true ? "demo" : "live",
     });
+    if (text("style")) await update(free, (c) => setStyle(c, { notes: text("style").slice(0, 5000) }));
     start(free, () => run(free));
     return json(res, { slug: free });
   }
@@ -88,6 +90,23 @@ async function api(req: IncomingMessage, res: ServerResponse, [slug, action]: st
         a.status = "done";
       });
       await log(slug, nextStep(c), "You", `Finished: ${c.Actions.find((a) => a.id === text("id"))!.action}`);
+      break;
+    }
+    case "style": {
+      free(slug);
+      const at = nextStep(await load(slug));
+      if (!Object.keys(b).length) {
+        start(slug, async () => {
+          await readStyle(slug, at);
+          await redraw(slug);
+        });
+        break;
+      }
+      for (const k of COLOURS) if (!isHex(text(k))) throw new Error(`Enter the ${k} colour like #1a2b3c`);
+      if (text("font") && !isFont(text("font"))) throw new Error("Enter a font name, such as Open Sans");
+      const look = Object.fromEntries([...COLOURS, "font"].map((k) => [k, text(k)]));
+      await update(slug, (c) => setStyle(c, { ...look, ...(COLOURS.some((k) => styleOf(c)[k] !== look[k]) ? { look: "" } : {}), voice: text("voice").slice(0, 1000), notes: text("notes").slice(0, 5000), source: styleOf(c).source?.startsWith("website") ? "website and owner" : "owner" }));
+      start(slug, () => redraw(slug));
       break;
     }
     case "autopilot":
@@ -138,31 +157,60 @@ createServer(async (req, res) => {
   }
 }).listen(PORT, "127.0.0.1", () => console.log(`Main Street CMO: http://localhost:${PORT}`));
 
-/** Read what Muse reported, and let Autopilot pass gates that open with time. */
+/** Follow each pull request until it is closed, and record what Muse reported. */
+async function followPulls(slug: string) {
+  const c = await load(slug);
+  const settled = new Set(c.PullRequests.filter((p) => p.state !== "open").map((p) => p.url));
+  const urls = new Set(c.Actions.filter((a) => a.pr && !settled.has(a.pr)).map((a) => String(a.pr)));
+  for (const url of urls) {
+    const pull = await readPull(url);
+    const news: [string, string, number][] = [];
+    await update(slug, (x) => {
+      const mine = x.Actions.filter((a) => a.pr === url);
+      const week = Number(mine[0]?.week);
+      const row = { number: pull.number, week, state: pull.state, title: pull.title, reports: pull.reports.length, url, checkedAt: new Date().toISOString() };
+      const old = x.PullRequests.find((p) => p.url === url);
+      if (old && old.state !== pull.state) news.push(["GitHub", `Pull request #${pull.number} was ${pull.state}`, week]);
+      if (old) Object.assign(old, row);
+      else x.PullRequests.push(row);
+      for (const a of mine) {
+        if (a.status !== "sent") continue;
+        const r = pull.reports.find((y) => y.id === a.id && y.platform === "instagram");
+        if (r?.status === "done") {
+          Object.assign(a, { status: "done", result: Math.min(r.count ?? 0, Number(a.target)), resultSource: "Meta Muse" });
+          news.push(["Meta Muse", `Finished ${r.count}: ${a.action}`, week]);
+        } else if (r?.status === "published") {
+          Object.assign(a, { status: "done", postUrl: r.url });
+          news.push(["Meta Muse", `Posted: ${a.title}`, week]);
+        } else if (r?.status === "failed" || pull.state !== "open") {
+          Object.assign(a, { status: "held", check: r ? "Meta Muse could not post this" : "The pull request was closed without a report on this" });
+          news.push(["Meta Muse", `Not done: ${a.title}`, week]);
+        }
+      }
+      for (const [who, message, w] of news) x.Log.push({ time: new Date().toISOString(), step: "do", week: w, who, message });
+    });
+  }
+}
+
+/** Follow pull requests, and let Autopilot pass gates that open with time. */
+let ticking = false;
 async function tick() {
+  if (ticking) return;
+  ticking = true;
   for (const slug of await list()) {
     if (busy(slug)) continue;
     try {
+      if (process.env.GITHUB_REPO) await followPulls(slug);
       const c = await load(slug);
-      const waiting = c.Actions.filter((a) => a.status === "sent" && a.pr);
-      for (const pr of new Set(waiting.map((a) => String(a.pr)))) {
-        for (const r of await readMuseReports(pr)) {
-          const a = waiting.find((x) => x.id === r.id && x.pr === pr);
-          if (!a || r.platform !== "instagram") continue;
-          const at = { step: "do" as const, week: Number(a.week) };
-          if (r.status === "done") await update(slug, (x) => void Object.assign(x.Actions.find((y) => y.id === r.id)!, { status: "done", result: Math.min(r.count ?? 0, Number(a.target)), resultSource: "Meta Muse" }));
-          else if (r.status === "published") await update(slug, (x) => void Object.assign(x.Actions.find((y) => y.id === r.id)!, { status: "done", postUrl: r.url }));
-          else await update(slug, (x) => void Object.assign(x.Actions.find((y) => y.id === r.id)!, { status: "held", check: "Meta Muse could not post this" }));
-          await log(slug, at, "Meta Muse", r.status === "done" ? `Finished ${r.count}: ${a.action}` : r.status === "published" ? `Posted: ${a.title}` : `Could not post: ${a.title}`);
-        }
-      }
       if (!busy(slug) && autopilotMayPass(c, nextStep(c))) start(slug, () => run(slug));
     } catch (e) {
       console.error(`${slug}:`, e instanceof Error ? e.message : e);
     }
   }
+  ticking = false;
 }
-setInterval(tick, 60_000);
+setInterval(tick, 20_000);
+void tick();
 
 async function refresh() {
   for (const slug of await list()) if (!busy(slug)) await pullBusiness(slug).catch((e) => console.error(`${slug}:`, e instanceof Error ? e.message : e));

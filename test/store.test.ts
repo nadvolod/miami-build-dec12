@@ -34,6 +34,7 @@ test("steps follow the workbook through a week and into the next", () => {
   const c = s.emptyCampaign();
   const at = (step: string, kind: string) => assert.deepEqual([s.nextStep(c).step, s.nextStep(c).kind], [step, kind]);
   at("research", "work"); c.Facts.push({ fact: "f" });
+  at("branding", "work"); c.Style.push({ key: "source", value: "website" });
   at("strategy", "work"); c.Strategy.push({ version: 1 });
   at("strategy", "gate"); s.approve(c, s.nextStep(c), "Owner");
   at("plan", "work"); c.Actions.push({ id: "w1-reel", week: 1, status: "planned" });

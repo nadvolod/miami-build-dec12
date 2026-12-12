@@ -251,14 +251,19 @@ export function parseReports(comments: Comment[], owner: string): MuseReport[] {
   return [...latest.values()];
 }
 
-export async function readMuseReports(prUrl: string): Promise<MuseReport[]> {
+/** Where a pull request stands, and what Muse reported on it. */
+export async function readPull(prUrl: string) {
   const { full, owner } = repo();
   const m = /^https:\/\/github\.com\/([^/]+\/[^/]+)\/pull\/(\d+)$/.exec(prUrl);
   if (!m || m[1].toLowerCase() !== full.toLowerCase()) throw new Error("That pull request is not in GITHUB_REPO");
+  // Read the state first: once it says closed, the comments read after it are complete.
+  const pull = await gh<{ state: string; merged_at: string | null; title: string }>("GET", `repos/${full}/pulls/${m[2]}`);
   const comments: Comment[] = [];
   for (let page = 1; ; page++) {
     const batch = await gh<Comment[]>("GET", `repos/${full}/issues/${m[2]}/comments?per_page=100&page=${page}`);
     comments.push(...batch);
-    if (batch.length < 100) return parseReports(comments, owner);
+    if (batch.length < 100) break;
   }
+  const state = pull.merged_at ? "merged" : pull.state === "closed" ? "closed" : "open";
+  return { number: Number(m[2]), title: pull.title, state, reports: parseReports(comments, owner) };
 }

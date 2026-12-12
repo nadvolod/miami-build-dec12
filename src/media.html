@@ -10,8 +10,10 @@ svg{position:absolute;inset:0;width:100%;height:100%}
 #bar i{display:block;height:100%;border-radius:9px;background:#fff}
 #dots{position:absolute;display:flex;gap:12px}
 #dots i{width:14px;height:14px;border-radius:99px;background:#fff;opacity:.35}#dots i.on{opacity:1;width:44px}
+#logo{position:absolute;display:none}#logo img{display:block}
+.brand #text{color:var(--ink);font-weight:var(--weight);text-shadow:none}.brand #bar{background:color-mix(in srgb,var(--ink) 25%,transparent)}.brand #bar i,.brand #dots i{background:var(--ink)}
 </style></head><body>
-<svg id="art" xmlns="http://www.w3.org/2000/svg"></svg><div id="shade"></div><div id="text"></div><div id="bar"><i></i></div><div id="dots"></div>
+<svg id="art" xmlns="http://www.w3.org/2000/svg"></svg><div id="shade"></div><div id="logo"></div><div id="text"></div><div id="bar"><i></i></div><div id="dots"></div>
 <script>
 // [sky top, sky bottom, sun, far hill, ... near hill], stars?
 const SCENES = {
@@ -27,8 +29,82 @@ const el = (tag, attrs, parent = $('art')) => { const e = document.createElement
 const clamp = (x) => Math.min(1, Math.max(0, x)), ease = (x) => 1 - (1 - clamp(x)) ** 4;
 let S, sun, halos, clouds, hills, stars, shown = -1;
 
-window.setup = (o) => {
-  S = o; const { w, h } = o, c = SCENES[o.scene] || SCENES.sunrise;
+// --- A business's own colours ---
+const rgb = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+const hex = (v) => '#' + v.map((x) => Math.round(x).toString(16).padStart(2, '0')).join('');
+const mix = (a, b, k) => { const x = rgb(a), y = rgb(b); return hex(x.map((v, i) => v + (y[i] - v) * k)); };
+const lumOf = (v) => v.reduce((n, x, i) => { x /= 255; return n + [.2126, .7152, .0722][i] * (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); }, 0);
+const lum = (c) => lumOf(rgb(c)), ratio = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05), contrast = (a, b) => ratio(lum(a), lum(b));
+// The time of day: where the sun sits, how deep the sky is, stars, and which colour leads.
+const MOOD = { sunrise: [.02, .02, .5, 0, 0], night: [.07, -.03, .9, 1, 1], coral: [-.07, 0, .65, 0, 1], teal: [.05, .015, .4, 0, 0], gold: [-.02, -.02, .3, 0, 0], dusk: [-.05, .025, .8, 1, 0] };
+
+function palette(b, scene) {
+  const [dx, dy, deep, stars, swap] = MOOD[scene] || MOOD.sunrise;
+  const bg = b.background || (b.text && lum(b.text) > .5 ? '#14161c' : '#ffffff');
+  const light = b.text ? lum(bg) > lum(b.text) : lum(bg) > .3;
+  const plain = light ? '#12141a' : '#ffffff', ink = b.text && contrast(b.text, bg) >= 7 ? b.text : plain;
+  const seen = [b.accent, b.secondary].filter((c) => c && contrast(c, bg) > 1.25);
+  const accent = seen[0] || mix(bg, ink, .55), second = seen[1] || accent;
+  const [a, d] = swap ? [second, accent] : [accent, second];
+  // Anything that can sit behind the text moves away from the text colour until it is readable.
+  const far = light ? '#ffffff' : '#000000';
+  const safe = (c) => { let k = 0, x = c; while (contrast(x, ink) < 5.2 && k < 1) x = mix(c, far, k += .04); return x; };
+  const c = light
+    ? [mix(bg, a, .16 + deep * .34), mix(bg, d, .05 + deep * .06), accent, mix(bg, d, .2), mix(bg, a, .3), mix(bg, d, .46), mix(bg, a, .62), mix(a, bg, .12)]
+    : [mix(bg, '#000000', deep * .35), mix(bg, a, .5 - deep * .15), accent, mix(bg, d, .42), mix(bg, a, .3), mix(bg, d, .2), mix(bg, a, .09), mix(bg, '#000000', .45)];
+  return { c: [...c.map((x, i) => i === 2 ? x : safe(x)), stars], ink, light, far, dx, dy };
+}
+
+const raster = async () => { // the illustration alone, at a quarter of its size
+  const svg = $('art').cloneNode(true), { w, h } = S, cv = document.createElement('canvas');
+  svg.setAttribute('width', cv.width = w / 4); svg.setAttribute('height', cv.height = h / 4);
+  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg)); await img.decode();
+  const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, cv.width, cv.height);
+  return (x, y, bw, bh) => { const X = Math.max(0, Math.floor(x / 4)), Y = Math.max(0, Math.floor(y / 4)); return g.getImageData(X, Y, Math.max(1, Math.min(cv.width - X, Math.ceil(bw / 4))), Math.max(1, Math.min(cv.height - Y, Math.ceil(bh / 4)))).data; };
+};
+
+/** Measures what is really behind each line, and adds just enough veil for 4.5 to 1. */
+async function veil() {
+  const ink = lum(B.ink), far = rgb(B.far); let top = S.h, need = 0;
+  const moments = S.video ? S.starts.flatMap((s, i) => { const e = S.starts[i + 1] ?? S.total; return [[s + .05], [(s + e) / 2], [e - .05]]; }) : S.lines.map((_, i) => [0, i]);
+  for (const m of moments) {
+    seek(...m);
+    const t = $('text'), y = t.offsetTop, px = (await raster())(t.offsetLeft, y, t.offsetWidth, t.offsetHeight + 60);
+    top = Math.min(top, y);
+    for (let i = 0; i < px.length; i += 4) {
+      const p = [px[i], px[i + 1], px[i + 2]];
+      while (need < 1 && ratio(lumOf(p.map((v, k) => v + (far[k] - v) * need)), ink) < 4.7) need += .02;
+    }
+  }
+  const col = (k) => `rgb(${far.join(' ')}/${k})`;
+  $('shade').style.background = need ? `linear-gradient(transparent ${top - 90}px,${col(need)} ${top}px)` : 'none';
+  window.measured = { veil: +need.toFixed(2), ink: B.ink };
+}
+
+async function logo(src) {
+  const img = new Image(); img.src = src;
+  try { await img.decode(); } catch { return; }
+  const iw = img.naturalWidth || 300, ih = img.naturalHeight || 150, { w, h } = S;
+  const k = Math.min(w * .27 / iw, w * .085 / ih), W = iw * k, H = ih * k, left = w * .075, top = S.video ? h * .135 : h * .062;
+  const cv = document.createElement('canvas'); cv.width = 120; cv.height = Math.max(1, Math.round(120 * ih / iw));
+  const g = cv.getContext('2d'); g.drawImage(img, 0, 0, cv.width, cv.height);
+  const px = g.getImageData(0, 0, cv.width, cv.height).data; let n = 0, weak = 0; const ls = [];
+  for (let i = 0; i < px.length; i += 4) if (px[i + 3] > 128) ls.push(lumOf([px[i], px[i + 1], px[i + 2]]));
+  if (!ls.length) return;
+  seek(0, S.video ? undefined : 0);
+  const under = (await raster())(left, top, W, H); let bl = 0;
+  for (let i = 0; i < under.length; i += 4) { bl += lumOf([under[i], under[i + 1], under[i + 2]]); n++; }
+  const lost = (back) => ls.filter((l) => ratio(l, back) < 2).length / ls.length;
+  const solid = ls.length / (px.length / 4) > .97, box = $('logo'), pad = w * .016;
+  weak = !solid && lost(bl / n) > .3;
+  Object.assign(img.style, { width: W + 'px', height: H + 'px', borderRadius: solid ? '14px' : 0 });
+  Object.assign(box.style, { display: 'block', left: left - (weak ? pad : 0) + 'px', top: top - (weak ? pad : 0) + 'px', padding: weak ? pad + 'px' : 0, borderRadius: '20px', background: weak ? (lost(1) <= lost(.008) ? 'rgb(255 255 255/.94)' : 'rgb(18 20 26/.94)') : 'none' });
+  box.replaceChildren(img); S.logo = true;
+}
+
+let B;
+window.setup = async (o) => {
+  S = o; const { w, h } = o; B = o.brand && palette(o.brand, o.scene); const c = B ? B.c : SCENES[o.scene] || SCENES.sunrise;
   $('art').setAttribute('viewBox', `0 0 ${w} ${h}`);
   const defs = el('defs', {});
   const grad = (id, type, stops, at = {}) => { const g = el(type, { id, ...at }, defs); for (const [offset, color, op = 1] of stops) el('stop', { offset, 'stop-color': color, 'stop-opacity': op }, g); };
@@ -37,8 +113,8 @@ window.setup = (o) => {
   grad('glow', 'radialGradient', [[0, c[2], .75], [.35, c[2], .28], [1, c[2], 0]]);
   grad('cloud', 'linearGradient', [[0, '#fff', .5], [1, '#fff', .04]], down);
   el('rect', { width: w, height: h, fill: 'url(#sky)' });
-  stars = c[8] ? Array.from({ length: 70 }, (_, i) => el('circle', { cx: (i * 397 + 83) % w, cy: (i * 229 + 41) % (h * .42), r: i % 7 ? 2 + i % 3 * .7 : 4.2, fill: '#fff' })) : [];
-  halos = [el('circle', { r: w * .62, fill: 'url(#glow)' }), el('circle', { r: w * .235, fill: c[2], opacity: .16 })];
+  stars = c[8] ? Array.from({ length: 70 }, (_, i) => el('circle', { cx: (i * 397 + 83) % w, cy: (i * 229 + 41) % (h * .42), r: i % 7 ? 2 + i % 3 * .7 : 4.2, fill: B ? (B.light ? c[2] : '#fff') : '#fff' })) : [];
+  halos = [el('circle', { r: w * (B ? .4 : .62), fill: 'url(#glow)' }), el('circle', { r: w * .235, fill: c[2], opacity: .16 })];
   sun = el('circle', { r: w * .135, fill: c[2] });
   clouds = [[.12, .13, 1], [.72, .22, .72], [.4, .31, .55]].map(([x, y, s]) => {
     const g = el('g', { opacity: c[8] ? .3 : .75 });
@@ -50,13 +126,23 @@ window.setup = (o) => {
     const trees = i === 1 || i === 3 ? el('path', { fill: c[k], opacity: i === 1 ? .85 : 1 }) : null; // behind their hill, so trunks never float
     return { trees, size: h * (i === 1 ? .022 : .046), p: el('path', { fill: `url(#h${i})` }), base: h * (.45 + i * .088), amp: h * (.036 + i * .004), f: 4.4 - i * .5, ph: i * 2.1 + .6, v: 14 + i * 20 };
   });
-  $('shade').style.background = 'linear-gradient(transparent 46%,rgb(0 0 0/.26) 68%,rgb(0 0 0/.1))';
+  if (!B) $('shade').style.background = 'linear-gradient(transparent 46%,rgb(0 0 0/.26) 68%,rgb(0 0 0/.1))';
   // Instagram covers the top, the bottom and the lower right of a Reel, so text stays inside this box.
   const left = w * .075, width = o.video ? w * .79 : w * .85, floor = o.video ? h * .745 : h * .885;
   Object.assign($('text').style, { left: left + 'px', width: width + 'px', bottom: h - floor + 'px' });
   Object.assign($('bar').style, { left: left + 'px', width: width + 'px', top: floor + 44 + 'px', display: o.video ? '' : 'none' });
   Object.assign($('dots').style, { left: left + 'px', top: floor + 44 + 'px', display: o.video ? 'none' : '' });
   $('dots').replaceChildren(...o.lines.map(() => document.createElement('i')));
+  if (!B) return;
+  document.body.className = 'brand';
+  document.body.style.setProperty('--ink', B.ink);
+  document.body.style.setProperty('--weight', 700);
+  if (o.brand.font) {
+    if (o.brand.fontData) try { document.fonts.add(await new FontFace(o.brand.font, `url(${o.brand.fontData})`, { weight: '100 900' }).load()); } catch {}
+    $('text').style.fontFamily = `"${o.brand.font}",Geist,"SF Pro Display","Helvetica Neue",Inter,Arial,sans-serif`;
+  }
+  if (o.brand.logoData) await logo(o.brand.logoData);
+  await veil();
 };
 
 function show(i) {
@@ -75,7 +161,7 @@ function show(i) {
 window.seek = (t, slide) => {
   const { w, h, total, starts } = S, still = slide !== undefined, p = still ? 0 : t / total;
   const i = still ? slide : Math.max(0, starts.findLastIndex((s) => s <= t));
-  const sx = w * (.7 - .2 * p - (still ? slide % 2 * .34 : 0)), sy = h * ((S.video ? .25 : .23) - .075 * Math.sin(p * Math.PI * .9) + (still ? slide % 3 * .025 : 0));
+  const sx = w * (.7 + (B ? (S.logo ? Math.abs(B.dx) : B.dx) : 0) - (S.logo ? .08 : .2) * p - (still ? slide % 2 * (S.logo ? .14 : .34) : 0)), sy = h * ((B ? B.dy - (S.video ? 0 : .035) : 0) + (S.video ? .25 : .23) - .075 * Math.sin(p * Math.PI * .9) + (still ? slide % 3 * .025 : 0));
   for (const c of [...halos, sun]) { c.setAttribute('cx', sx); c.setAttribute('cy', sy); }
   halos[1].setAttribute('r', w * (.235 + .012 * Math.sin(t * 1.5)));
   stars.forEach((s, k) => s.setAttribute('opacity', .55 + .4 * Math.sin(t * 1.4 + k * 1.7)));
