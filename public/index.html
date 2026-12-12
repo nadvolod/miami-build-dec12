@@ -177,6 +177,7 @@ function table(x){
   const c=r=>r.action+', '+r.title;
   return`${o?`<div class="obj"><h3>${esc(o.objective)}</h3><span class="s">Objective: ${num(o.targetViews)} views and ${num(o.targetSignups)} signups</span></div>`:''}<table><thead><tr><th>Action</th><th>What the AI will do</th><th>Target</th><th>Done by</th><th>Status</th>${res?'<th>Result</th>':''}</tr></thead><tbody>${A.map(r=>`<tr><td class="a"><button type="button" class="pv" data-p="${esc(r.id)}" ${r.status=='planned'?'disabled':''} aria-label="Open ${esc(c(r))}">${thumb(r)}<span><span class="n">${esc(r.action)}</span><small>${esc(r.title)}</small></span></button></td><td class="w s">${esc(r.why)}</td><td class="t nw" data-l="Target">${num(r.target)} ${esc(r.unit)}</td><td class="by s" data-l="By">${esc(doer(r))}</td><td class="z"><span class="st">${status(r)}${cur&&r.status=='yours'?`<button type="button" class="b mini" data-a="done" data-id="${esc(r.id)}" aria-label="Mark done: ${esc(r.action)}">Mark done</button>`:''}</span></td>${res?`<td class="r" data-l="Result">${result(r)}</td>`:''}</tr>`).join('')}</tbody></table>`;
 }
+const pulls=w=>[...new Set(wk('Actions',w).map(r=>web(r.pr)).filter(Boolean))].map(u=>`<div class="obj" style="margin-top:18px"><h3>Pull request #${esc(u.split('/').pop())} was opened and merged</h3>${a(u,'View on GitHub')}</div>`).join('');
 function trends(w){
   const T=wk('Trends',w),U=T.filter(r=>r.decision=='use');
   if(!T.length)return'';
@@ -218,7 +219,7 @@ function card(x){
   let body='';
   if(show){
     const T=x.k=='plan'||x.k=='do'||x.k=='review'?table(x):'';
-    const main=x.k=='research'?(live||!S('Facts').length?'':research()):x.k=='strategy'?strategy(maxV()):x.k=='plan'?(x.w>1?`${T}${trends(x.w)}`:T):x.k=='do'?T:T+(live?'':tiles(x.w)+lessons(x.w));
+    const main=x.k=='research'?(live||!S('Facts').length?'':research()):x.k=='strategy'?strategy(maxV()):x.k=='plan'?(x.w>1?`${T}${trends(x.w)}`:T):x.k=='do'?T+pulls(x.w):T+(live?'':tiles(x.w)+lessons(x.w));
     body=`<div class="bd">${live?team(x):''}${x.s=='error'?`<div class="err" role="alert">${esc(D.job.error)}</div>`:''}${main}${live?'':history(x)}${x.s=='ready'?gate(x):''}${x.s=='error'||x.s=='paused'?`<div class="gate"><p class="sm s">Finished work is saved, so nothing is done twice.</p><button type="button" class="b hot" data-a="run" ${busyPost?'disabled':''}>${x.s=='error'?'Try again':'Continue'}</button></div>`:''}</div>`;
   }
   return(done?`<button type="button" class="hd" data-o="${x.id}" aria-expanded="${!!open[x.id]}">${head}</button>`:`<div class="hd">${head}</div>`)+body;
