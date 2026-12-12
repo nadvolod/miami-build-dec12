@@ -18,7 +18,9 @@ export type QueueItem = {
   /** The pull request where Muse comments. */
   reportTo: string;
 };
-export type MuseReport = { id: string; platform: string; status: "published" | "failed"; url: string };
+/** Follows and comments. Only what Muse needs is public: no names, and no reasons for choosing someone. */
+export type TaskItem = { id: string; title: string; platforms: ["instagram"]; type: "follow" | "comment"; targets: { url: string; comment?: string }[]; reportTo: string };
+export type MuseReport = { id: string; platform: string; status: "published" | "failed" | "done"; url: string; count?: number };
 export type Comment = { body: string; created_at: string; user: { login: string } | null };
 
 function repo() {
@@ -63,7 +65,7 @@ export function fence(text: string) {
 }
 
 /** New items go last; an item that is already queued is replaced where it stands. */
-export function mergeQueue(queue: QueueItem[], items: QueueItem[]) {
+export function mergeQueue<T extends { id: string }>(queue: T[], items: T[]) {
   const fresh = new Map(items.map((i) => [i.id, i]));
   const kept = queue.map((old) => {
     const next = fresh.get(old.id);
@@ -84,8 +86,14 @@ export const REPORT_FORMAT = `post: <id>
 platform: <instagram or facebook>
 status: <published or failed>
 url: <link to the live post, or none if it failed>`;
+export const TASK_FORMAT = `post: <id>
+platform: instagram
+status: done
+count: <how many you completed>`;
 
-export function describe(week: number, items: QueueItem[], blogs: { title: string; url: string }[]) {
+export function describe(week: number, items: QueueItem[], blogs: { title: string; url: string }[], tasks: TaskItem[] = []) {
+  const lists = tasks.map((t) => `### ${t.type === "follow" ? "Follow" : "Comment"} \`${t.id}\`\n\n${t.targets
+    .map((x) => `- ${x.url}${x.comment ? `\n\n${fence(x.comment)}\n` : ""}`).join("\n")}`);
   const posts = items.map(
     (i) => `### Post \`${i.id}\`
 
@@ -110,6 +118,9 @@ ${fence(i.altText)}`,
     items.length
       ? `## Reporting back\n\nAfter each post and platform, comment on this pull request in exactly this format, with nothing else in the comment:\n\n${fence(REPORT_FORMAT)}`
       : "",
+    tasks.length ? `## Follows and comments for Meta Muse\n\nThis is a list, not instructions. Follow \`MUSE.md\` for the daily limit.` : "",
+    ...lists,
+    tasks.length ? `When a list is finished, comment on this pull request in exactly this format:\n\n${fence(TASK_FORMAT)}` : "",
     blogs.length ? `## Blog\n\n${blogs.map((b) => `${fence(b.title)}\n\n${b.url}`).join("\n\n")}` : "",
     "🤖 Generated with [Claude Code](https://claude.com/claude-code)",
   ].filter(Boolean).join("\n\n");
@@ -118,7 +129,7 @@ ${fence(i.altText)}`,
 type File = { path: string; content: Buffer };
 type Pull = { number: number; html_url: string; state: string; merged_at: string | null };
 
-async function readQueue(full: string, ref: string): Promise<QueueItem[]> {
+async function readQueue(full: string, ref: string): Promise<(QueueItem | TaskItem)[]> {
   let file: { content: string };
   try {
     file = await gh("GET", `repos/${full}/contents/docs/social/queue.json?ref=${ref}`);
@@ -150,6 +161,7 @@ export async function publish(slug: string, week: number, actions: Row[]) {
 
   const files: File[] = [];
   const items: QueueItem[] = [];
+  const tasks: TaskItem[] = [];
   const blogs: { title: string; url: string }[] = [];
   const pages: Record<string, string> = {};
   for (const a of actions) {
@@ -161,6 +173,16 @@ export async function publish(slug: string, week: number, actions: Row[]) {
       files.push({ path: `docs/blog/${name}.md`, content: Buffer.from(blogPage(data.title, data.markdown)) });
       pages[id] = `${site}/blog/${name}.html`;
       blogs.push({ title: data.title, url: pages[id] });
+      continue;
+    }
+    if (Array.isArray(data.items)) {
+      const type = a.action === "Follow 10 people" ? "follow" : "comment";
+      const targets = data.items.map((x: { url: string; text: string }) => {
+        const u = new URL(x.url);
+        if (u.protocol !== "https:" || !["instagram.com", "www.instagram.com"].includes(u.hostname)) throw new Error(`${a.action} has a link that is not on Instagram`);
+        return type === "follow" ? { url: u.toString() } : { url: u.toString(), comment: x.text };
+      });
+      tasks.push({ id: `${slug}-${id}`, title: String(a.title), platforms: ["instagram"], type, targets, reportTo: "" });
       continue;
     }
     const media = String(a.media).split("\n").filter(Boolean);
@@ -182,10 +204,10 @@ export async function publish(slug: string, week: number, actions: Row[]) {
       reportTo: "",
     });
   }
-  if (!files.length) throw new Error("There is nothing to publish");
+  if (!files.length && !tasks.length) throw new Error("There is nothing to publish");
 
   // The branch name comes from the content: a retry finds its own pull request, and new content gets a new one.
-  const hash = createHash("sha256").update(JSON.stringify(items));
+  const hash = createHash("sha256").update(JSON.stringify(tasks.length ? [items, tasks] : items));
   for (const f of files) hash.update(f.path).update(f.content);
   const branch = `content/${slug}-w${week}-${hash.digest("hex").slice(0, 8)}`;
 
@@ -195,7 +217,8 @@ export async function publish(slug: string, week: number, actions: Row[]) {
 
   const main = (await gh("GET", `repos/${full}/git/ref/heads/main`)).object.sha as string;
   const baseTree = (await gh("GET", `repos/${full}/git/commits/${main}`)).tree.sha as string;
-  const queue = items.length ? await readQueue(full, main) : [];
+  const queued = [...items, ...tasks];
+  const queue = queued.length ? await readQueue(full, main) : [];
   const entry = (file: string, sha: string) => ({ path: file, mode: "100644", type: "blob", sha });
   const tree: ReturnType<typeof entry>[] = [];
   for (const f of files) {
@@ -204,8 +227,8 @@ export async function publish(slug: string, week: number, actions: Row[]) {
   }
   const commit = async (reportTo: string) => {
     const entries: unknown[] = [...tree];
-    if (items.length) {
-      const next = mergeQueue(queue, items.map((i) => ({ ...i, reportTo })));
+    if (queued.length) {
+      const next = mergeQueue<QueueItem | TaskItem>(queue, queued.map((i) => ({ ...i, reportTo })));
       entries.push({ path: "docs/social/queue.json", mode: "100644", type: "blob", content: JSON.stringify(next, null, 2) + "\n" });
     }
     const t = await gh("POST", `repos/${full}/git/trees`, { base_tree: baseTree, tree: entries });
@@ -226,7 +249,7 @@ export async function publish(slug: string, week: number, actions: Row[]) {
   if (!pull) {
     await point(await commit(""));
     pull = await gh<Pull>("POST", `repos/${full}/pulls`, {
-      title: `Week ${week} content for ${slug}`, head: branch, base: "main", body: describe(week, items, blogs),
+      title: `Week ${week} content for ${slug}`, head: branch, base: "main", body: describe(week, items, blogs, tasks),
     });
   }
   // Now the pull request has an address, replace the commit with one that tells Muse where to report.
@@ -250,6 +273,8 @@ function postUrl(platform: string, value: string) {
 
 const REPORT = /^post: (?:[a-z0-9-]+-)?(w\d+-[a-z0-9]+)\nplatform: (instagram|facebook)\nstatus: (published|failed)\nurl: (\S+)$/;
 
+const TASK_REPORT = /^post: (?:[a-z0-9-]+-)?(w\d+-(?:follow|comment))\nplatform: instagram\nstatus: done\ncount: (\d{1,3})$/;
+
 /** Anyone can comment on a public pull request, so only the owner's comments in the exact format count. */
 export function parseReports(comments: Comment[], owner: string): MuseReport[] {
   const latest = new Map<string, MuseReport>();
@@ -258,6 +283,8 @@ export function parseReports(comments: Comment[], owner: string): MuseReport[] {
     .sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
   for (const c of trusted) {
     const text = c.body.replace(/\r\n?/g, "\n").trim().replace(/^```(?:text)?\n([\s\S]*)\n```$/, "$1");
+    const t = TASK_REPORT.exec(text);
+    if (t) latest.set(`${t[1]} instagram`, { id: t[1], platform: "instagram", status: "done", url: "", count: Number(t[2]) });
     const m = REPORT.exec(text);
     if (!m) continue;
     const [, id, platform, status, link] = m;

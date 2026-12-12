@@ -55,30 +55,37 @@ async function instagram(actions: Row[]): Promise<Pulled> {
   return { metrics: [["views", Object.values(perAction).reduce((n, v) => n + v, 0)]], perAction };
 }
 
-async function stripeSince(since: Date) {
+const MONTHLY: Record<string, number> = { day: 365 / 12, week: 52 / 12, month: 1, year: 1 / 12 };
+/** Monthly recurring revenue in dollars at a moment: paying subscriptions only, before discounts. A free trial counts once it ends. */
+export function mrrAt(subs: any[], time: number) {
+  const t = time / 1000;
+  const paying = subs.filter((s) => s.currency === "usd" && (s.trial_end ?? s.start_date) <= t && !(s.ended_at && s.ended_at <= t) && !["incomplete", "incomplete_expired", "unpaid", "paused"].includes(s.status));
+  const cents = paying.flatMap((s) => s.items.data).reduce((n, i) => {
+    const every = i.price.recurring;
+    return n + (every ? ((i.price.unit_amount ?? 0) * (i.quantity ?? 1) * MONTHLY[every.interval]) / every.interval_count : 0);
+  }, 0);
+  return Math.round(cents) / 100;
+}
+
+async function subscriptions() {
   const headers = { authorization: `Bearer ${process.env.STRIPE_RESTRICTED_KEY}` };
-  const from = Math.floor(since.getTime() / 1000);
-  const all = async (path: string) => {
-    const rows: any[] = [];
-    for (let after = ""; ; ) {
-      const page = await json(`https://api.stripe.com/v1/${path}&limit=100&created[gte]=${from}${after}`, { headers });
-      rows.push(...page.data);
-      if (!page.has_more) return rows;
-      after = `&starting_after=${page.data.at(-1).id}`;
-    }
-  };
-  const [subs, charges] = await Promise.all([all("subscriptions?status=all"), all("charges?")]);
-  return { subs, charges };
+  const rows: any[] = [];
+  for (let after = ""; ; ) {
+    const page = await json(`https://api.stripe.com/v1/subscriptions?status=all&limit=100${after}`, { headers });
+    rows.push(...page.data);
+    if (!page.has_more) return rows;
+    after = `&starting_after=${page.data.at(-1).id}`;
+  }
 }
 
 async function stripe(since: Date): Promise<Pulled> {
-  const { subs, charges } = await stripeSince(since);
-  const cents = charges.filter((x) => x.paid).reduce((n, x) => n + x.amount - x.amount_refunded, 0);
-  return { metrics: [["trials", subs.filter((x) => x.trial_start).length], ["revenue", cents / 100]] };
+  const subs = await subscriptions();
+  const trials = subs.filter((s) => s.trial_start && s.created * 1000 >= since.getTime()).length;
+  return { metrics: [["trials", trials], ["new MRR", Math.round((mrrAt(subs, Date.now()) - mrrAt(subs, since.getTime())) * 100) / 100]] };
 }
 
 const SOURCES = { instagram: "Instagram", analytics: "Google Analytics", stripe: "Stripe" } as const;
-const METRICS = { instagram: ["views"], analytics: ["visits", "signups"], stripe: ["trials", "revenue"] } as const;
+const METRICS = { instagram: ["views"], analytics: ["visits", "signups"], stripe: ["trials", "new MRR"] } as const;
 
 const between = (a: number, b: number) => a + Math.random() * (b - a);
 /** Demo numbers. Only actions that were really carried out get a result. */
@@ -91,13 +98,13 @@ function simulate(actions: Row[]): Record<keyof typeof SOURCES, Pulled> {
   return {
     instagram: { metrics: [["views", sum("views")]], perAction },
     analytics: { metrics: [["visits", visits], ["signups", signups]], perAction },
-    stripe: { metrics: [["trials", Math.round(signups * 0.35)], ["revenue", 0]] },
+    stripe: { metrics: [["trials", Math.round(signups * 0.35)], ["new MRR", 0]] },
   };
 }
 
 const DAY = 864e5;
 const WEEKS = 8;
-export const BUSINESS = [["visits", "analytics"], ["signups", "analytics"], ["trials", "stripe"], ["revenue", "stripe"], ["followers", "instagram"]] as const;
+export const BUSINESS = [["visits", "analytics"], ["signups", "analytics"], ["trials", "stripe"], ["mrr", "stripe"], ["followers", "instagram"]] as const;
 const day = (t: number) => new Date(t).toISOString().slice(0, 10);
 
 /** How the whole business is doing, in 7-day weeks that end today. */
@@ -105,7 +112,7 @@ export async function pullBusiness(slug: string, newWeek = false) {
   const c = await load(slug);
   if (isDemo(c)) {
     if (c.Business.length && !newWeek) return;
-    const start = { visits: 280, signups: 12, trials: 4, revenue: 340, followers: 190 };
+    const start = { visits: 280, signups: 12, trials: 4, mrr: 340, followers: 190 };
     const rows: Row[] = [];
     for (const [metric, key] of BUSINESS) {
       const old = c.Business.filter((b) => b.metric === metric);
@@ -143,12 +150,13 @@ export async function pullBusiness(slug: string, newWeek = false) {
       return { visits, signups };
     },
     stripe: async () => {
-      const { subs, charges } = await stripeSince(since);
-      const trials = series(), revenue = series();
-      const at = (x: any) => bucket(day(x.created * 1000));
-      for (const x of subs) if (x.trial_start && at(x) >= 0) trials[at(x)]++;
-      for (const x of charges) if (x.paid && at(x) >= 0) revenue[at(x)] += (x.amount - x.amount_refunded) / 100;
-      return { trials, revenue: revenue.map((v) => Math.round(v * 100) / 100) };
+      const subs = await subscriptions();
+      const trials = series();
+      for (const x of subs) {
+        const i = bucket(day(x.created * 1000));
+        if (x.trial_start && x.created * 1000 >= since.getTime() && i >= 0) trials[i]++;
+      }
+      return { trials, mrr: ends.map((e) => mrrAt(subs, Math.min(now, Date.parse(e) + DAY))) };
     },
     instagram: async () => {
       // Instagram gives only today's count, so its trend builds up from the first week here.
@@ -209,7 +217,8 @@ export async function pullMetrics(slug: string, week: number, log: (who: string,
     for (const a of x.Actions) {
       if (a.week !== week) continue;
       if (actionByName(a.action)?.find) {
-        if (a.status === "done") Object.assign(a, { result: a.target, resultSource: "owner" });
+        if (a.status === "done") Object.assign(a, a.result === "" ? { result: a.target, resultSource: "owner" } : {});
+        else if (demo && a.status === "sent") Object.assign(a, { result: a.target, resultSource: "simulated" });
       } else if (results[String(a.id)] !== undefined) {
         Object.assign(a, { result: results[String(a.id)], resultSource: demo ? "simulated" : "live" });
       }

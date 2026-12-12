@@ -20,11 +20,11 @@ You approve the strategy and each week's plan. **Autopilot** skips those approva
 
 | Action | Who finishes it |
 | --- | --- |
-| Instagram Reel, Instagram Post | Meta Muse, from a merged GitHub pull request |
+| Instagram Reel, Instagram Post, Follow 10 people, Comment on 10 posts | Meta Muse, from a merged GitHub pull request |
 | Blog Post | GitHub Pages, from the same pull request |
-| Email, Reddit Post, Follow 10 people, Comment on 10 posts | You, with everything prepared |
+| Email, Reddit Post | You, with everything prepared |
 
-Following and commenting stay with you, because automating them can get an account restricted. To add an action, add one entry to [`src/actions.ts`](./src/actions.ts).
+Muse follows and comments on at most two each a day, because Instagram can restrict accounts that do it in bulk. The lists are public in the pull request. To add an action, add one entry to [`src/actions.ts`](./src/actions.ts).
 
 ## Run it
 
@@ -52,7 +52,7 @@ Anything missing is shown as "not connected", never as zero.
 | `GITHUB_REPO=owner/name` | Publishing. Needs the `gh` CLI signed in, and GitHub Pages serving `/docs` on `main` |
 | `GA4_PROPERTY_ID` | Visits and signups. Also run `gcloud auth application-default login --scopes=https://www.googleapis.com/auth/analytics.readonly,https://www.googleapis.com/auth/cloud-platform` |
 | `INSTAGRAM_ACCESS_TOKEN` | Views for each post |
-| `STRIPE_RESTRICTED_KEY` | Trials and revenue. Use a read-only key for subscriptions and charges |
+| `STRIPE_RESTRICTED_KEY` | Trials and MRR. Use a restricted key that can only read subscriptions |
 
 For Meta Muse, paste the prompt in [`MUSE.md`](./MUSE.md) once.
 

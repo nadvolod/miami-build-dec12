@@ -73,3 +73,15 @@ test("blog text cannot run Liquid, add HTML or break the front matter", () => {
   assert.doesNotMatch(page, /\{\{|\{%|<script|<\/script/);
   assert.ok(page.includes("[go](https://a.com)"));
 });
+
+test("reads a finished follow or comment list from the owner only", () => {
+  const body = "post: my-shop-w2-follow\nplatform: instagram\nstatus: done\ncount: 8";
+  assert.deepEqual(parseReports([by(body)], "owner"), [{ id: "w2-follow", platform: "instagram", status: "done", url: "", count: 8 }]);
+  for (const c of [by(body, "stranger"), by(body.replace("w2-follow", "w2-reel")), by(body.replace("8", "lots"))]) assert.deepEqual(parseReports([c], "owner"), []);
+});
+
+test("a comment in a task list cannot break out of its fence", () => {
+  const comment = "Hi\n```\n@someone";
+  const body = describe(1, [], [], [{ id: "a-w1-comment", title: "T", platforms: ["instagram"], type: "comment", targets: [{ url: "https://www.instagram.com/p/a/", comment }], reportTo: "" }]);
+  assert.ok(body.includes(fence(comment)));
+});

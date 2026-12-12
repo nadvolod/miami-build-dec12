@@ -150,9 +150,10 @@ async function tick() {
           const a = waiting.find((x) => x.id === r.id && x.pr === pr);
           if (!a || r.platform !== "instagram") continue;
           const at = { step: "do" as const, week: Number(a.week) };
-          if (r.status === "published") await update(slug, (x) => void Object.assign(x.Actions.find((y) => y.id === r.id)!, { status: "done", postUrl: r.url }));
+          if (r.status === "done") await update(slug, (x) => void Object.assign(x.Actions.find((y) => y.id === r.id)!, { status: "done", result: Math.min(r.count ?? 0, Number(a.target)), resultSource: "Meta Muse" }));
+          else if (r.status === "published") await update(slug, (x) => void Object.assign(x.Actions.find((y) => y.id === r.id)!, { status: "done", postUrl: r.url }));
           else await update(slug, (x) => void Object.assign(x.Actions.find((y) => y.id === r.id)!, { status: "held", check: "Meta Muse could not post this" }));
-          await log(slug, at, "Meta Muse", r.status === "published" ? `Posted: ${a.title}` : `Could not post: ${a.title}`);
+          await log(slug, at, "Meta Muse", r.status === "done" ? `Finished ${r.count}: ${a.action}` : r.status === "published" ? `Posted: ${a.title}` : `Could not post: ${a.title}`);
         }
       }
       if (!busy(slug) && autopilotMayPass(c, nextStep(c))) start(slug, () => run(slug));

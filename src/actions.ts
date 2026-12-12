@@ -52,12 +52,12 @@ export const ACTIONS: Def[] = [
     schema: z.object({ subreddit: z.string().describe("Without r/"), title: z.string(), body: z.string() }), text: (d) => `r/${d.subreddit}\n${d.title}\n\n${d.body}`,
   },
   {
-    key: "follow", name: "Follow 10 people", doneBy: "You", unit: "people", source: "instagram", find: "people",
+    key: "follow", name: "Follow 10 people", doneBy: "Meta Muse", unit: "people", source: "instagram", find: "people",
     brief: "Choose up to 10 accounts from <found> that this audience is likely to follow. Use only people or creators that appear there, with the exact url given. Skip direct competitors, private individuals who are not creators, and anyone whose page does not clearly fit.",
     schema: list("One sentence on why this account fits"), text: listText,
   },
   {
-    key: "comment", name: "Comment on 10 posts", doneBy: "You", unit: "posts", source: "instagram", find: "posts",
+    key: "comment", name: "Comment on 10 posts", doneBy: "Meta Muse", unit: "posts", source: "instagram", find: "posts",
     brief: "Choose up to 10 posts from <found>, with the exact url given. For each, draft a comment of one or two sentences that responds to something specific in that post. Never mention the business or add a link. Do not invent personal experiences. Skip posts about grief, health or politics.",
     schema: list("The comment, ready to post"), text: listText,
   },
