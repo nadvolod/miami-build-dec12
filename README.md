@@ -42,7 +42,7 @@ npx playwright install chromium
 npm start
 ```
 
-Open http://localhost:4321. Choose **Demo mode** to see two weeks without waiting. Its results are simulated and labelled that way.
+Open http://localhost:4321. Enter a website to start a campaign. **Demo mode** on the home screen opens a campaign you already have: set `DEMO_CAMPAIGN` in `.env.local` to its name in the address bar.
 
 ## Optional connections
 

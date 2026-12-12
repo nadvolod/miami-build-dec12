@@ -47,7 +47,10 @@ function start(slug: string, work: () => Promise<void>) {
 
 async function api(req: IncomingMessage, res: ServerResponse, [slug, action]: string[]) {
   if (req.method === "GET") {
-    if (!slug) return json(res, { campaigns: await Promise.all((await list()).map(async (s) => ({ slug: s, name: brief(await load(s)).name }))) });
+    if (!slug) {
+      const campaigns = await Promise.all((await list()).map(async (s) => ({ slug: s, name: brief(await load(s)).name })));
+      return json(res, { campaigns, demo: campaigns.find((c) => c.slug === process.env.DEMO_CAMPAIGN) });
+    }
     const c = await load(slug);
     return json(res, { sheets: c, next: nextStep(c), week: currentWeek(c), job: jobs.get(slug) ?? { busy: false, error: "" }, connections: connections(brief(c).website), sheet: sheetState(slug, c) });
   }
