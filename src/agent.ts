@@ -149,7 +149,7 @@ const strategyRows = (s: z.infer<typeof Strategy>, version: number, why: string)
     ["Four-week goal", "", s.goal], ...s.messages.map((m) => ["Message", m.message, m.proof]), ["Not doing", "", s.notDoing],
   ].map(([section, item, detail]) => ({ version, section, item, detail }));
 
-const AVAILABLE = `The available weekly actions are: ${ACTIONS.map((a) => a.name).join(", ")}.`;
+const AVAILABLE = `Every week includes all of these actions, so do not rule any of them out: ${ACTIONS.map((a) => a.name).join(", ")}.`;
 
 async function strategy(slug: string, at: Next, change?: string) {
   const c = await load(slug);
@@ -264,7 +264,7 @@ async function prepare(slug: string, at: Next, c: Campaign, a: Row, change?: str
   }
   await update(slug, (x) => {
     const row = x.Actions.find((r) => r.id === a.id);
-    if (row) Object.assign(row, { status: flagged ? "flagged" : "prepared", text: def.text(draft), data: JSON.stringify(draft), link, check, media: media.join("\n") });
+    if (row) Object.assign(row, { status: flagged ? "flagged" : "prepared", text: def.text(draft), data: JSON.stringify(draft), link, check, media: media.join("\n"), ...(def.find ? { target: draft.items.length } : {}) });
   });
 }
 
@@ -301,7 +301,7 @@ async function review(slug: string, at: Next) {
   const card = c.Actions.filter((a) => a.week === at.week).map((a) => ({
     action: a.action, title: a.title, hypothesis: a.hypothesis, target: `${a.target} ${a.unit}`,
     result: a.result === "" ? "no data" : `${a.result} ${a.unit}`, source: a.resultSource,
-    carriedOut: a.status === "yours" || a.status === "held" ? "no" : "yes",
+    carriedOut: a.resultSource === "simulated" ? "simulated" : a.status === "yours" || a.status === "held" ? "no" : "yes",
   }));
   const r = await ask("Analyst", 
     z.object({

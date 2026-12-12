@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Main Street CMO</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='9' fill='%23ff6a2b'/%3E%3Ccircle cx='14' cy='14' r='5.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f3,#101011);--card:light-dark(#fff,#1b1b1d);--ink:light-dark(#141414,#f4f4f2);--soft:light-dark(#62625f,#a6a6a3);--line:light-dark(#e5e5e1,#303034);--hot:light-dark(#c93c0a,#ff8a59);--hotbg:light-dark(#ffede4,#3b2117);--ok:light-dark(#16794a,#5fd39b);--okbg:light-dark(#e2f5ea,#16301f);--sh:0 1px 2px rgb(0 0 0/.05),0 14px 36px -14px rgb(0 0 0/.16)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}
+h1{font-size:clamp(34px,5vw,52px);font-weight:600;line-height:1.04;letter-spacing:-.04em;text-wrap:balance}h2{font-size:24px;font-weight:600;letter-spacing:-.025em;line-height:1.2}h3{font-size:16px;font-weight:600;line-height:1.35}
+a{color:inherit;text-underline-offset:3px}.s{color:var(--soft)}.sm{font-size:14px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:99px;font-weight:500;box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;white-space:nowrap}.b.go{background:var(--ink);color:var(--bg);box-shadow:none}.b.hot{background:var(--hot);color:light-dark(#fff,#1d0d06);box-shadow:none}.b.mini{min-height:36px;padding:0 14px;font-size:14px}.b:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}header>div{max-width:1180px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:10px 20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.02em;margin-right:auto;min-height:44px;text-decoration:none}.logo svg{width:28px;height:28px;border-radius:9px;flex:none}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}.sw i{width:46px;height:28px;border-radius:99px;background:light-dark(#b9b9b4,#4a4a4f);position:relative;transition:background .2s;flex:none}.sw i::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .2s}.sw[aria-checked=true] i{background:var(--hot)}.sw[aria-checked=true] i::after{transform:translateX(18px)}
+#start{max-width:1180px;margin:auto;padding:clamp(22px,4vw,48px) 20px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+#hero{border-radius:30px;aspect-ratio:5/6;box-shadow:var(--sh)}form{display:grid;gap:16px;margin-top:28px}label{display:grid;gap:6px;font-size:14px;font-weight:500}
+input,select,textarea{width:100%;min-height:50px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:16px;font-weight:400}input::placeholder,textarea::placeholder{color:var(--soft);opacity:.8}textarea{padding:12px 16px;min-height:84px;display:block;resize:vertical;background:var(--bg)}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
+.chk{display:flex;gap:12px;align-items:center;font-weight:400;font-size:15px;min-height:44px}.chk input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--hot);margin:0}
+.past{margin-top:30px}.past ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.art{position:relative;display:block;overflow:hidden;color:#fff;isolation:isolate;background:var(--line)}.art svg,.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.art .q1{position:absolute;left:26px;right:26px;bottom:28px;font-size:clamp(24px,2.8vw,34px);font-weight:600;letter-spacing:-.03em;line-height:1.12;text-wrap:balance}
+#biz{max-width:1180px;margin:auto;padding:22px 20px 0}#biz>div{display:flex;gap:12px;align-items:center;margin-bottom:10px;font-size:14px}#biz ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}#biz li{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px 16px;display:grid;align-content:start}#biz strong{font-size:28px;font-weight:600;letter-spacing:-.04em;line-height:1.3;font-variant-numeric:tabular-nums}#biz strong.none{font-size:16px;letter-spacing:0;line-height:36px;font-weight:500;color:var(--soft)}#biz li svg{width:100%;height:34px;margin-top:8px;overflow:visible}
+#run{max-width:1180px;margin:auto;padding:28px 20px 90px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:36px;align-items:start}
+.rail{position:sticky;top:92px}.rail ol{margin:16px 0 20px}.rail li{display:grid;grid-template-columns:24px 1fr;gap:12px;padding-bottom:16px;position:relative}.rail li:not(:last-child)::before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:var(--line)}
+.rail b{display:block;font-weight:500}.rail .wait b{color:var(--soft);font-weight:400}.rail small{font-size:13px;color:var(--soft);display:block;min-height:19px}.rail .ready small,.rail .error small{color:var(--hot);font-weight:500}
+.ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 2px var(--line);z-index:1;background:var(--bg);font-style:normal;font-weight:600;font-size:14px}.ic svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ic.done{background:var(--ok);color:var(--bg);box-shadow:none}.ic.ready,.ic.error,.ic.paused{background:var(--hot);color:light-dark(#fff,#1d0d06);box-shadow:0 0 0 5px var(--hotbg)}.ic.work{box-shadow:none;border:3px solid var(--line);border-top-color:var(--hot);background:none;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(1turn)}}
+.ic.xs{width:16px;height:16px;border-width:2px}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--sh);margin-bottom:16px;scroll-margin-top:84px}.hd{display:flex;gap:14px;align-items:center;padding:20px 24px;width:100%;border-radius:24px}.hd>div{flex:1}.hd .ic{background-color:transparent}.hd .ic.done{background:var(--ok)}.hd .ic.ready,.hd .ic.error,.hd .ic.paused{background:var(--hot)}
+.bd{padding:4px 24px 24px}.bd>*+*{margin-top:20px}.tag{display:inline-flex;gap:7px;align-items:center;font-size:13px;font-weight:500;padding:4px 12px;border-radius:99px;background:light-dark(#ecece8,#2c2c30);white-space:nowrap}.tag.ready{background:var(--hotbg);color:var(--hot)}.tag.done{background:var(--okbg);color:var(--ok)}
+.sim{font-size:13px;font-weight:500;color:var(--soft);border:1px dashed currentColor;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.team li{display:grid;grid-template-columns:36px 1fr 16px;gap:11px;align-items:center;background:var(--bg);border-radius:16px;padding:11px 13px}.team li.off{opacity:.65}.av{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff}.av svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.team b{display:block;font-weight:600;font-size:15px;line-height:1.3}.team span.m{display:block;font-size:13px;line-height:1.35;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.log li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:6px 0;font-size:14px;line-height:1.4;overflow-wrap:anywhere}.log li b{font-weight:500}.log li span{color:var(--soft)}summary{cursor:pointer;min-height:32px;font-size:14px;font-weight:500;color:var(--soft)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}.three p,.three li{margin-top:5px;overflow-wrap:anywhere}.say{font-size:clamp(23px,3vw,32px);line-height:1.18;letter-spacing:-.03em;font-weight:600;text-wrap:balance}
+mark{background:var(--hotbg);color:var(--hot);border-radius:5px;padding:1px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.obj{background:var(--bg);border-radius:16px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:4px 26px;align-items:baseline}.obj h3{flex:1 1 260px;font-size:18px}
+.gate{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:20px;border-top:1px solid var(--line)}.gate>p{flex:1 1 200px}.err{background:var(--hotbg);color:var(--hot);border-radius:16px;padding:14px 18px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th{font-weight:500;font-size:14px;color:var(--soft);text-align:left;padding:8px 14px 8px 0}td{padding:11px 14px 11px 0;border-top:1px solid var(--line);vertical-align:middle}td:last-child,th:last-child{padding-right:0}.st{display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+.pv{display:flex;gap:13px;align-items:center;font-weight:500;line-height:1.3;width:100%}.pv:disabled{cursor:default}.pv:hover:not(:disabled) .n{text-decoration:underline;text-underline-offset:3px}.th{position:relative;width:46px;height:58px;border-radius:10px;flex:none;overflow:hidden;display:grid;place-items:center;background:var(--line)}.th img{width:100%;height:100%;object-fit:cover}.th svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}.pv small{display:block;color:var(--soft);font-weight:400;font-size:14px}
+.up{color:var(--ok);font-weight:600}.dn{color:var(--hot);font-weight:600}.nw{white-space:nowrap}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.kp li{background:var(--bg);border-radius:16px;padding:14px 16px}.kp strong{display:block;font-size:32px;letter-spacing:-.04em;line-height:1.25;font-weight:600;overflow-wrap:anywhere}.kp strong.none{font-size:17px;letter-spacing:0;line-height:40px;color:var(--soft);font-weight:500}
+dialog{border:0;padding:0;border-radius:26px;background:var(--card);color:var(--ink);width:min(820px,calc(100vw - 24px));max-height:92dvh;overflow:auto}dialog::backdrop{background:rgb(0 0 0/.6)}.dlg.med{display:grid;grid-template-columns:330px minmax(0,1fr);align-items:start}
+.vis{position:relative;background:#111;color:#fff}.vis video{display:block;width:100%;max-height:88dvh;aspect-ratio:9/16;object-fit:contain}.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.slides img{flex:0 0 100%;width:100%;scroll-snap-align:center;display:block;aspect-ratio:4/5;object-fit:cover}.vis nav{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-size:14px}.vis nav button{min-height:44px;padding:0 14px;font-weight:500}
+.side{padding:26px;display:grid;gap:18px;align-content:start;overflow-wrap:anywhere}.side>div>h3+*{margin-top:4px}.x{display:block;position:sticky;top:12px;margin:12px 12px -56px auto;width:44px;height:44px;border-radius:50%;background:var(--bg);text-align:center;font-size:22px;z-index:3}
+.doc{background:var(--bg);border-radius:16px;padding:16px 18px;white-space:pre-wrap;line-height:1.6}.doc h4{font-size:18px;font-weight:600;line-height:1.3}.ppl li{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:13px 0;border-top:1px solid var(--line);align-items:start}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:16px;max-width:calc(100vw - 32px);z-index:20}
+@media(max-width:860px){#biz{padding-top:16px}#biz ul{display:flex;overflow-x:auto;margin-inline:-20px;padding:2px 20px 16px;scroll-snap-type:x proximity;scroll-padding:20px;scrollbar-width:none}#biz li{flex:0 0 164px;scroll-snap-align:start}#run{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:18px}.rail{position:static}.rail ol{display:flex;gap:18px;overflow-x:auto;margin:8px -20px 0;padding:6px 20px;scrollbar-width:none}.rail li{flex:none;padding:0}.rail li::before{display:none}.rail .more{display:flex;gap:14px;align-items:center;margin-top:10px}.rail .more p{flex:1}}
+@media(max-width:700px){.ppl li{grid-template-columns:minmax(0,1fr)}#start,.dlg.med{grid-template-columns:minmax(0,1fr)}#hero{aspect-ratio:16/10;order:-1}.hd{padding:18px}.hd h2{font-size:21px}.bd{padding:2px 18px 20px}.vis video{max-height:66dvh}.log li{grid-template-columns:1fr;gap:0}.team{grid-template-columns:minmax(0,1fr)}
+thead{display:none}tr{display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding:14px 0;border-top:1px solid var(--line)}td{border:0;padding:0;font-size:14px}td.a{grid-column:1/-1}td.w{grid-column:1/-1}td[data-l]::before{content:attr(data-l) " ";color:var(--soft)}td.t{grid-column:1;align-self:center}td.by{grid-column:1;align-self:center}td.z{grid-column:2;grid-row:3/5;align-self:center}.st{align-items:flex-end}td.r{grid-column:1/-1}
+.gate .b{flex:1 1 auto}}
+@media(max-width:440px){.duo{grid-template-columns:minmax(0,1fr)}.logo span{font-size:15px}.hd .tag{padding:4px 9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.ic.work{animation-duration:4s}}
+</style></head><body>
+<header><div><a class="logo" href="#" aria-label="Main Street CMO, start page"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" fill="#ff6a2b"/><circle cx="14" cy="14" r="5.5" fill="#fff"/><path d="M0 19q7-5 14 0t14 0v9H0z" fill="#141414"/></svg><span>Main Street CMO</span></a><button class="sw" id="auto" type="button" role="switch" aria-checked="false"><span>Autopilot</span><i></i></button></div></header>
+<section id="start" hidden><div><h1>A marketing team for your business, starting now</h1><p class="s" style="font-size:18px;margin-top:16px;max-width:46ch">Share your website. A team of AI agents researches your market, builds a plan and runs it week after week.</p>
+<form id="f"><label>Website<input id="website" required autocomplete="url" inputmode="url" placeholder="yourbusiness.com"></label>
+<div class="duo"><label>Business name<input id="name" required autocomplete="organization" placeholder="Your business"></label><label>Where are your customers?<input id="location" placeholder="Little Havana, Miami"></label></div>
+<label>What do you want most?<select id="goal"><option>More signups</option><option>More local visits</option><option>More calls and bookings</option><option>More online sales</option></select></label>
+<label class="chk"><input type="checkbox" id="demo"><span>Demo mode: simulate results and skip the waiting week</span></label>
+<button class="b go" id="sub" style="min-height:54px;font-size:17px">Build my marketing plan</button>
+<p class="sm s" id="hint"></p></form><div class="past" id="past" hidden><h3>Your campaigns</h3><ul id="list"></ul></div></div><div class="art" id="hero"></div></section>
+<section id="biz" aria-label="Business this week" hidden></section>
+<main id="run" hidden><div class="rail"><h3 id="who"></h3><ol id="rail" aria-label="Steps"></ol><div class="more"><p class="sm s" id="mode"></p><p style="margin-top:12px"><a class="b mini" id="xl" download>Open spreadsheet</a></p></div></div><div id="feed"></div></main>
+<p class="sr" id="live" role="status"></p><div id="toast" role="alert" hidden></div>
+<dialog id="d" aria-labelledby="dt"></dialog>
+<script>{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const web=u=>{try{const x=new URL(String(u));return/^https?:$/.test(x.protocol)?x.href:''}catch{return''}};
+const a=(u,t,c='')=>web(u)?`<a ${c&&`class="${c}"`} href="${esc(web(u))}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`:esc(t);
+const num=x=>typeof x=='number'?x.toLocaleString('en-US'):String(x);
+const sim=x=>/simulat/i.test(String(x??''));
+const SIM='<span class="sim">Simulated</span>';
+const json=s=>{try{return JSON.parse(s)||{}}catch{return{}}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// State
+let slug='',D=null,raw='',timer,seq=0,open={},ask='',draft='',lastKey='',busyPost=false,startAuto=false,dlg=null;
+
+async function api(path,body){
+  const r=await fetch('/api'+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
+  const d=await r.json().catch(()=>({error:'The app did not answer. Is it still running?'}));
+  if(!r.ok||d.error)throw Object.assign(new Error(d.error||'Something went wrong'),{status:r.status});
+  return d;
+}
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;if($('d').open)$('d').append(t);else document.body.append(t);clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,5000)};
+
+// Icons
+const P={search:'M7 12A5 5 0 107 2a5 5 0 000 10zM11 11l3.5 3.5',plan:'M3 13V8M8 13V3M13 13v-7',pen:'M2.5 13.5l1-3.5 7.5-7.5 2.5 2.5L6 12.5z',check:'M3 8.5l3.2 3.2L13 5',chart:'M2 13h12M3.5 10.5l3-4 3 2.5 3.5-5.5',film:'M2 3.5h12v9H2zM6.5 6v4l3.5-2z',git:'M4.5 5.5v5M4.5 5.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM4.5 13.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM11.5 7.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM11.5 7.5c0 3-4 2-6 4',send:'M2 8l12-5.5L10 14 7.5 9z',user:'M8 8a2.7 2.7 0 100-5.4A2.7 2.7 0 008 8zM3 13.5c0-5 10-5 10 0',blog:'M4 2h8v12H4zM6.5 5.5h3M6.5 8h3M6.5 10.5h3',mail:'M2 4h12v8.5H2zM2.5 4.5L8 9l5.5-4.5',talk:'M2 3h12v8H7.5L4.5 13.5V11H2z',follow:'M6.5 8a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM2 13.5c0-5 9-5 9 0M13 5v4M11 7h4',say:'M2 3h12v8H7.5L4.5 13.5V11H2zM5 6h6M5 8.3h4'};
+const svg=n=>`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const TEAM={'Tavily':['search','#1f5fbf'],'Researcher':['search','#0c6b78'],'Strategist':['plan','#2c2f7a'],'Creator':['pen','#b5410d'],'Fact checker':['check','#16794a'],'Analyst':['chart','#7a2b55'],'Studio':['film','#9a5a08'],'GitHub':['git','#33333a'],'Meta Muse':['send','#1a63d8'],'Owner':['user','#5d5d5a']};
+const av=w=>{const t=TEAM[w]||['pen','#5d5d5a'];return`<span class="av" style="background:${t[1]}">${svg(t[0])}</span>`};
+const ic=(s,x='')=>`<span class="ic ${s} ${x}" aria-hidden="true">${s=='done'?svg('check'):s=='error'?'!':s=='ready'||s=='paused'?'':''}</span>`;
+const KIND={'Instagram Reel':'film','Instagram Post':'film','Blog Post':'blog','Email':'mail','Reddit Post':'talk','Follow 10 people':'follow','Comment on 10 posts':'say'};
+const TINT={blog:'#0c6b78',mail:'#b5610a',talk:'#b23a2a',follow:'#2c2f7a',say:'#7a2b55',film:'#c2401c'};
+
+// Data helpers
+const S=n=>D.sheets[n]||[],wk=(n,w)=>S(n).filter(r=>Number(r.week)===w);
+const brief=()=>Object.fromEntries(S('Brief').map(r=>[r.key,String(r.value)]));
+const files=r=>String(r.media||'').split('\n').map(x=>x.trim().split(/[\\/]/).pop()).filter(Boolean);
+const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return(h>>>0).toString(36)};
+const media=(r,f)=>`/media/${encodeURIComponent(slug)}/${encodeURIComponent(f)}?v=${hash(r.data)}`;
+const version=v=>S('Strategy').filter(r=>Number(r.version)===v);
+const maxV=()=>Math.max(0,...S('Strategy').map(r=>Number(r.version)));
+const when=t=>{const x=new Date(t);return isNaN(x)?'':x.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
+
+function steps(){
+  const demo=brief().mode=='demo',last=Math.max(demo?2:1,D.next.week||1,D.week&&!(demo&&D.week>2)?D.week:1);
+  const L=[['research',0],['strategy',0]];for(let w=1;w<=last;w++)L.push(['plan',w],['do',w],['review',w]);
+  const n=D.next,at=n.kind=='end'?L.length:L.findIndex(x=>x[0]==n.step&&x[1]==(x[1]?n.week:0));
+  return L.map(([k,w],i)=>({k,w,id:k+'-'+w,s:i<at?'done':i>at?'wait':D.job.busy?'work':D.job.error?'error':n.kind=='gate'?'ready':'paused'}));
+}
+const TITLE={research:'Research',strategy:'Strategy',plan:'plan',do:'do',review:'review'};
+const title=x=>x.w?`Week ${x.w}: ${TITLE[x.k]}`:TITLE[x.k];
+const WORKING={research:'Researching your market',strategy:'Writing your strategy',plan:'Planning the week and preparing each action',do:'Carrying out the actions',review:'Gathering results and learning from them'};
+function summary(x){
+  const A=wk('Actions',x.w);
+  if(x.s=='work')return WORKING[x.k];
+  if(x.s=='error')return'This step stopped before it finished';
+  if(x.s=='paused')return'Ready to continue';
+  if(x.k=='do'){const y=A.filter(r=>r.status=='yours').length,d=A.filter(r=>r.status=='done').length,m=A.filter(r=>r.status=='sent').length;return[d&&d+' done',m&&m+' with Muse',y&&y+' waiting for you'].filter(Boolean).join(', ')||'Actions are set'}
+  if(x.s=='ready')return'Ready for your review';
+  if(x.k=='research'){const t=wk('Trends',1).filter(r=>r.decision=='use').length;const n=(c,x)=>`${c} ${x}${c==1?'':'s'}`;return`${n(S('Facts').length,'fact')}, ${n(S('Sources').length,'source')}, ${n(t,'trend')} to use`}
+  if(x.k=='strategy')return(version(maxV()).find(r=>r.section=='Audience')||{}).detail||'Approved';
+  if(x.k=='plan')return(wk('Objectives',x.w)[0]||{}).objective||A.length+' actions';
+  return(wk('Metrics',x.w).find(r=>r.metric=='headline')||{}).value||'Reviewed';
+}
+
+// Business cards
+const BIZ=[['visits','Website visits'],['signups','Signups'],['trials','Free trials'],['revenue','Revenue'],['followers','Instagram followers']];
+const has=v=>v!==''&&v!=null&&!isNaN(Number(v));
+function biz(){
+  const B=S('Business');if(!B.length)return'';
+  return`<div><h3>Your business, week by week</h3>${B.some(r=>sim(r.note))?SIM:''}</div><ul tabindex="0" aria-label="Business metrics">${BIZ.map(([m,label])=>{
+    const R=B.filter(r=>r.metric==m).slice(-8),last=R[R.length-1],prev=R[R.length-2];
+    const note=last?.note&&!sim(last.note)?String(last.note):'';
+    if(!last||!has(last.value))return`<li><span class="sm s">${label}</span><strong class="none">${esc(note||(last?'No data yet':'Not connected'))}</strong><span class="sm s">${esc(last?.source||'')}</span></li>`;
+    const f=v=>(m=='revenue'?'$':'')+Number(v).toLocaleString('en-US',{maximumFractionDigits:2}),v=Number(last.value);
+    const ch=prev&&has(prev.value)&&Number(prev.value)!==0?Math.round(100*(v-Number(prev.value))/Math.abs(Number(prev.value))):null;
+    const V=R.filter(r=>has(r.value)).map(r=>Number(r.value)),lo=Math.min(...V),hi=Math.max(...V),pt=V.map((y,i)=>[V.length>1?i*100/(V.length-1):50,hi>lo?30-26*(y-lo)/(hi-lo):17]);
+    const col=ch==null||ch==0?'var(--soft)':ch>0?'var(--ok)':'var(--hot)';
+    return`<li><span class="sm s">${label}</span><strong>${f(v)}</strong><span class="sm ${ch>0?'up':ch<0?'dn':'s'}">${ch==null?'No earlier week':ch==0?'No change':(ch>0?'Up ':'Down ')+Math.abs(ch)+'% on last week'}</span><svg viewBox="0 0 100 34" preserveAspectRatio="none" role="img" aria-label="${label}, last ${V.length} ${V.length==1?'week':'weeks'}: ${V.map(f).join(', ')}">${V.length>1?`<polyline points="${pt.map(q=>q.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`:`<path d="M0 17H100" stroke="var(--line)" stroke-width="2" vector-effect="non-scaling-stroke"/>`}</svg></li>`}).join('')}</ul>`;
+}
+
+// Pieces
+function team(x){
+  const L=S('Log').filter(r=>r.step==x.k&&Number(r.week)===x.w&&r.who!='Owner');
+  if(!L.length)return`<ul class="team"><li>${av('Researcher')}<div><b>Getting started</b><span class="m">Bringing in the team</span></div>${ic('work','xs')}</li></ul>`;
+  const by=new Map();for(const r of L){by.delete(r.who);by.set(r.who,r)}
+  const now=Date.now(),last=L[L.length-1];
+  const N=w=>L.filter(r=>r.who==w&&now-Date.parse(r.time)<45000).length;
+  return`<ul class="team" aria-label="Agents on this step">${[...by.values()].reverse().map(r=>{const on=r===last||now-Date.parse(r.time)<45000,n=N(r.who);return`<li class="${on?'':'off'}">${av(r.who)}<div><b>${esc(r.who)}${on&&r.who=='Creator'&&n>1?` <span class="s" style="font-weight:400">&times;${n}</span>`:''}</b><span class="m">${esc(r.message)}</span></div>${ic(on?'work':'done','xs')}</li>`}).join('')}</ul>`;
+}
+const history=x=>{const L=S('Log').filter(r=>r.step==x.k&&Number(r.week)===x.w);return L.length?`<details data-k="log-${x.id}" ${open['log-'+x.id]?'open':''}><summary>What the team did (${L.length})</summary><ol class="log">${L.map(r=>`<li><b>${esc(r.who)}</b><span>${esc(r.message)}</span></li>`).join('')}</ol></details>`:''};
+const TAG={prepared:['','Ready'],flagged:['ready','Needs your check'],approved:['','Next'],sent:['','With Muse'],held:['','Not sent'],done:['done','Done'],yours:['ready','Your turn']};
+const status=r=>r.status=='planned'&&!D.job.busy?'<span class="tag">Waiting</span>':r.status=='planned'?`<span class="tag">${ic('work','xs')}Working</span>`:`<span class="tag ${(TAG[r.status]||['',''])[0]}">${esc((TAG[r.status]||['',r.status])[1])}</span>`;
+function thumb(r){
+  const k=KIND[r.action]||'blog',f=files(r),img=f.find(x=>/\.(png|jpe?g|webp)$/i.test(x));
+  if(img&&r.status!='planned')return`<span class="th"><img src="${esc(media(r,img))}" alt=""></span>`;
+  return`<span class="th" style="background:${TINT[k]}">${svg(k)}</span>`;
+}
+const doer=r=>r.doneBy=='Email'?(D.connections?.email?'Resend':'You, from a draft'):r.doneBy;
+const ownLink=r=>{const d=json(r.data);return r.action=='Reddit Post'?reddit(d):''};
+const reddit=d=>{const s=String(d.subreddit||'').replace(/^\/?r\//,'').replace(/[^\w]/g,'');return s?`https://www.reddit.com/r/${s}/submit?title=${encodeURIComponent(d.title||'')}&text=${encodeURIComponent(d.body||'')}`:''};
+function result(r){
+  if(r.status=='yours')return'<span class="s">Not done</span>';
+  if(r.status=='held'&&r.result==='')return'<span class="s">Not sent</span>';
+  if(r.result===''||r.result==null)return'<span class="s">No data</span>';
+  return`<span class="nw ${Number(r.result)>=Number(r.target)?'up':'dn'}">${esc(num(r.result))} ${esc(r.unit)}</span>${sim(r.resultSource)?'<br>'+SIM:''}`;
+}
+function table(x){
+  const A=wk('Actions',x.w),o=wk('Objectives',x.w)[0],res=x.k=='review',cur=D.next.week===x.w&&x.k=='do';
+  if(!A.length)return'';
+  const c=r=>r.action+', '+r.title;
+  return`${o?`<div class="obj"><h3>${esc(o.objective)}</h3><span class="s">Objective: ${num(o.targetViews)} views and ${num(o.targetSignups)} signups</span></div>`:''}<table><thead><tr><th>Action</th><th>What the AI will do</th><th>Target</th><th>Done by</th><th>Status</th>${res?'<th>Result</th>':''}</tr></thead><tbody>${A.map(r=>`<tr><td class="a"><button type="button" class="pv" data-p="${esc(r.id)}" ${r.status=='planned'?'disabled':''} aria-label="Open ${esc(c(r))}">${thumb(r)}<span><span class="n">${esc(r.action)}</span><small>${esc(r.title)}</small></span></button></td><td class="w s">${esc(r.why)}</td><td class="t nw" data-l="Target">${num(r.target)} ${esc(r.unit)}</td><td class="by s" data-l="By">${esc(doer(r))}</td><td class="z"><span class="st">${status(r)}${cur&&r.status=='yours'?`<button type="button" class="b mini" data-a="done" data-id="${esc(r.id)}" aria-label="Mark done: ${esc(r.action)}">Mark done</button>`:''}</span></td>${res?`<td class="r" data-l="Result">${result(r)}</td>`:''}</tr>`).join('')}</tbody></table>`;
+}
+function trends(w){
+  const T=wk('Trends',w),U=T.filter(r=>r.decision=='use');
+  if(!T.length)return'';
+  return`<div><h3>What is trending this week</h3>${U.length?`<ul class="s">${U.map(r=>`<li>${a(r.url,r.name)}${r.date?` <span class="sm">(${esc(new Date(r.date).toLocaleDateString('en-US',{month:'short',day:'numeric'}).replace('Invalid Date',r.date))})</span>`:''}</li>`).join('')}</ul>`:'<p class="s">No trend fits this business this week.</p>'}</div>`;
+}
+function research(){const b=brief();return`<div class="three">${b.complaint?`<div><h3>What customers complain about</h3><p class="s">${esc(b.complaint)}</p></div>`:''}${b.gap?`<div><h3>Where competitors leave room</h3><p class="s">${esc(b.gap)}</p></div>`:''}${trends(1)}</div>${S('Facts').length?`<details data-k="facts" ${open.facts?'open':''}><summary>Facts your marketing may state (${S('Facts').length})</summary><ul class="log">${S('Facts').map(r=>`<li style="grid-template-columns:1fr"><span>${esc(r.fact)}</span></li>`).join('')}</ul></details>`:''}`}
+function strategy(v){
+  const R=version(v),old=v>1?version(v-1):null,g=s=>R.find(r=>r.section==s)||{detail:''};
+  if(!R.length)return'';
+  const d=s=>{const t=String(g(s).detail),o=old?.find(r=>r.section==s);return old&&o&&String(o.detail)!==t?`<mark>${esc(t)}</mark>`:esc(t)};
+  return`<p class="say">${d('Position')}</p>${v>1||/owner/i.test(g('Why this version').detail)?`<p><strong>Version ${v}.</strong> <span class="s">${esc(g('Why this version').detail)}</span></p>`:''}<div class="three">${['Audience','Four-week goal','Insight','Not doing'].filter(s=>g(s).detail).map(s=>`<div><h3>${{Audience:'Who to win first',Insight:'The opening'}[s]||s}</h3><p class="s">${d(s)}</p></div>`).join('')}</div><div><h3>What we will say</h3><ul class="three" style="margin-top:8px">${R.filter(r=>r.section=='Message').map(r=>`<li style="margin:0"><span>${old&&!old.some(o=>o.item===r.item)?`<mark>${esc(r.item)}</mark>`:esc(r.item)}</span><p class="s sm">${esc(r.detail)}</p></li>`).join('')}</ul></div>`;
+}
+const CONN={'Google Analytics':'analytics',Instagram:'instagram',Stripe:'stripe'};
+function tiles(w){
+  const M=wk('Metrics',w).filter(r=>r.metric!='headline'),miss=Object.keys(CONN).filter(s=>!M.some(r=>r.source==s));
+  const any=M.some(r=>sim(r.note));
+  return`<div>${any?`<p class="sm s" style="margin-bottom:10px">${SIM} These results are demo numbers, not real ones.</p>`:''}<ul class="kp">${M.map(r=>{const none=r.value===''||r.value==null,n=String(r.metric),money=/revenue/i.test(n)&&!isNaN(Number(r.value));
+    const key=CONN[r.source],off=none&&(!key||!D.connections?.[key]);
+    return`<li><span class="sm s">${esc(n.charAt(0).toUpperCase()+n.slice(1))}</span><strong class="${none?'none':''}">${none?(off?'Not connected':'No data yet'):esc((money?'$':'')+(isNaN(Number(r.value))?r.value:num(Number(r.value))))}</strong><span class="sm s">${esc(r.source)}${r.note&&!/^simulated\.?$/i.test(r.note)?'. '+esc(r.note):''}</span></li>`}).concat(miss.map(s=>`<li><span class="sm s">${s}</span><strong class="none">${D.connections?.[CONN[s]]?'No data yet':'Not connected'}</strong></li>`)).join('')}</ul></div>`;
+}
+function lessons(w){
+  const L=wk('Learnings',w),H={keep:['Keep','up'],test:['Test',''],change:['Change','dn']};
+  if(!L.length)return'';
+  const why=version(w+1).find(r=>r.section=='Why this version');
+  return`<div class="three">${Object.keys(H).filter(k=>L.some(r=>r.type==k)).map(k=>`<div><h3 class="${H[k][1]}">${H[k][0]}</h3>${L.filter(r=>r.type==k).map(r=>`<p class="s" style="margin-top:8px">${esc(r.insight)}</p>${r.action?`<p class="sm" style="margin-top:4px">Next: ${esc(r.action)}</p>`:''}`).join('')}</div>`).join('')}</div>${why?`<p><strong>How the strategy changed.</strong> <span class="s">${esc(why.detail)}</span></p>`:''}`;
+}
+function gate(x){
+  const b=brief(),dis=busyPost?'disabled':'';
+  if(x.k=='do'){const A=wk('Actions',x.w),y=A.filter(r=>r.status=='yours').length,held=A.some(r=>r.status=='held'),sent=A.some(r=>r.status=='sent');
+    return`<div class="gate"><p class="sm s">${[y?`${y} ${y==1?'action needs':'actions need'} your own account. The text, links and people are ready: open each one, then mark it done.`:'',sent?'Meta Muse posts on its own schedule, and each row updates when it replies.':'',held?'Publishing is switched off, so some posts were not sent.':'',b.mode=='demo'?'Finishing the week fills in simulated results.':b.autopilot=='on'?'Autopilot reviews the week seven days after it was approved.':'Finish the week when you want the results reviewed.'].filter(Boolean).join(' ')}</p><button type="button" class="b hot" data-a="approve" ${dis}>Finish the week</button></div>`}
+  if(ask==x.id)return`<div class="gate"><label style="flex:1 1 100%">What should change?<textarea id="ask" placeholder="For example: aim at small business owners"></textarea></label><button type="button" class="b go" data-a="change" ${dis}>Send to the team</button><button type="button" class="b" data-a="ask">Cancel</button></div>`;
+  const fl=x.k=='plan'?wk('Actions',x.w).filter(r=>r.status=='flagged').length:0;
+  return`<div class="gate"><p class="sm s">${fl?`${fl} ${fl==1?'action has':'actions have'} a claim we could not confirm. Open it before you approve.`:x.k=='plan'?(D.connections.publishing?'Approving publishes the Reel, post and blog on GitHub, where anyone can see them, and hands them to Meta Muse to post.':'Publishing is off, so approving sends nothing out.')+' Open any action to see exactly what it says.':'Approving starts the plan for week 1.'}</p><button type="button" class="b" data-a="ask" data-id="${x.id}">Ask for a change</button><button type="button" class="b hot" data-a="approve" ${dis}>${x.k=='plan'?'Approve and start':'Approve strategy'}</button></div>`;
+}
+function card(x){
+  const live=x.s=='work',done=x.s=='done',show=!done||open[x.id];
+  const tag={work:'Working',ready:'Needs you',error:'Stopped',paused:'Paused',done:open[x.id]?'Hide':'View'}[x.s];
+  const head=`${ic(x.s)}<div><h2>${title(x)}</h2><span class="s sm">${esc(summary(x))}</span></div><span class="tag ${x.s=='paused'||x.s=='error'?'ready':x.s}">${tag}</span>`;
+  let body='';
+  if(show){
+    const T=x.k=='plan'||x.k=='do'||x.k=='review'?table(x):'';
+    const main=x.k=='research'?(live||!S('Facts').length?'':research()):x.k=='strategy'?strategy(maxV()):x.k=='plan'?(x.w>1?`${T}${trends(x.w)}`:T):x.k=='do'?T:T+(live?'':tiles(x.w)+lessons(x.w));
+    body=`<div class="bd">${live?team(x):''}${x.s=='error'?`<div class="err" role="alert">${esc(D.job.error)}</div>`:''}${main}${live?'':history(x)}${x.s=='ready'?gate(x):''}${x.s=='error'||x.s=='paused'?`<div class="gate"><p class="sm s">Finished work is saved, so nothing is done twice.</p><button type="button" class="b hot" data-a="run" ${busyPost?'disabled':''}>${x.s=='error'?'Try again':'Continue'}</button></div>`:''}</div>`;
+  }
+  return(done?`<button type="button" class="hd" data-o="${x.id}" aria-expanded="${!!open[x.id]}">${head}</button>`:`<div class="hd">${head}</div>`)+body;
+}
+const endCard=()=>{const v=maxV();return`<div class="hd">${ic('done')}<div><h2>Two weeks done</h2><span class="s sm">The demo stops here. A live campaign keeps going every week.</span></div></div><div class="bd">${strategy(v)}<div class="gate"><p class="sm s">Every step, decision and result is in the spreadsheet.</p><a class="b" href="#">Start another campaign</a><a class="b go" href="/sheet/${encodeURIComponent(slug)}" download>Open spreadsheet</a></div></div>`};
+
+// Patch one element without losing focus, typed text or scroll position
+function put(el,html){
+  if(el._h===html)return;
+  const f=document.activeElement,in_=el.contains(f),id=in_&&f.id,key=in_&&f.dataset&&(f.dataset.a?`[data-a="${f.dataset.a}"]${f.dataset.id?`[data-id="${f.dataset.id}"]`:''}`:f.dataset.p?`[data-p="${f.dataset.p}"]`:f.dataset.o?`[data-o="${f.dataset.o}"]`:''),sel=id&&f.selectionStart!=null?[f.selectionStart,f.selectionEnd]:null;
+  el._h=html;el.innerHTML=html;
+  el.querySelectorAll('.ic.work').forEach(e=>e.style.animationDelay=-(Date.now()%1000)+'ms');
+  const t=el.querySelector('#ask');if(t)t.value=draft;
+  if(in_){const n=id?document.getElementById(id):key?el.querySelector(key):null;if(n){n.focus({preventScroll:true});if(sel)n.setSelectionRange(...sel)}}
+}
+function draw(){
+  if(!D)return;
+  const b=brief(),L=steps(),on=b.autopilot=='on';
+  $('auto').setAttribute('aria-checked',on);$('who').textContent=b.name||slug;document.title=(b.name||slug)+' | Main Street CMO';
+  $('xl').href='/sheet/'+encodeURIComponent(slug);
+  $('mode').textContent=on?'Autopilot is on. Steps run and content is published without asking you. Actions that need your own account wait in your list.':'You approve the strategy and each week before anything is published.';
+  put($('rail'),L.map(x=>`<li class="${x.s}" ${x.s!='done'&&x.s!='wait'?'aria-current="step"':''}>${ic(x.s)}<div><b>${title(x)}</b><small>${{done:'Done',work:'Working',ready:'Needs you',error:'Stopped',paused:'Paused'}[x.s]||''}</small></div></li>`).join(''));
+  {const h=biz(),e=$('biz'),l=e.querySelector('ul')?.scrollLeft;e.hidden=!h;put(e,h);if(l)e.querySelector('ul').scrollLeft=l}
+  const feed=$('feed'),shown=L.filter(x=>x.s!='wait').map(x=>[x.id,()=>card(x)]);if(D.next.kind=='end')shown.push(['end',endCard]);
+  const cur=shown[shown.length-1][0],prev=lastKey&&$('c-'+lastKey);
+  const see=prev&&(()=>{const r=prev.getBoundingClientRect();return r.top<innerHeight&&r.bottom>60})();
+  for(const c of[...feed.children])if(!shown.some(s=>'c-'+s[0]==c.id))c.remove();
+  for(const[id,f]of shown){let c=$('c-'+id);if(!c){c=document.createElement('section');c.className='card';c.id='c-'+id;feed.append(c)}put(c,f())}
+  if(cur!=lastKey){
+    const first=!lastKey;lastKey=cur;
+    if(first?shown.length>1:see&&!/TEXTAREA|INPUT/.test(document.activeElement?.tagName)&&!$('d').open)$('c-'+cur).scrollIntoView({behavior:first||calm?'auto':'smooth',block:'start'});
+    const r=$('rail').querySelector('[aria-current]');if(r&&$('rail').scrollWidth>$('rail').clientWidth)$('rail').scrollLeft=r.offsetLeft-30;
+  }
+  const c=L.find(x=>!['done','wait'].includes(x.s)),say=c?`${title(c)}: ${{work:'working',ready:'needs your review',error:'stopped',paused:'paused'}[c.s]}`:'Campaign finished';if($('live').textContent!=say)$('live').textContent=say;
+  drawDialog();
+}
+
+// Preview dialog
+const md=t=>esc(t).split('\n').map(l=>{l=l.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,x,u)=>{const raw_=u.replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(n));return web(raw_)?`<a href="${esc(web(raw_))}" target="_blank" rel="noopener noreferrer">${x}</a>`:x}).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');const h=l.match(/^&#35;|^#{1,4} (.+)/);return h&&h[1]?`<h4>${h[1]}</h4>`:l}).join('\n').replace(/<\/h4>\n+/g,'</h4>').replace(/\n{2,}<h4>/g,'\n\n<h4>');
+const copy=(t,l='Copy')=>`<button type="button" class="b mini" data-copy="${esc(t)}">${l}</button>`;
+function dialogHtml(r){
+  const d=json(r.data),f=files(r),vid=f.find(x=>/\.mp4$/i.test(x)),imgs=f.filter(x=>/\.(png|jpe?g|webp)$/i.test(x));
+  const gateNow=D.next.kind=='gate'&&D.next.step=='plan'&&Number(r.week)===D.next.week&&!D.job.busy;
+  const vis=vid?`<div class="vis"><video controls playsinline preload="metadata" src="${esc(media(r,vid))}" ${imgs[0]?`poster="${esc(media(r,imgs[0]))}"`:''} aria-label="${esc(d.alt||r.title)}"></video></div>`:imgs.length?`<div class="vis"><div class="slides" id="slides" tabindex="0" aria-label="${esc(d.alt||'Slides')}">${imgs.map((x,i)=>`<img src="${esc(media(r,x))}" alt="${esc(d.lines?.[i]||'Slide '+(i+1))}">`).join('')}</div>${imgs.length>1?`<nav aria-label="Slides"><button type="button" data-s="-1">Previous</button><span id="sn">1 of ${imgs.length}</span><button type="button" data-s="1">Next</button></nav>`:''}</div>`:'';
+  let body;
+  if(Array.isArray(d.items)){const ppl=/follow/i.test(r.action);body=`<div><h3>${ppl?'People to follow':'Posts and a comment for each'} (${d.items.length})</h3><ul class="ppl">${d.items.map(x=>`<li><div>${a(x.url,x.who||x.url)}<p class="s sm" style="margin-top:3px">${esc(x.text)}</p></div><div class="row">${ppl?'':copy(x.text)}${web(x.url)?a(x.url,ppl?'Open profile':'Open post','b mini'):''}</div></li>`).join('')}</ul></div>`}
+  else if(d.markdown!=null)body=`<div><h3>Article</h3><div class="doc">${md(d.markdown)}</div></div>`;
+  else if(d.subreddit!=null)body=`<div><h3>r/${esc(String(d.subreddit).replace(/^\/?r\//,''))}</h3><div class="doc"><strong>${esc(d.title)}</strong>\n\n${esc(d.body)}</div><div class="row" style="margin-top:12px">${reddit(d)?a(reddit(d),'Open in Reddit','b mini'):''}${copy(d.title+'\n\n'+d.body,'Copy text')}</div></div>`;
+  else if(d.subject!=null)body=`<div><h3>Subject: ${esc(d.subject)}</h3><div class="doc">${esc(d.body)}</div><div class="row" style="margin-top:12px"><a class="b mini" href="mailto:?subject=${encodeURIComponent(d.subject)}&amp;body=${encodeURIComponent(d.body||'')}">Open in email</a>${copy(d.body||'','Copy text')}</div></div>`;
+  else if(d.caption!=null)body=`<div><h3>Caption</h3><p style="white-space:pre-wrap">${esc(d.caption)}</p><div class="row" style="margin-top:10px">${copy(d.caption,'Copy caption')}</div></div>${vis?'':`<div><h3>On screen</h3><div class="doc">${esc((d.lines||[]).join('\n'))}</div></div>`}`;
+  else body=`<div class="doc">${esc(r.text||'Nothing here yet.')}</div>`;
+  const src=web(r.inspiredBy),named=src&&(S('Trends').find(t=>web(t.url)===src)?.name||S('Sources').find(t=>web(t.url)===src)?.title);
+  return`<button type="button" class="x" data-a="shut" aria-label="Close">&times;</button><div class="dlg ${vis?'med':''}">${vis}<div class="side"><div style="padding-right:48px"><span class="s sm">${esc(r.action)}. Done by: ${esc(doer(r))}</span><h2 id="dt" style="margin-top:2px">${esc(d.title&&d.markdown!=null?d.title:r.title)}</h2></div><div class="row">${status(r)}${web(r.postUrl)?a(r.postUrl,'See it live','b mini'):''}${web(r.pr)?a(r.pr,'Pull request','b mini'):''}${r.status=='yours'&&D.next.step=='do'&&D.next.week===Number(r.week)?`<button type="button" class="b mini hot" data-a="done" data-id="${esc(r.id)}">Mark done</button>`:''}</div>
+${r.check?`<div class="${r.status=='flagged'?'err':''}"><h3>Fact check</h3><p class="${r.status=='flagged'?'':'s'}">${esc(r.check)}</p></div>`:''}${body}
+<div><h3>Why this action</h3><p class="s">${esc(r.why)}. Target: ${num(r.target)} ${esc(r.unit)}.</p></div><div><h3>What it tests</h3><p class="s">${esc(r.hypothesis)}</p></div>${src?`<div><h3>Inspired by</h3><p class="s">${a(src,named||new URL(src).hostname)}</p></div>`:r.inspiredBy=='learning'?'<div><h3>Inspired by</h3><p class="s">What last week taught us</p></div>':''}
+${gateNow?`<div class="gate"><label style="flex:1 1 100%">Ask for a change<textarea id="rev" placeholder="For example: make it funnier"></textarea></label><button type="button" class="b go" data-a="revise" data-id="${esc(r.id)}" ${busyPost?'disabled':''}>Send change</button></div>`:''}</div></div>`;
+}
+function drawDialog(force){
+  if(!dlg||!$('d').open&&!force)return;
+  const r=S('Actions').find(x=>x.id===dlg.id);if(!r)return $('d').close();
+  const h=dialogHtml(r);if(h===dlg.html)return;
+  const v=$('d').querySelector('video');
+  if(v&&!v.paused&&!v.ended&&dlg.data===r.data&&!force)return; // wait: the video is playing
+  const t=$('rev'),txt=t?t.value:dlg.text||'',foc=document.activeElement?.id,sel=t&&foc=='rev'?[t.selectionStart,t.selectionEnd]:null,top=$('d').scrollTop,left=$('slides')?.scrollLeft,at=dlg.data===r.data&&v?v.currentTime:0;
+  dlg.html=h;dlg.data=r.data;dlg.text=txt;$('d').innerHTML=h;
+  if($('rev')){$('rev').value=txt;if(sel){$('rev').focus({preventScroll:true});$('rev').setSelectionRange(...sel)}}
+  $('d').scrollTop=top;const s=$('slides');if(s){if(left)s.scrollLeft=left;s.addEventListener('scroll',()=>{const n=$('sn');if(n)n.textContent=Math.round(s.scrollLeft/s.clientWidth)+1+' of '+s.children.length},{passive:true})}
+  const nv=$('d').querySelector('video');if(nv&&at)nv.currentTime=at;
+}
+
+// Polling
+async function poll(){
+  clearTimeout(timer);const me=++seq,s=slug;if(!s)return;
+  try{
+    const r=await fetch('/api/'+encodeURIComponent(s),{cache:'no-store'});const t=await r.text();
+    if(me!=seq||s!=slug)return;
+    let d;try{d=JSON.parse(t)}catch{throw new Error('The app did not answer')}
+    if(!r.ok||d.error){if(!D){toast(d.error||'Campaign not found');location.hash='';return}throw new Error(d.error)}
+    D=d;D.job||={busy:false,error:''};
+    // While agents work, redraw each second too, so quiet agents fade on time.
+    raw=t;draw();
+  }catch(e){if(me!=seq)return;if(D)toast('Lost contact with the app. Trying again.')}
+  if(me==seq)timer=setTimeout(poll,D?.job?.busy?1000:5000);
+}
+async function post(path,body,ok){
+  if(busyPost)return;busyPost=true;draw();
+  try{await api(`/${encodeURIComponent(slug)}${path}`,body);ok?.()}catch(e){toast(e.message)}
+  busyPost=false;draw();drawDialog();await poll();
+}
+const ACT={
+  approve:()=>post('/approve',{},()=>{ask='';draft=''}),
+  run:()=>post('/run',{}),
+  ask:b=>{ask=ask?'':b.dataset.id;draw();$('ask')?.focus()},
+  change:()=>{const t=draft.trim();if(!t)return $('ask').focus();post('/change',{text:t},()=>{ask='';draft=''})},
+  done:b=>post('/done',{id:b.dataset.id}),
+  revise:b=>{const t=$('rev').value.trim();if(!t)return $('rev').focus();post('/revise',{id:b.dataset.id,text:t},()=>{$('d').close();toast('Sent to the Creator')})},
+  shut:()=>$('d').close(),
+};
+async function route(){
+  const h=decodeURIComponent(location.hash.slice(1));slug=h;D=null;raw='';lastKey='';open={};ask='';draft='';seq++;clearTimeout(timer);if($('d').open)$('d').close();
+  $('feed').replaceChildren();$('rail')._h='';$('start').hidden=!!h;$('run').hidden=!h;$('biz').hidden=true;$('biz')._h='';scrollTo(0,0);
+  if(h){$('who').textContent='Opening';return poll()}
+  document.title='Main Street CMO';hint();
+  try{const{campaigns}=await api('');$('past').hidden=!campaigns.length;$('list').innerHTML=campaigns.map(c=>`<li><a class="b" href="#${encodeURIComponent(c.slug)}">${esc(c.name||c.slug)}</a></li>`).join('')}catch(e){toast(e.message)}
+}
+const hint=()=>{$('auto').setAttribute('aria-checked',startAuto);$('hint').textContent=startAuto?'Autopilot is on: steps run and content is published without asking you.':"You approve the strategy and each week's plan. Turn on Autopilot to let it run without asking."};
+document.addEventListener('click',e=>{
+  if(e.target==$('d'))return $('d').close();
+  const b=e.target.closest('button');if(!b)return;const q=b.dataset;
+  if(b.id=='auto'){if(!slug){startAuto=!startAuto;return hint()}if(D)post('/autopilot',{on:brief().autopilot!='on'})}
+  else if(q.copy!=null)navigator.clipboard.writeText(q.copy).then(()=>{const t=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=t,1500)},()=>toast('Copying is blocked. Select the text instead.'));
+  else if(q.s){const s=$('slides');s.scrollBy({left:q.s*s.clientWidth,behavior:calm?'auto':'smooth'})}
+  else if(q.p){dlg={id:q.p,html:'',text:''};drawDialog(true);$('d').showModal();$('d').scrollTop=0}
+  else if(q.o){open[q.o]=!open[q.o];draw()}
+  else if(q.a)ACT[q.a](b);
+});
+document.addEventListener('input',e=>{if(e.target.id=='ask')draft=e.target.value});
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k&&open[k]!=e.target.open){open[k]=e.target.open}},true);
+document.addEventListener('keydown',e=>{if(e.target.id=='slides'&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();e.target.scrollBy({left:(e.key=='ArrowRight'?1:-1)*e.target.clientWidth})}});
+$('d').addEventListener('close',()=>{$('d').innerHTML='';dlg=null});
+$('f').addEventListener('submit',async e=>{e.preventDefault();$('sub').disabled=true;
+  try{const r=await api('',{website:$('website').value.trim(),name:$('name').value.trim(),location:$('location').value.trim(),goal:$('goal').value,autopilot:startAuto,demo:$('demo').checked});$('f').reset();location.hash=encodeURIComponent(r.slug)}catch(x){toast(x.message)}
+  $('sub').disabled=false});
+addEventListener('hashchange',route);
+$('hero').innerHTML='<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#ff7a3d"/><stop offset=".75" stop-color="#ffd08a"/></linearGradient></defs><rect width="400" height="600" fill="url(#g)"/><circle cx="285" cy="190" r="98" fill="#fff3d6" opacity=".16"/><circle cx="285" cy="190" r="56" fill="#fff3d6"/><path d="M0 360Q90 270 190 335T400 300V600H0z" fill="#c2401c" opacity=".62"/><path d="M0 410Q120 330 230 410T400 385V600H0z" fill="#c2401c"/><path d="M0 490Q100 410 220 470T400 440V600H0z" fill="#7d2216"/><path d="M0 545Q140 490 260 540T400 520V600H0z" fill="#3b100f"/></svg><p class="q1">It researches, plans, posts and learns. You say yes.</p>';
+route();
+}</script></body></html>

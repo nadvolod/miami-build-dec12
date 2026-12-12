@@ -1,11 +1,15 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { createReadStream } from "node:fs";
+import { createReadStream, existsSync, readFileSync } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
+import { parseEnv } from "node:util";
 import { changeAction, changeStep, log, run } from "./agent.ts";
 import { readMuseReports } from "./github.ts";
 import { connections, pullBusiness } from "./metrics.ts";
 import { approve, autopilotMayPass, brief, create, currentWeek, DATA_DIR, fileFor, list, load, nextStep, setBrief, slugify, update } from "./store.ts";
+
+// This file wins over the shell, which node --env-file does not do: a stale key there would break every run.
+if (existsSync(".env.local")) Object.assign(process.env, parseEnv(readFileSync(".env.local", "utf8")));
 
 const PORT = Number(process.env.PORT ?? 4321);
 const jobs = new Map<string, { busy: boolean; error: string }>();
