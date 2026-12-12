@@ -46,7 +46,7 @@ Open http://localhost:4321. Choose **Demo mode** to see two weeks without waitin
 
 ## Optional connections
 
-Press **Connect** on a number in the app to link Google Analytics or Stripe. Meta Muse reports Instagram followers and post views in each week's pull request, so there is nothing to connect. Each one is tested before it is saved, and read-only access is enough. The keys stay on this computer, in `.env.local` and `data/`. Anything missing is shown as "Not connected", never as zero.
+Press **Connect** on a number in the app to link Google Analytics or Stripe. Meta Muse reports Instagram followers and post views in each week's pull request, so there is nothing to connect. Each one is tested before it is saved, and read-only access is enough. A connection belongs to one website: every campaign for that website shares it, and no other business sees it. The keys stay on this computer, in `data/accounts/`. Anything missing is shown as "Not connected", never as zero.
 
 Press **Connect Google Sheet** and paste a link to have the app keep a Sheet up to date. It writes through the Google Sheets connector of your Claude account, so you need [Claude Code](https://claude.com/claude-code) signed in and that connector added. The app does not read changes back; to edit what the team uses, edit the Excel file.
 
@@ -54,7 +54,7 @@ Publishing is set in `.env.local`:
 
 | Setting | What it adds |
 | --- | --- |
-| `GITHUB_REPO=owner/name` | Publishing. Needs the `gh` CLI signed in, and GitHub Pages serving `/docs` on `main` |
+| `GITHUB_REPO=owner/name` | Lets a business publish, once you press **Turn on publishing** in its plan. Needs the `gh` CLI signed in, and GitHub Pages serving `/docs` on `main` |
 
 For Meta Muse, paste the prompt in [`MUSE.md`](./MUSE.md) once.
 

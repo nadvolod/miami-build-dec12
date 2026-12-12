@@ -1,36 +1,24 @@
 // Results come from the business's own accounts. A source without access is recorded as "not connected", never as zero.
 import { actionByName } from "./actions.ts";
-import { analyticsReport, connections, json } from "./connect.ts";
+import { accounts, analyticsReport, connections, json, type Accounts } from "./connect.ts";
 import { approvalOf, brief, DEMO_WEEKS, isDemo, load, update, type Campaign, type Row } from "./store.ts";
 
 type Pulled = { metrics: [metric: string, value: number][]; perAction?: Record<string, number> };
 
-async function analytics(slug: string, week: number, since: Date): Promise<Pulled> {
-  const report = await analyticsReport({
-      dateRanges: [{ startDate: since.toISOString().slice(0, 10), endDate: "today" }],
-      dimensions: [{ name: "sessionManualAdContent" }],
-      metrics: [{ name: "sessions" }, { name: "keyEvents" }],
-      dimensionFilter: { filter: { fieldName: "sessionCampaignName", stringFilter: { value: `${slug}-w${week}` } } },
-    });
-  const rows: [string, number, number][] = (report.rows ?? []).map((r: any) => [r.dimensionValues[0].value, Number(r.metricValues[0].value), Number(r.metricValues[1].value)]);
-  return {
-    metrics: [["visits", rows.reduce((n, r) => n + r[1], 0)], ["signups", rows.reduce((n, r) => n + r[2], 0)]],
-    perAction: Object.fromEntries(rows.map((r) => [r[0], r[1]])),
-  };
-}
+/** Signups are the website's own signup event. A site without one uses whatever its owner marked as a key event. */
+const signupsMetric = (a: Accounts) => ({ metrics: [{ name: a.signupEvent ? "eventCount" : "keyEvents" }], filter: a.signupEvent ? { filter: { fieldName: "eventName", stringFilter: { value: a.signupEvent } } } : undefined });
 
-async function instagram(actions: Row[]): Promise<Pulled> {
-  const headers = { authorization: `Bearer ${process.env.INSTAGRAM_ACCESS_TOKEN}` };
-  const media = await json("https://graph.instagram.com/me/media?fields=id,permalink&limit=100", { headers });
-  const code = (u: unknown) => /\/(?:p|reel)\/([\w-]+)/.exec(String(u))?.[1];
-  const perAction: Record<string, number> = {};
-  for (const a of actions) {
-    const post = code(a.postUrl) && media.data.find((m: any) => code(m.permalink) === code(a.postUrl));
-    if (!post) continue;
-    const r = await json(`https://graph.instagram.com/${post.id}/insights?metric=views`, { headers });
-    perAction[String(a.id)] = Number(r.data[0].values?.[0]?.value ?? r.data[0].total_value?.value);
-  }
-  return { metrics: [["views", Object.values(perAction).reduce((n, v) => n + v, 0)]], perAction };
+async function analytics(a: Accounts, slug: string, week: number, since: Date): Promise<Pulled> {
+  const campaign = { filter: { fieldName: "sessionCampaignName", stringFilter: { value: `${slug}-w${week}` } } };
+  const common = { dateRanges: [{ startDate: since.toISOString().slice(0, 10), endDate: "today" }], dimensions: [{ name: "sessionManualAdContent" }] };
+  const s = signupsMetric(a);
+  const [visits, signups] = await Promise.all([
+    analyticsReport(a, { ...common, metrics: [{ name: "sessions" }], dimensionFilter: campaign }),
+    analyticsReport(a, { ...common, metrics: s.metrics, dimensionFilter: s.filter ? { andGroup: { expressions: [campaign, s.filter] } } : campaign }),
+  ]);
+  const rows = (report: any): [string, number][] => (report.rows ?? []).map((r: any) => [r.dimensionValues[0].value, Number(r.metricValues[0].value)]);
+  const total = (report: any) => rows(report).reduce((n, r) => n + r[1], 0);
+  return { metrics: [["visits", total(visits)], ["signups", total(signups)]], perAction: Object.fromEntries(rows(visits)) };
 }
 
 const MONTHLY: Record<string, number> = { day: 365 / 12, week: 52 / 12, month: 1, year: 1 / 12 };
@@ -45,8 +33,8 @@ export function mrrAt(subs: any[], time: number) {
   return Math.round(cents) / 100;
 }
 
-async function subscriptions() {
-  const headers = { authorization: `Bearer ${process.env.STRIPE_RESTRICTED_KEY}` };
+async function subscriptions(a: Accounts) {
+  const headers = { authorization: `Bearer ${a.stripeKey}` };
   const rows: any[] = [];
   for (let after = ""; ; ) {
     const page = await json(`https://api.stripe.com/v1/subscriptions?status=all&limit=100${after}`, { headers });
@@ -56,8 +44,8 @@ async function subscriptions() {
   }
 }
 
-async function stripe(since: Date): Promise<Pulled> {
-  const subs = await subscriptions();
+async function stripe(a: Accounts, since: Date): Promise<Pulled> {
+  const subs = await subscriptions(a);
   const trials = subs.filter((s) => s.trial_start && s.created * 1000 >= since.getTime()).length;
   return { metrics: [["trials", trials], ["new MRR", Math.round((mrrAt(subs, Date.now()) - mrrAt(subs, since.getTime())) * 100) / 100]] };
 }
@@ -105,6 +93,7 @@ export async function pullBusiness(slug: string, newWeek = false) {
     return void (await update(slug, (x) => void x.Business.push(...rows)));
   }
 
+  const a = accounts(brief(c).website), on = connections(brief(c).website);
   const now = Date.now();
   const since = new Date(now - (WEEKS * 7 - 1) * DAY);
   const ends = Array.from({ length: WEEKS }, (_, i) => day(now - (WEEKS - 1 - i) * 7 * DAY));
@@ -112,18 +101,21 @@ export async function pullBusiness(slug: string, newWeek = false) {
   const series = () => Array<number>(WEEKS).fill(0);
   const live = {
     analytics: async () => {
-      const r = await analyticsReport({ dateRanges: [{ startDate: day(since.getTime()), endDate: day(now) }], dimensions: [{ name: "date" }], metrics: [{ name: "sessions" }, { name: "keyEvents" }] });
-      const visits = series(), signups = series();
-      for (const row of r.rows ?? []) {
-        const i = bucket(row.dimensionValues[0].value.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3"));
-        if (i < 0) continue;
-        visits[i] += Number(row.metricValues[0].value);
-        signups[i] += Number(row.metricValues[1].value);
-      }
+      const weekly = async (metrics: object[], dimensionFilter?: object) => {
+        const r = await analyticsReport(a, { dateRanges: [{ startDate: day(since.getTime()), endDate: day(now) }], dimensions: [{ name: "date" }], metrics, dimensionFilter });
+        const weeks = series();
+        for (const row of r.rows ?? []) {
+          const i = bucket(row.dimensionValues[0].value.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3"));
+          if (i >= 0) weeks[i] += Number(row.metricValues[0].value);
+        }
+        return weeks;
+      };
+      const s = signupsMetric(a);
+      const [visits, signups] = await Promise.all([weekly([{ name: "sessions" }]), weekly(s.metrics, s.filter)]);
       return { visits, signups };
     },
     stripe: async () => {
-      const subs = await subscriptions();
+      const subs = await subscriptions(a);
       const trials = series();
       for (const x of subs) {
         const i = bucket(day(x.created * 1000));
@@ -131,17 +123,12 @@ export async function pullBusiness(slug: string, newWeek = false) {
       }
       return { trials, mrr: ends.map((e) => mrrAt(subs, Math.min(now, Date.parse(e) + DAY))) };
     },
-    instagram: async () => {
-      // Instagram gives only today's count, so its trend builds up from the first week here.
-      const me = await json("https://graph.instagram.com/me?fields=followers_count", { headers: { authorization: `Bearer ${process.env.INSTAGRAM_ACCESS_TOKEN}` } });
-      return { followers: [Number(me.followers_count)] };
-    },
   };
   const rows: Row[] = [];
-  for (const key of ["analytics", "stripe", "instagram"] as const) {
+  for (const key of ["analytics", "stripe"] as const) {
     let got: Record<string, number[]> = {};
-    let note = connections()[key] ? "" : "not connected";
-    if (!note) got = await live[key]().catch(() => ((note = "could not be read"), {}));
+    let note = on[key] ? "" : "not connected";
+    if (!note) got = await live[key]().catch((e) => (console.error(`${slug} ${key}:`, e instanceof Error ? e.message : e), (note = "could not be read"), {}));
     for (const [metric, source] of BUSINESS) {
       if (source !== key) continue;
       const values = got[metric];
@@ -150,9 +137,9 @@ export async function pullBusiness(slug: string, newWeek = false) {
     }
   }
   await update(slug, (x) => {
-    const connected = connections().instagram;
-    const history = x.Business.filter((b) => b.metric === "followers" && b.value !== "" && (!connected || Date.parse(String(b.weekEnding)) <= now - 6.5 * DAY));
-    x.Business = [...history, ...rows.filter((r) => connected || r.metric !== "followers" || !history.length)];
+    // Followers come from Muse, one count a week, so they are kept rather than pulled again.
+    const followers = x.Business.filter((b) => b.metric === "followers" && b.value !== "");
+    x.Business = [...rows, ...(followers.length ? followers : [{ weekEnding: ends.at(-1)!, metric: "followers", source: "Meta Muse", value: "", note: "not reported yet" }])];
   });
 }
 
@@ -178,12 +165,13 @@ export async function pullMetrics(slug: string, week: number, log: (who: string,
   const since = new Date(String(approvalOf(c, "plan", week)?.time ?? Date.now()));
   const demo = isDemo(c);
   const fake = demo ? simulate(actions) : undefined;
-  const live = { instagram: () => instagram(actions), analytics: () => analytics(slug, week, since), stripe: () => stripe(since) };
+  const a = accounts(brief(c).website), on = connections(brief(c).website);
+  const live = { analytics: () => analytics(a, slug, week, since), stripe: () => stripe(a, since) };
   const rows: Row[] = [];
   const results: Record<string, number> = {};
   const pulledAt = new Date().toISOString();
   for (const key of Object.keys(SOURCES) as (keyof typeof SOURCES)[]) {
-    const fromMuse = key === "instagram" && !demo && !connections().instagram;
+    const fromMuse = key === "instagram" && !demo;
     const source = fromMuse ? "Meta Muse" : SOURCES[key];
     await log(source, fromMuse ? "Reading the views it reported" : `Pulling ${METRICS[key].join(" and ")}`);
     let pulled: Pulled | undefined = fake?.[key];
@@ -192,8 +180,8 @@ export async function pullMetrics(slug: string, week: number, log: (who: string,
       const reported = actions.filter((a) => a.unit === "views" && a.result !== "");
       if (reported.length) pulled = { metrics: [["views", reported.reduce((n, a) => n + Number(a.result), 0)]] };
       else note = "not reported yet";
-    } else if (!demo) {
-      if (!connections()[key]) note = "not connected";
+    } else if (!demo && key !== "instagram") {
+      if (!on[key]) note = "not connected";
       else {
         try {
           pulled = await live[key]();

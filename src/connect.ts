@@ -1,12 +1,39 @@
-// Connecting the owner's accounts. Keys are typed into the local page, tested, and kept only on this computer.
+// Connecting a business's accounts. Keys are typed into the local page, tested, and kept only on this computer.
+// They belong to one website, so every campaign for that business shares them and no other business sees them.
 import { createSign } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
-import { chmod, mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { chmod, mkdir, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { DATA_DIR } from "./store.ts";
 
-const ENV_FILE = process.env.ENV_FILE ?? path.resolve(".env.local");
-const GOOGLE_KEY = path.join(DATA_DIR, "google-key.json");
+type GoogleKey = { client_email: string; private_key: string };
+export type Accounts = { stripeKey?: string; google?: GoogleKey; property?: string; signupEvent?: string; publish?: boolean };
+
+/** Two businesses can share a host, such as a page on a social network, so the whole address counts. */
+export function siteId(website: string) {
+  const u = new URL(website);
+  return encodeURIComponent(u.hostname.toLowerCase().replace(/^www\./, "") + u.pathname.replace(/\/+$/, "") + u.search).slice(0, 180);
+}
+const fileOf = (website: string) => path.join(DATA_DIR, "accounts", `${siteId(website)}.json`);
+export const accounts = (website: string): Accounts => (existsSync(fileOf(website)) ? JSON.parse(readFileSync(fileOf(website), "utf8")) : {});
+
+async function save(website: string, change: Accounts) {
+  const file = fileOf(website);
+  await mkdir(path.dirname(file), { recursive: true, mode: 0o700 });
+  await writeFile(`${file}.tmp`, JSON.stringify({ ...accounts(website), ...change }), { mode: 0o600 });
+  await chmod(`${file}.tmp`, 0o600);
+  await rename(`${file}.tmp`, file);
+}
+
+/** What is connected, for the page. Never the keys. */
+export function connections(website: string) {
+  const a = accounts(website);
+  return {
+    analytics: Boolean(a.google && a.property), stripe: Boolean(a.stripeKey),
+    publishing: Boolean(a.publish && process.env.GITHUB_REPO), canPublish: Boolean(process.env.GITHUB_REPO),
+    email: false, google: a.google?.client_email ?? "",
+  };
+}
 
 export async function json(url: string, init: RequestInit = {}) {
   const res = await fetch(url, { ...init, signal: AbortSignal.timeout(20_000) });
@@ -15,43 +42,21 @@ export async function json(url: string, init: RequestInit = {}) {
   return res.json() as Promise<any>;
 }
 
-export const connections = () => ({
-  analytics: Boolean(process.env.GA4_PROPERTY_ID) && existsSync(GOOGLE_KEY),
-  instagram: Boolean(process.env.INSTAGRAM_ACCESS_TOKEN),
-  stripe: Boolean(process.env.STRIPE_RESTRICTED_KEY),
-  publishing: Boolean(process.env.GITHUB_REPO),
-  email: false,
-  google: existsSync(GOOGLE_KEY) ? parseGoogleKey(readFileSync(GOOGLE_KEY, "utf8")).client_email : "",
-});
-
-type GoogleKey = { client_email: string; private_key: string };
 export function parseGoogleKey(text: string): GoogleKey {
   let k: any;
   try {
-    k = JSON.parse(text);
+    // Hosting settings often hold the same file as base64 text.
+    k = JSON.parse(text.trim().startsWith("{") ? text : Buffer.from(text, "base64").toString("utf8"));
   } catch {
-    throw new Error("That file is not a Google key. Choose the .json file you downloaded.");
+    throw new Error("That is not a Google key. Choose the .json file you downloaded, or paste all of its text.");
   }
   if (k?.type !== "service_account" || !/^[^\s@]+@[^\s@]+\.gserviceaccount\.com$/.test(k.client_email ?? "") || !String(k.private_key).includes("PRIVATE KEY")) {
-    throw new Error("That file is not a service account key. Choose the .json file from the Keys tab.");
+    throw new Error("That is not a service account key. Use the .json file from the Keys tab.");
   }
   return { client_email: k.client_email, private_key: k.private_key };
 }
 
-/** The key just chosen on the page, or the one saved earlier. */
-export function googleKey(file = ""): GoogleKey {
-  if (file) return parseGoogleKey(file);
-  if (!existsSync(GOOGLE_KEY)) throw new Error("Choose your Google key file first");
-  return parseGoogleKey(readFileSync(GOOGLE_KEY, "utf8"));
-}
-
-export async function saveGoogleKey(key: GoogleKey) {
-  await mkdir(DATA_DIR, { recursive: true });
-  await writeFile(GOOGLE_KEY, JSON.stringify({ type: "service_account", ...key }), { mode: 0o600 });
-  await chmod(GOOGLE_KEY, 0o600);
-}
-
-export async function googleToken(key = googleKey()) {
+export async function googleToken(key: GoogleKey) {
   const part = (o: object) => Buffer.from(JSON.stringify(o)).toString("base64url");
   const now = Math.floor(Date.now() / 1000);
   const aud = "https://oauth2.googleapis.com/token";
@@ -61,35 +66,21 @@ export async function googleToken(key = googleKey()) {
   return r.access_token as string;
 }
 
-export async function analyticsReport(body: object, property = process.env.GA4_PROPERTY_ID, key?: GoogleKey) {
-  const token = await googleToken(key);
+export async function analyticsReport({ google, property }: Accounts, body: object) {
+  const token = await googleToken(google!);
   return json(`https://analyticsdata.googleapis.com/v1beta/properties/${property}:runReport`, {
     method: "POST", headers: { authorization: `Bearer ${token}`, "content-type": "application/json" }, body: JSON.stringify(body),
   });
 }
 
-/** Change settings in the local file, keeping every other line as it is. */
-export async function saveSettings(values: Record<string, string>) {
-  let lines = existsSync(ENV_FILE) ? (await readFile(ENV_FILE, "utf8")).split("\n") : [];
-  for (const [name, value] of Object.entries(values)) {
-    if (!/^[\w.|-]*$/.test(value)) throw new Error("That key has characters a key never has. Copy it again.");
-    lines = lines.filter((l) => !l.startsWith(`${name}=`));
-    while (lines.at(-1) === "") lines.pop();
-    if (value) lines.push(`${name}=${value}`);
-  }
-  const tmp = `${ENV_FILE}.tmp`;
-  await writeFile(tmp, lines.join("\n") + "\n", { mode: 0o600 });
-  await rename(tmp, ENV_FILE);
-  for (const [name, value] of Object.entries(values)) {
-    if (value) process.env[name] = value;
-    else delete process.env[name];
-  }
-}
+/** The event this website records when someone finishes signing up. Empty when there is none. */
+export const signupEventIn = (names: string[]) =>
+  ["sign_up", "signup", "signup_completed", "sign_up_completed", "signup_complete", "sign_up_complete", "signup_success", "registration_completed", "complete_registration"].find((n) => names.includes(n)) ?? "";
 
 export const failed = (e: any, refused: string) => new Error(e?.status === 400 || e?.status === 401 || e?.status === 403 || e?.status === 404 ? refused : "The service did not answer. Check your internet connection and try again.");
 
 /** Test first, save only what works. */
-export async function connect(source: string, v: Record<string, string>) {
+export async function connect(website: string, source: string, v: Record<string, string>) {
   if (source === "stripe") {
     const key = v.key ?? "";
     if (/^sk_/.test(key)) throw new Error("That is your full secret key, which can move money. Create a restricted key that can only read subscriptions.");
@@ -97,15 +88,18 @@ export async function connect(source: string, v: Record<string, string>) {
     await json("https://api.stripe.com/v1/subscriptions?limit=1", { headers: { authorization: `Bearer ${key}` } }).catch((e) => {
       throw failed(e, "Stripe refused this key. Check that Subscriptions is set to Read.");
     });
-    await saveSettings({ STRIPE_RESTRICTED_KEY: key });
+    await save(website, { stripeKey: key });
   } else if (source === "analytics") {
     const property = (v.property ?? "").replace(/^properties\//, "");
     if (!/^\d{6,12}$/.test(property)) throw new Error("The property ID is a number, such as 123456789. It is not the G- code.");
-    const key = googleKey(v.file);
-    await analyticsReport({ dateRanges: [{ startDate: "7daysAgo", endDate: "today" }], metrics: [{ name: "sessions" }] }, property, key).catch((e) => {
-      throw failed(e, `Google refused. Check that ${key.client_email} is a Viewer of this property, and that the Google Analytics Data API is turned on.`);
+    const google = v.file ? parseGoogleKey(v.file) : accounts(website).google;
+    if (!google) throw new Error("Choose your Google key file, or paste its text");
+    const events = await analyticsReport({ google, property }, { dateRanges: [{ startDate: "90daysAgo", endDate: "today" }], dimensions: [{ name: "eventName" }], metrics: [{ name: "eventCount" }], limit: "1000" }).catch((e) => {
+      throw failed(e, `Google refused. Check that ${google.client_email} is a Viewer of this property, and that the Google Analytics Data API is turned on.`);
     });
-    await saveGoogleKey(key);
-    await saveSettings({ GA4_PROPERTY_ID: property });
+    await save(website, { google, property, signupEvent: signupEventIn((events.rows ?? []).map((r: any) => r.dimensionValues[0].value)) });
+  } else if (source === "publishing") {
+    if (!process.env.GITHUB_REPO) throw new Error("Add GITHUB_REPO to .env.local first. The README explains how.");
+    await save(website, { publish: true });
   } else throw new Error("Unknown account");
 }

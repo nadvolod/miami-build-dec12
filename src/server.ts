@@ -7,7 +7,7 @@ import { changeAction, changeStep, log, readStyle, redraw, run } from "./agent.t
 import { readPull } from "./github.ts";
 import { connectSheet, sheetState, syncSheet } from "./sheets.ts";
 import { COLOURS, isFont, isHex, setStyle, styleOf } from "./style.ts";
-import { connect, connections } from "./connect.ts";
+import { connect, connections, siteId } from "./connect.ts";
 import { addFollowers, pullBusiness } from "./metrics.ts";
 import { approve, autopilotMayPass, brief, create, currentWeek, DATA_DIR, fileFor, isDemo, list, load, nextStep, setBrief, slugify, update } from "./store.ts";
 
@@ -49,7 +49,7 @@ async function api(req: IncomingMessage, res: ServerResponse, [slug, action]: st
   if (req.method === "GET") {
     if (!slug) return json(res, { campaigns: await Promise.all((await list()).map(async (s) => ({ slug: s, name: brief(await load(s)).name }))) });
     const c = await load(slug);
-    return json(res, { sheets: c, next: nextStep(c), week: currentWeek(c), job: jobs.get(slug) ?? { busy: false, error: "" }, connections: connections(), sheet: sheetState(slug, c) });
+    return json(res, { sheets: c, next: nextStep(c), week: currentWeek(c), job: jobs.get(slug) ?? { busy: false, error: "" }, connections: connections(brief(c).website), sheet: sheetState(slug, c) });
   }
   if (req.method !== "POST") return json(res, { error: "Not allowed" }, 405);
   // A JSON body forces a CORS preflight, so other websites cannot post here.
@@ -57,11 +57,6 @@ async function api(req: IncomingMessage, res: ServerResponse, [slug, action]: st
   const b = await body(req);
   const text = (k: string) => String(b[k] ?? "").trim();
 
-  if (slug === "connections") {
-    await connect(text("source"), { key: text("key"), property: text("property"), file: text("file") });
-    await refresh();
-    return json(res, { ok: true, connections: connections() });
-  }
   if (!slug) {
     const id = slugify(text("name"));
     if (!id) throw new Error("Enter a business name");
@@ -101,6 +96,12 @@ async function api(req: IncomingMessage, res: ServerResponse, [slug, action]: st
       });
       await log(slug, nextStep(c), "You", `Finished: ${c.Actions.find((a) => a.id === text("id"))!.action}`);
       break;
+    }
+    case "connections": {
+      const { website } = brief(await load(slug));
+      await connect(website, text("source"), { key: text("key"), property: text("property"), file: text("file") });
+      await refresh(website);
+      return json(res, { ok: true, connections: connections(website) });
     }
     case "sheet":
       free(slug);
@@ -205,7 +206,7 @@ async function followPulls(slug: string) {
       const seen = x.PullRequests.find((p) => p.url === url)!;
       if (n && n.at !== seen.numbersAt && !isDemo(x)) {
         seen.numbersAt = n.at;
-        if (!connections().instagram) addFollowers(x, n.at, n.followers);
+        addFollowers(x, n.at, n.followers);
         for (const a of mine) if (a.unit === "views" && n.views[String(a.id)] !== undefined) Object.assign(a, { result: n.views[String(a.id)], resultSource: "Meta Muse" });
         news.push(["Meta Muse", `Reported ${n.followers} followers and the views on ${Object.keys(n.views).length} posts`, week]);
       }
@@ -235,8 +236,8 @@ async function tick() {
 setInterval(tick, 20_000);
 void tick();
 
-async function refresh() {
-  for (const slug of await list()) if (!busy(slug)) await pullBusiness(slug).catch((e) => console.error(`${slug}:`, e instanceof Error ? e.message : e));
+async function refresh(website = "") {
+  for (const slug of await list()) if (!website || siteId(brief(await load(slug)).website) === siteId(website)) await pullBusiness(slug).catch((e) => console.error(`${slug}:`, e instanceof Error ? e.message : e));
 }
-setInterval(refresh, 60 * 60_000);
+setInterval(() => refresh(), 60 * 60_000);
 void refresh();
