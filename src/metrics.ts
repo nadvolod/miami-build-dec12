@@ -113,7 +113,9 @@ export async function pullBusiness(slug: string, newWeek = false) {
         return weeks;
       };
       const [visits, signups] = await Promise.all([weekly(VISITS), a.signupEvent ? weekly([{ name: "eventCount" }], signupFilter(a)) : undefined]);
-      return signups ? { visits, signups } : { visits };
+      const weeks: Record<string, number[]> = { visits };
+      if (signups) weeks.signups = signups;
+      return weeks;
     },
     stripe: async () => {
       const subs = await subscriptions(a);
