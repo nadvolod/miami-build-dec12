@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { chromium, type Browser } from "playwright";
 import { DATA_DIR } from "./store.ts";
+import type { Voice } from "./voice.ts";
 
 const exec = promisify(execFile);
 const TEMPLATE = fileURLToPath(new URL("./media.html", import.meta.url));
@@ -88,6 +89,12 @@ export function boldTiming(lines: string[]) {
   let at = 0;
   const starts = beats.map((b) => ((at += b) - b) * BEAT);
   return { starts, total: at * BEAT };
+}
+
+/** With a narrator, every line appears as it is spoken. The bold scene still ends on a whole beat. */
+export function spokenTiming({ starts, end }: Pick<Voice, "starts" | "end">, bold: boolean) {
+  const total = end + 1.2;
+  return { starts, total: bold ? Math.ceil(total / BEAT) * BEAT : total };
 }
 
 /** Original music: soft chords with a slow plucked melody, written here note by note. */
@@ -201,9 +208,9 @@ async function open(browser: Browser, w: number, h: number, options: object) {
   return page;
 }
 
-async function video(browser: Browser, tmp: string, lines: string[], scene: string, brand: Look) {
+async function video(browser: Browser, tmp: string, lines: string[], scene: string, brand: Look, voice?: Voice) {
   const bold = scene === "bold";
-  const { starts, total } = bold ? boldTiming(lines) : timing(lines);
+  const { starts, total } = voice ? spokenTiming(voice, bold) : bold ? boldTiming(lines) : timing(lines);
   const frames = Math.round(total * FPS);
   const name = (i: number) => path.join(tmp, `${String(i).padStart(5, "0")}.jpg`);
   await Promise.all(Array.from({ length: PAGES }, async (_, k) => {
@@ -214,18 +221,23 @@ async function video(browser: Browser, tmp: string, lines: string[], scene: stri
     }
   }));
   await writeFile(path.join(tmp, "music.wav"), bold ? beat(total, starts) : music(total, scene));
+  if (voice) await writeFile(path.join(tmp, "voice.mp3"), voice.audio);
+  // The music sits about 19 dB under the voice, which keeps every word clear on a phone.
+  const sound = voice
+    ? ["-filter_complex", "[1:a]loudnorm=I=-33:TP=-9,aresample=44100[m];[2:a]loudnorm=I=-16:TP=-2,aresample=44100,pan=stereo|c0=c0|c1=c0,apad[v];[v][m]amix=inputs=2:duration=shortest:normalize=0[a]", "-map", "0:v", "-map", "[a]"]
+    : ["-af", bold ? "loudnorm=I=-15:TP=-2" : "loudnorm=I=-18:TP=-2"];
   await exec("ffmpeg", [
-    "-nostdin", "-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(tmp, "%05d.jpg"), "-i", path.join(tmp, "music.wav"),
+    "-nostdin", "-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(tmp, "%05d.jpg"), "-i", path.join(tmp, "music.wav"), ...(voice ? ["-i", path.join(tmp, "voice.mp3")] : []),
     "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "19",
     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-    "-af", bold ? "loudnorm=I=-15:TP=-2" : "loudnorm=I=-18:TP=-2", "-ar", "44100", "-c:a", "aac", "-b:a", "160k", "-t", total.toFixed(3), "-movflags", "+faststart", path.join(tmp, "out.mp4"),
+    ...sound, "-ar", "44100", "-c:a", "aac", "-b:a", "160k", "-t", total.toFixed(3), "-movflags", "+faststart", path.join(tmp, "out.mp4"),
   ]);
   // The poster shows the hook once it has fully arrived.
   const poster = bold ? (starts[1] ?? total) - 0.1 : 1.6;
   return { mp4: path.join(tmp, "out.mp4"), jpg: name(Math.min(frames - 1, Math.round(poster * FPS))) };
 }
 
-async function render(slug: string, id: string, lines: string[], scene: string, isVideo: boolean, look?: Brand) {
+async function render(slug: string, id: string, lines: string[], scene: string, isVideo: boolean, look?: Brand, voice?: Voice) {
   const brand = await prepare(look, scene === "bold");
   const dir = path.join(DATA_DIR, "media", slug);
   await mkdir(dir, { recursive: true });
@@ -235,7 +247,7 @@ async function render(slug: string, id: string, lines: string[], scene: string, 
   try {
     browser = await chromium.launch();
     if (isVideo) {
-      const v = await video(browser, tmp, lines, scene, brand);
+      const v = await video(browser, tmp, lines, scene, brand, voice);
       await rename(v.mp4, path.join(dir, `${id}.mp4`));
       await rename(v.jpg, path.join(dir, `${id}.jpg`));
       return [`${id}.mp4`, `${id}.jpg`];
@@ -258,11 +270,11 @@ async function render(slug: string, id: string, lines: string[], scene: string, 
 
 let queue: Promise<unknown> = Promise.resolve();
 
-export async function renderMedia(slug: string, id: string, lines: string[], scene: string, isVideo: boolean, brand?: Brand): Promise<string[]> {
+export async function renderMedia(slug: string, id: string, lines: string[], scene: string, isVideo: boolean, brand?: Brand, voice?: Voice): Promise<string[]> {
   if (![slug, id].every((x) => /^[a-z0-9-]+$/.test(x))) throw new Error("Invalid media name");
   const clean = lines.map((l) => l.trim()).filter(Boolean);
   if (!clean.length || clean.length > 10) throw new Error("Media needs 1 to 10 lines of text");
-  const work = () => render(slug, id, clean, scene, isVideo, brand);
+  const work = () => render(slug, id, clean, scene, isVideo, brand, voice);
   if (!isVideo) return work();
   const next = queue.then(work, work); // one video at a time
   queue = next.catch(() => {});

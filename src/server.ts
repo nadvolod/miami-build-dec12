@@ -112,6 +112,7 @@ async function api(req: IncomingMessage, res: ServerResponse, [slug, action]: st
       free(slug);
       await connectSheet(slug, text("url"));
       break;
+    case "redraw": start(slug, () => redraw(slug)); break;
     case "style": {
       free(slug);
       const at = nextStep(await load(slug));

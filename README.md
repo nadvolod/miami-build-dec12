@@ -46,6 +46,8 @@ Open http://localhost:4321. Enter a website to start a campaign. **Demo mode** o
 
 ## Optional connections
 
+For narrated Reels, add `OPENAI_API_KEY` to `.env.local` and restart. One AI voice reads each Reel in a single take, and the pictures follow the words. Without the key, Reels have captions and music.
+
 Press **Connect** on a number in the app to link Google Analytics or Stripe. Meta Muse reports Instagram followers and post views in each week's pull request, so there is nothing to connect. Each one is tested before it is saved, and read-only access is enough. If a business already prints its new users and MRR in a GitHub Actions log, the app can read them there instead (see `src/totals.ts`). A connection belongs to one website: every campaign for that website shares it, and no other business sees it. The keys stay on this computer, in `data/accounts/`. Anything missing is shown as "Not connected", never as zero.
 
 Press **Connect Google Sheet** and paste a link to have the app keep a Sheet up to date. It writes through the Google Sheets connector of your Claude account, so you need [Claude Code](https://claude.com/claude-code) signed in and that connector added. The app does not read changes back; to edit what the team uses, edit the Excel file.

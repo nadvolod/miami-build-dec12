@@ -6,6 +6,7 @@ import { connections } from "./connect.ts";
 import { ACTIONS, actionByName, isReel } from "./actions.ts";
 import { publish } from "./github.ts";
 import { renderMedia } from "./media.ts";
+import { canSpeak, narrate } from "./voice.ts";
 import { brandOf, isFont, isHex, lookAtSite, setStyle, styleOf } from "./style.ts";
 import { pullBusiness, pullMetrics, saveGrowth } from "./metrics.ts";
 import {
@@ -145,15 +146,29 @@ async function branding(slug: string, at: Next) {
   }
 }
 
+/** Draw the pictures, and give every Reel its narrator. A Reel still works without one, so a voice problem never stops the week. */
+async function draw(slug: string, at: Next, a: Row, d: any) {
+  const c = await load(slug), reel = isReel(a.action, d);
+  let voice: Awaited<ReturnType<typeof narrate>>;
+  if (reel && canSpeak()) {
+    await log(slug, at, "Studio", `Recording the voice: ${a.action}`);
+    voice = await narrate(d.lines, String(brief(c).name)).catch((e) => void console.error(`${slug} voice:`, e instanceof Error ? e.message : e));
+    if (!voice) await log(slug, at, "Studio", `No voice on this one, only captions and music: ${a.action}`);
+  }
+  d.aiVoice = Boolean(voice); // Muse turns on Instagram's AI label for these
+  await log(slug, at, "Studio", `Rendering: ${a.action}`);
+  return renderMedia(slug, String(a.id), d.lines, d.scene, reel, brandOf(slug, c), voice);
+}
+
 /** Draw this week's images again in the current style. The words stay as they are. */
 export async function redraw(slug: string) {
   const c = await load(slug);
   const n = nextStep(c);
   if (n.kind !== "gate" || n.step !== "plan") return;
   for (const a of c.Actions.filter((x) => x.week === n.week && x.media)) {
-    await log(slug, n, "Studio", `Drawing again in your style: ${a.action}`);
     const d = JSON.parse(String(a.data));
-    await renderMedia(slug, String(a.id), d.lines, d.scene, isReel(a.action, d), brandOf(slug, c));
+    await draw(slug, n, a, d);
+    await update(slug, (x) => void Object.assign(x.Actions.find((r) => r.id === a.id)!, { data: JSON.stringify(d) }));
   }
   // The page uses this to drop the old pictures it has kept.
   await update(slug, (x) => setStyle(x, { drawnAt: new Date().toISOString() }));
@@ -322,8 +337,7 @@ async function prepare(slug: string, at: Next, c: Campaign, a: Row, change?: str
   draft = JSON.parse(JSON.stringify(draft).replaceAll("{{link}}", link));
   let media: string[] = [];
   if (draft.lines) {
-    await log(slug, at, "Studio", `Rendering: ${def.name}`);
-    media = await renderMedia(slug, String(a.id), draft.lines, draft.scene, isReel(a.action, draft), brandOf(slug, await load(slug)));
+    media = await draw(slug, at, a, draft);
   }
   await update(slug, (x) => {
     const row = x.Actions.find((r) => r.id === a.id);
