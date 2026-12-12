@@ -1,0 +1,75 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { blogPage, describe, fence, mergeQueue, parseReports, type QueueItem } from "../src/github.ts";
+
+const report = (o: Record<string, string> = {}) => {
+  const r = { post: "my-shop-w1-reel", platform: "instagram", status: "published", url: "https://www.instagram.com/reel/abc/", ...o };
+  return Object.entries(r).map(([k, v]) => `${k}: ${v}`).join("\n");
+};
+const by = (body: string, login = "Owner", minute = 0) => ({ body, user: { login }, created_at: `2026-12-12T18:${String(minute).padStart(2, "0")}:00Z` });
+const item = (id: string, caption = "Hello"): QueueItem => ({
+  id, title: "T", platforms: ["instagram", "facebook"], type: "reel", caption, altText: "Alt", mediaUrls: ["https://x.github.io/r/a.mp4"], aiLabel: false, reportTo: "",
+});
+
+test("reads a report in the fixed format, plain or fenced", () => {
+  const want = [{ id: "w1-reel", platform: "instagram", status: "published", url: "https://www.instagram.com/reel/abc/" }];
+  assert.deepEqual(parseReports([by(report())], "owner"), want);
+  assert.deepEqual(parseReports([by("```\r\n" + report().replaceAll("\n", "\r\n") + "\r\n```")], "owner"), want);
+});
+
+test("ignores other authors, extra text, missing lines and bad values", () => {
+  const bad = [
+    by(report(), "stranger"),
+    { ...by(report()), user: null },
+    by(`Done!\n${report()}`),
+    by(report().split("\n").slice(0, 3).join("\n")),
+    by(report({ platform: "tiktok" })),
+    by(report({ status: "scheduled" })),
+  ];
+  assert.deepEqual(parseReports(bad, "owner"), []);
+});
+
+test("ignores links that are not on the platform reported", () => {
+  for (const url of [
+    "https://evil.com/reel/abc", "http://www.instagram.com/reel/abc", "https://instagram.com.evil.com/reel/a",
+    "https://instagram.com@evil.com/reel/a", "https://www.facebook.com/reel/1", "https://www.instagram.com/", "javascript:alert(1)",
+  ]) assert.deepEqual(parseReports([by(report({ url }))], "owner"), [], url);
+});
+
+test("the latest report for each post and platform wins, whatever the order", () => {
+  const got = parseReports(
+    [by(report(), "owner", 9), by(report({ status: "failed", url: "none" }), "owner", 1), by(report({ platform: "facebook", status: "failed", url: "none" }), "owner", 2)],
+    "owner",
+  );
+  assert.equal(got.length, 2);
+  assert.equal(got.find((r) => r.platform === "instagram")?.status, "published");
+  assert.deepEqual(got.find((r) => r.platform === "facebook"), { id: "w1-reel", platform: "facebook", status: "failed", url: "" });
+});
+
+test("a caption cannot break out of its fence", () => {
+  const caption = "Nice\n```\n@someone look\n````\nend";
+  const lines = fence(caption).split("\n");
+  assert.equal(lines[0], "`````text");
+  assert.equal(lines.at(-1), "`````");
+  assert.ok(!lines.slice(1, -1).some((l) => /^`{5,}/.test(l)));
+  assert.ok(describe(1, [item("a-w1-reel", caption)], []).includes(fence(caption)));
+});
+
+test("the description mentions nobody outside fences", () => {
+  const body = describe(1, [item("a-w1-reel", "@one")], [{ title: "@two", url: "https://x.github.io/r/b.html" }]);
+  assert.ok(!body.replace(/(`{3,})text\n[\s\S]*?\n\1/g, "").includes("@"));
+  assert.ok(body.endsWith("🤖 Generated with [Claude Code](https://claude.com/claude-code)"));
+});
+
+test("the queue appends new items and replaces existing ones in place", () => {
+  const merged = mergeQueue([item("a"), item("b")], [item("a", "New"), item("c")]);
+  assert.deepEqual(merged.map((i) => [i.id, i.caption]), [["a", "New"], ["b", "Hello"], ["c", "Hello"]]);
+});
+
+test("blog text cannot run Liquid, add HTML or break the front matter", () => {
+  const page = blogPage('Say "hi"\n---\nlayout: x', "Hi {{ site.x }} {% include a %} <script>x</script> [go](https://a.com)");
+  assert.equal(page.split("\n")[1], 'title: "Say \\"hi\\" --- layout: x"');
+  assert.equal(page.split("\n")[2], "---");
+  assert.doesNotMatch(page, /\{\{|\{%|<script|<\/script/);
+  assert.ok(page.includes("[go](https://a.com)"));
+});
