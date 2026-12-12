@@ -1,0 +1,168 @@
+[
+  {
+    "id": "note-my-life-4-w2-funny",
+    "title": "Every founder in January, same old lesson",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "type": "reel",
+    "caption": "Four notebooks. One lesson. Still learning it. Note My Life brings your own lessons back once a day, so January's note shows up before March's mistake. Sign up with no card and save 3 lessons. Link in bio. #LessonsFrom2026 #FounderLife #YearInReview #SmallBusiness",
+    "altText": "Bold text on a near-black background, one line at a time in white geometric type, with key words in an amber-to-orange gradient. The lines joke that every founder writes the same lesson, get it in writing, in a new notebook each January, forgets it by March, repeats the mistake, and ends up with four notebooks saying one thing. The last line names Note My Life, which brings the lesson back once a day.",
+    "mediaUrls": [
+      "w2-funny.mp4"
+    ],
+    "aiLabel": false
+  },
+  {
+    "id": "note-my-life-4-w2-value",
+    "title": "Who can read your private lessons?",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "type": "reel",
+    "caption": "Your lessons hold your worst days. Know who can read them. Check any journal app's privacy page for three things: encrypted at rest, HTTPS, and a plain no to selling your notes. Note My Life: AES-256-GCM at rest, no ads, no data selling. Link in bio. #LessonsFrom2026 #PrivacyMatters #JournalingApp #YearInReview",
+    "altText": "White Space Grotesk text on a calm near-black night landscape, one line at a time. A phone screen shows a short relationship lesson being typed, then words like encrypted at rest, HTTPS and no data selling light up in amber-to-orange highlights. The final line names Note My Life.",
+    "mediaUrls": [
+      "w2-value.mp4"
+    ],
+    "aiLabel": false
+  },
+  {
+    "id": "note-my-life-4-w2-trending",
+    "title": "Ten lessons worth writing before January",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "type": "reel",
+    "caption": "Which one from 2026 still stings? Pause the video and pick one. Write it down before January. Note My Life brings your own lessons back once a day. Sign up with no card and save 3 lessons. Link in bio. #LessonsFrom2026 #YearInReview #2026Recap #FounderLife",
+    "altText": "Bold white and amber text on a near-black background, shown one line at a time over a short looping clip of a phone. It lists year-end prompts: the yes you regret, the hire you rushed, the call you dodged, the contract you skimmed, the warning sign you ignored. It asks the viewer to write one down tonight, says the lesson comes back once a day, and ends with Note My Life and the tagline Never learn the same lesson twice.",
+    "mediaUrls": [
+      "w2-trending.mp4"
+    ],
+    "aiLabel": false
+  },
+  {
+    "id": "note-my-life-4-w2-wild",
+    "title": "Texts from your past self every morning",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "type": "reel",
+    "caption": "Past you has been trying to reach you.\n\nWrite the lesson down once, and Note My Life brings one back to you every day, before you hand over the keys again. Sign up with no card and save your first 3 lessons. Link in bio.\n\n#LessonsFrom2026 #YearInReview #NoteMyLife #FounderLife",
+    "altText": "A Reel styled as a phone text thread on a near-black background. Message bubbles in an amber to orange gradient appear one at a time in bold white geometric type, sent by 'Me, March 2026' and 'Me, July 2026', warning not to lend the truck again. It ends on the Note My Life logo and the line 'Never learn the same lesson twice.'",
+    "mediaUrls": [
+      "w2-wild.mp4"
+    ],
+    "aiLabel": false
+  },
+  {
+    "id": "note-my-life-4-w2-post",
+    "title": "Ask ChatGPT what your mistakes have in common",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "type": "carousel",
+    "caption": "Looking back at 2026? Note My Life now works inside ChatGPT. Save a lesson, find an old one, or ask what your notes have in common, all by chatting. Your notes stay private to your account. Available in the US. Sign up with no card and save your first 3 lessons. Link in bio. #LessonsFrom2026 #YearInReview #2026Recap #ChatGPT",
+    "altText": "A five-slide carousel with white bold text on a near-black background and warm amber-to-orange highlights. Slide 1 reads: Ask ChatGPT what your 2026 mistakes have in common. Slide 2: Save a lesson just by chatting. Slide 3: Find an old lesson without scrolling back. Slide 4: Ask what your notes have in common. Slide 5: Note My Life, now in ChatGPT. Available in the US.",
+    "mediaUrls": [
+      "w2-post-1.png",
+      "w2-post-2.png",
+      "w2-post-3.png",
+      "w2-post-4.png",
+      "w2-post-5.png"
+    ],
+    "aiLabel": false
+  },
+  {
+    "id": "note-my-life-4-w2-follow",
+    "title": "Follow people planning 2027 career resolutions",
+    "platforms": [
+      "instagram"
+    ],
+    "type": "follow",
+    "targets": [
+      {
+        "url": "https://www.instagram.com/reel/DVYFKMsDES5"
+      },
+      {
+        "url": "https://www.instagram.com/reel/Dgps8oAvwod"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DfdJYqDO0i9"
+      },
+      {
+        "url": "https://www.instagram.com/founderspmf"
+      },
+      {
+        "url": "https://www.instagram.com/p/Dfud475n_D-"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DgfgvdWOCdH"
+      },
+      {
+        "url": "https://www.instagram.com/p/DgfFQ99E2RN"
+      },
+      {
+        "url": "https://www.instagram.com/p/DV0lu4RDBqy"
+      },
+      {
+        "url": "https://www.instagram.com/reel/Dbk_0huRGrX"
+      }
+    ]
+  },
+  {
+    "id": "note-my-life-4-w2-comment",
+    "title": "Ask one question on founder recap posts",
+    "platforms": [
+      "instagram"
+    ],
+    "type": "comment",
+    "targets": [
+      {
+        "url": "https://www.instagram.com/p/DgpD0nPMSja",
+        "comment": "\"Learn from it and let it go\" is the part most people skip in a year-end review. Of everything 2026 taught you, which lesson do you most want to still remember in March?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DgPogUzBYIB",
+        "comment": "Number 5 is the one that gets tested fast, since the tempting partnership never shows up in December. Which of the five do you think founders will find hardest to remember by March?"
+      },
+      {
+        "url": "https://www.instagram.com/p/DgDgZVwMWPz",
+        "comment": "A whole carousel of lessons learned the hard way is a good gut check before January. Which one on these slides do you see founders end up learning a second time?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DgLC47VsBBs",
+        "comment": "\"Growth without systems creates bigger problems\" says a lot in one sentence. What is the first system you want in place by March so that lesson actually sticks?"
+      },
+      {
+        "url": "https://www.instagram.com/p/Dgxe_Byji_C",
+        "comment": "\"Clean books beat a December scramble\" feels like one owners swear by every December and drift from by spring. Which of these three do you most want clients still practicing in March?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DgygeZdIqnU",
+        "comment": "Keeping the full-time job while you start is a practical one to open the back half of the series with. Out of all 24, which lesson do you most hope people are still acting on by March?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/Dgi8YeJxJqP",
+        "comment": "Putting a date on the one January move is a smart detail. Do you suggest giving the stop list a check-in date too, say somewhere in March, to see if it held?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DgqONeIBbdz",
+        "comment": "A figure that didn't exist is a very specific mistake to learn from, and \"review everything before I use it\" is a clear rule. What does that review step look like in practice, a checklist or something looser?"
+      },
+      {
+        "url": "https://www.instagram.com/p/DgrQ0n7kcoJ",
+        "comment": "303 hours of calls is a lot of owners explaining where they are stuck, and \"systems instead of memory\" sums it up. From all those conversations, which lesson do you most want owners still using in March?"
+      },
+      {
+        "url": "https://www.instagram.com/p/Dgo4o_vOnrl",
+        "comment": "Separating personal and business money sounds simple until things get busy. Where do owners usually slip first once the new year picks up, and which of these lessons do you most want them holding onto by March?"
+      }
+    ]
+  }
+]
