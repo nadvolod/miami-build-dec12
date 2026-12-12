@@ -5,9 +5,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { chmod, mkdir, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { DATA_DIR } from "./store.ts";
+import { readTotals, type TotalsLog } from "./totals.ts";
 
 type GoogleKey = { client_email: string; private_key: string };
-export type Accounts = { stripeKey?: string; google?: GoogleKey; property?: string; signupEvent?: string; publish?: boolean };
+export type Accounts = { stripeKey?: string; google?: GoogleKey; property?: string; signupEvent?: string; publish?: boolean; totals?: TotalsLog };
 
 /** Two businesses can share a host, such as a page on a social network, so the whole address counts. */
 export function siteId(website: string) {
@@ -98,6 +99,10 @@ export async function connect(website: string, source: string, v: Record<string,
       throw failed(e, `Google refused. Check that ${google.client_email} is a Viewer of this property, and that the Google Analytics Data API is turned on.`);
     });
     await save(website, { google, property, signupEvent: signupEventIn((events.rows ?? []).map((r: any) => r.dimensionValues[0].value)) });
+  } else if (source === "github") {
+    const totals = { repo: v.key ?? "", workflow: v.property ?? "" };
+    await readTotals(totals);
+    await save(website, { totals });
   } else if (source === "publishing") {
     if (!process.env.GITHUB_REPO) throw new Error("Add GITHUB_REPO to .env.local first. The README explains how.");
     await save(website, { publish: true });

@@ -1,6 +1,7 @@
 // Results come from the business's own accounts. A source without access is recorded as "not connected", never as zero.
 import { actionByName } from "./actions.ts";
 import { accounts, analyticsReport, connections, json, type Accounts } from "./connect.ts";
+import { readTotals } from "./totals.ts";
 import { approvalOf, brief, DEMO_WEEKS, isDemo, load, update, type Campaign, type Row } from "./store.ts";
 
 type Pulled = { metrics: [metric: string, value: number][]; perAction?: Record<string, number> };
@@ -135,6 +136,19 @@ export async function pullBusiness(slug: string, newWeek = false) {
       if (!values) rows.push({ weekEnding: ends.at(-1)!, metric, source: SOURCES[key], value: "", note });
       else values.forEach((value, i) => rows.push({ weekEnding: ends[WEEKS - values.length + i], metric, source: SOURCES[key], value, note: "" }));
     }
+  }
+  // Totals the business logs itself fill in for an account that is not connected.
+  const own = a.totals && (await readTotals(a.totals).catch((e) => void console.error(`${slug} totals:`, e instanceof Error ? e.message.split("\n")[0] : e)));
+  const missing = (metric: string) => !rows.some((r) => r.metric === metric && r.value !== "");
+  const put = (metric: string, values: [weekEnding: string, value: number][]) => {
+    const kept = rows.filter((r) => r.metric !== metric);
+    rows.splice(0, rows.length, ...kept, ...values.map(([weekEnding, value]) => ({ weekEnding, metric, source: "GitHub", value, note: "" })));
+  };
+  if (own && missing("signups")) put("signups", [[ends.at(-2)!, own.signups[0]], [ends.at(-1)!, own.signups[1]]]);
+  if (own && missing("mrr")) {
+    // The log has only today's MRR, so its trend builds up week by week.
+    const past = c.Business.filter((b) => b.metric === "mrr" && b.source === "GitHub" && Date.parse(String(b.weekEnding)) <= now - 6.5 * DAY);
+    put("mrr", [...past.map((b): [string, number] => [String(b.weekEnding), Number(b.value)]), [ends.at(-1)!, own.mrr]]);
   }
   await update(slug, (x) => {
     // Followers come from Muse, one count a week, so they are kept rather than pulled again.
