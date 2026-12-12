@@ -169,10 +169,18 @@ export function saveGrowth(c: Campaign, week: number) {
 }
 
 /** Follower counts from Muse, one a week: a newer count within the same week replaces the older one. */
-export function addFollowers(c: Campaign, at: string, value: number) {
+export function addFollowers(c: Campaign, at: string, value: number, source = "Meta Muse") {
   const time = Date.parse(at);
   c.Business = c.Business.filter((b) => b.metric !== "followers" || (b.value !== "" && Math.abs(time - Date.parse(String(b.weekEnding))) >= 6 * DAY));
-  c.Business.push({ weekEnding: day(time), metric: "followers", source: "Meta Muse", value, note: "" });
+  c.Business.push({ weekEnding: day(time), metric: "followers", source, value, note: "" });
+}
+
+/** Take the counts from Muse's Sheet that are as new as the newest one here, or newer. */
+export function mergeFollowers(c: Campaign, counts: { at: string; value: number }[]) {
+  for (const { at, value } of counts) {
+    const newest = c.Business.filter((b) => b.metric === "followers" && b.value !== "").map((b) => String(b.weekEnding)).sort().at(-1) ?? "";
+    if (at >= newest) addFollowers(c, at, value);
+  }
 }
 
 export async function pullMetrics(slug: string, week: number, log: (who: string, message: string) => Promise<unknown>) {

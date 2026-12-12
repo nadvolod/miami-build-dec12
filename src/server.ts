@@ -5,10 +5,10 @@ import path from "node:path";
 import { parseEnv } from "node:util";
 import { changeAction, changeStep, log, readStyle, redraw, run } from "./agent.ts";
 import { readPull } from "./github.ts";
-import { connectSheet, sheetState, syncSheet } from "./sheets.ts";
+import { connectSheet, readFollowers, sheetState, syncSheet } from "./sheets.ts";
 import { COLOURS, isFont, isHex, setStyle, styleOf } from "./style.ts";
-import { connect, connections, siteId } from "./connect.ts";
-import { addFollowers, pullBusiness } from "./metrics.ts";
+import { accounts, connect, connections, siteId } from "./connect.ts";
+import { addFollowers, mergeFollowers, pullBusiness } from "./metrics.ts";
 import { approve, autopilotMayPass, brief, create, currentWeek, DATA_DIR, fileFor, isDemo, list, load, nextStep, setBrief, slugify, update } from "./store.ts";
 
 // This file wins over the shell, which node --env-file does not do: a stale key there would break every run.
@@ -104,6 +104,7 @@ async function api(req: IncomingMessage, res: ServerResponse, [slug, action]: st
       const { website } = brief(await load(slug));
       await connect(website, text("source"), { key: text("key"), property: text("property"), file: text("file") });
       await refresh(website);
+      if (text("source") === "followers") await refreshFollowers();
       return json(res, { ok: true, connections: connections(website) });
     }
     case "sheet":
@@ -239,8 +240,24 @@ async function tick() {
 setInterval(tick, 20_000);
 void tick();
 
+/** Meta Muse keeps the follower count in a Google Sheet. Read each Sheet once and share it with that business's campaigns. */
+async function refreshFollowers() {
+  const sheets = new Map<string, ReturnType<typeof readFollowers>>();
+  for (const slug of await list()) {
+    try {
+      const c = await load(slug), id = accounts(brief(c).website).followersSheet;
+      if (!id || isDemo(c)) continue;
+      if (!sheets.has(id)) sheets.set(id, readFollowers(id));
+      const counts = await sheets.get(id)!;
+      if (counts.length) await update(slug, (x) => mergeFollowers(x, counts));
+    } catch (e) {
+      console.error(`${slug} followers:`, e instanceof Error ? e.message : e);
+    }
+  }
+}
+
 async function refresh(website = "") {
   for (const slug of await list()) if (!website || siteId(brief(await load(slug)).website) === siteId(website)) await pullBusiness(slug).catch((e) => console.error(`${slug}:`, e instanceof Error ? e.message : e));
 }
-setInterval(() => refresh(), 60 * 60_000);
-void refresh();
+setInterval(() => void refresh().then(refreshFollowers), 60 * 60_000);
+void refresh().then(refreshFollowers);
