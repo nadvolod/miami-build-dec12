@@ -1,0 +1,2034 @@
+{
+ "sheets": {
+  "Brief": [
+   {
+    "key": "name",
+    "value": "Note My Life"
+   },
+   {
+    "key": "website",
+    "value": "https://www.notemylife.com/"
+   },
+   {
+    "key": "location",
+    "value": "United States, online"
+   },
+   {
+    "key": "goal",
+    "value": "More signups"
+   },
+   {
+    "key": "autopilot",
+    "value": "off"
+   },
+   {
+    "key": "mode",
+    "value": "demo"
+   },
+   {
+    "key": "complaint",
+    "value": "Thin evidence: one Medium reviewer kept quitting journaling after a few weeks because a blank page felt like homework."
+   },
+   {
+    "key": "gap",
+    "value": "Journaling apps reviewed center on moods and prompts, and Lessonflow serves teams; none found resurfaces personal lessons from mistakes daily."
+   }
+  ],
+  "Style": [],
+  "Facts": [
+   {
+    "fact": "Note My Life is an online app for writing down lessons learned from mistakes so you do not repeat them. Tagline: \"Never learn the same lesson twice. Note My Life keeps the hard-earned wisdom you already paid for.\"",
+    "source": "https://www.notemylife.com/"
+   },
+   {
+    "fact": "Location: United States, online. Paid registration is initially available in the United States. All charges are in USD.",
+    "source": "https://www.notemylife.com/"
+   },
+   {
+    "fact": "Goal: more signups.",
+    "source": "brief"
+   },
+   {
+    "fact": "How it works in three steps: Capture (type or speak your lesson; voice notes are transcribed instantly), Organize (auto-sorted into the areas of your life: work, money, relationships, growth), Remember (your past wisdom resurfaces once a day, so the lesson finally sticks).",
+    "source": "https://www.notemylife.com/"
+   },
+   {
+    "fact": "Price: 30 days free, then $14.99/month or $119.88/year. Annual billing is $9.99/month equivalent and saves $60.00 per year compared with monthly billing.",
+    "source": "https://www.notemylife.com/"
+   },
+   {
+    "fact": "Offer: Sign up needs no card. A card is required to start the 30 day trial. You pay nothing today. Charged in USD after 30 days unless you cancel.",
+    "source": "https://www.notemylife.com/"
+   },
+   {
+    "fact": "The 30-day free period begins when you start the trial in checkout, not when you create your account. You can write your first lessons before you add a card.",
+    "source": "https://www.notemylife.com/"
+   },
+   {
+    "fact": "Before the trial you can save 3 lessons and read them later. The trial includes unlimited notes, voice capture, AI organization, and email reminders. Daily reminders start with the trial.",
+    "source": "https://www.notemylife.com/"
+   },
+   {
+    "fact": "Plan includes: Unlimited notes, Voice capture, AI organization, Email reminders.",
+    "source": "https://www.notemylife.com/"
+   },
+   {
+    "fact": "Cancel any time through Clerk billing controls; you keep access through the effective end of your trial or paid period.",
+    "source": "https://www.notemylife.com/"
+   },
+   {
+    "fact": "If access ends, notes and settings stay preserved but are unavailable; reactivating a paid subscription restores access to the same data.",
+    "source": "https://www.notemylife.com/"
+   },
+   {
+    "fact": "Accounts created before the production billing launch cutoff (Legacy Pro) keep permanent full access and do not need to subscribe.",
+    "source": "https://www.notemylife.com/"
+   },
+   {
+    "fact": "Privacy: notes are private to your authenticated account and only visible to you. Application data is encrypted at rest with AES-256-GCM and protected in transit with HTTPS. Note My Life does not sell your notes. \"No ads · No data selling · No exceptions.\"",
+    "source": "https://www.notemylife.com/"
+   },
+   {
+    "fact": "Payments: Clerk and Stripe collect the card; Note My Life never receives your full card number or security code.",
+    "source": "https://www.notemylife.com/"
+   },
+   {
+    "fact": "Now in ChatGPT (available in the US): save a lesson, find an old one, or ask what your notes have in common, just by chatting.",
+    "source": "https://www.notemylife.com/"
+   },
+   {
+    "fact": "Can be added to an iPhone home screen (blog guide: how to add Note My Life to your iPhone).",
+    "source": "https://www.notemylife.com/"
+   },
+   {
+    "fact": "Proof on site: three anonymous stories. An entrepreneur recorded what a divorce taught him after it cost 13 years and hundreds of thousands of dollars; a founder whose startup failed after choosing a co-founder who was not committed full-time wrote the lesson down; one customer who lost over a hundred thousand dollars in a cryptocurrency hack uses Note My Life to remind him of what that loss taught him.",
+    "source": "https://www.notemylife.com/"
+   },
+   {
+    "fact": "Sample lessons shown on site (labeled as sample, not real users): Money: \"Said yes before writing the price down. Next time the number goes in the note first.\" Work: \"Left the room without one change written down. Write the change before leaving.\"",
+    "source": "https://www.notemylife.com/"
+   },
+   {
+    "fact": "The site uses ad measurement cookies, which visitors can opt out of.",
+    "source": "https://www.notemylife.com/"
+   }
+  ],
+  "Sources": [
+   {
+    "week": 0,
+    "kind": "competitor",
+    "query": "app to record lessons learned from mistakes daily resurfacing reminders pricing",
+    "title": "AI Learning Apps With Daily Reminders | Coursiv Blog",
+    "url": "https://coursiv.io/blog/ai-learning-app-with-daily-reminders",
+    "date": "",
+    "snippet": "# Quick Answer: What to Look For, and Who This Is For\nIf you want the lesson and the reminder delivered from one place rather than assembled by hand, you can explore Coursiv AI lessons and check the current plan details on the official site.\n\n### What this kind of app typically includes#\n\nTry it in practice\n\nMake this section actionablePractice the workflow instead of only comparing tools. Practice this\n- Short daily lessons, usually under five minutes each.\n- A reminder tied to your calendar rather than a fixed clock time.\n- Streaks, progress maps or lesson counts for visible feedback.\n- Rescheduling of anything you missed, instead of silent loss.\n- Delivery through the channel you actually read. [...] \n# Comparing Reminder Tools and What They Cost You\nRank the options by what fails first. A pure course app fails when the fixed notification hits a busy hour. A planner app fails when you have no content to schedule. A habit-learning reminder tool fails when it has too little data about you to be smart. Whichever failure you can least tolerate should decide the purchase.\n\n### Signs an app will not survive your week#\n\nTry it in practice\n\nMake this section actionablePractice the workf"
+   },
+   {
+    "week": 0,
+    "kind": "competitor",
+    "query": "app to record lessons learned from mistakes daily resurfacing reminders pricing",
+    "title": "Lessonflow - More than a lessons learned database",
+    "url": "https://lessonslearnedsolutions.com",
+    "date": "",
+    "snippet": "Collect Lessons quickly, easily and consistently\n\nConfigurable AI-assisted smart forms, Excel import and mobile access.\n\nFind what matters, when it matters\n\nQuickly find lessons and export, action or share them with your team.\n\nTurn lessons into measurable change\n\nAssign follow-up actions with deadlines and automated reminders.\n\nShare insights with the right people at the right time\n\nAutomated alerts and workflows push insights where they are needed.\n\nCapture lessons where the work happens\n\nMobile and tablet support to log lessons with context and photos.\n\nGain control with roles and workflows\n\nDefine Roles, Permissions and Workflows to take control of Lessons Learned.\n\nIdentify themes with summaries and recommended actions.\n\nOrganize lessons your way"
+   },
+   {
+    "week": 0,
+    "kind": "competitor",
+    "query": "app to record lessons learned from mistakes daily resurfacing reminders pricing",
+    "title": "How to Build a Micro‑Learning App for Daily Lessons | Koder.ai",
+    "url": "https://koder.ai/blog/create-mobile-app-micro-learning-daily-lessons",
+    "date": "",
+    "snippet": "# How to Build a Micro‑Learning App for Daily Lessons\n## What a Micro-Learning Daily Lesson App Is\n### What to expect from the rest of the post\n- a product system (onboarding, scheduling, reminders, progress)\n- a content system (authoring, QA, publishing)\nThe sections below show how to design both so they reinforce daily learning—without annoying users or burning out your team.\n\n## Choose Your Audience and the Learning Promise\n\nA micro‑learning app succeeds when it’s built for a specific person in a specific moment—not “anyone who wants to learn.” Start by narrowing your audience until you can picture their day.\n\n### Define a narrow target audience\n\nGet concrete about: [...] \n### Decide the promise\nThis promise will later shape lesson length, difficulty, reminders, and pricing—so make it specific and measurable.\n\n## Validate the Idea and Define the Value Proposition\n\nBefore you design screens or write lessons, get clear on why your daily lesson app should exist—and why a learner should pick it over what they already use. Validation here isn’t about proving the entire business; it’s about removing the biggest uncertainties fast.\n\n### Pick one clear differentiator\n\nMost microlearning"
+   },
+   {
+    "week": 0,
+    "kind": "competitor",
+    "query": "app to record lessons learned from mistakes daily resurfacing reminders pricing",
+    "title": "Duolingo vs Memrise (2026): Lessons, Mistakes, Audio and Price",
+    "url": "https://copycatcafe.com/blog/duolingo-vs-memrise",
+    "date": "",
+    "snippet": "# Which app’s lessons will suit you?\nDuolingo, if you want a game with a syllabus; Memrise, if you’d rather have a phrasebook that talks back. Duolingo gives you one path of units and short lessons, so you always know what comes next. Memrise gives you small sets of phrases, each taught by people on video. [...] Those rewards are also why many people stick with Duolingo. Nerissa enjoyed the daily streaks and the satisfaction of finishing each lesson, though she doesn’t think Duolingo alone will make you fluent. Our guide to whether Duolingo works follows her months with the app, and our Duolingo review has Alysa’s full verdict. [...] \n# How does each app correct your mistakes?\nBoth apps check what you tap and type. For feedback on how you say the language, Copycat Cafe goes further: when you say a line aloud, it scores your pronunciation of every word from 0 to 100 and gives you a tip on what to change in the words that need work.\n\n## Which app sounds better?\n\nMemrise, clearly: its lessons use recordings of real native speakers, while Duolingo’s lessons use synthetic character voices."
+   },
+   {
+    "week": 0,
+    "kind": "competitor",
+    "query": "Readwise Daily Review vs Day One vs Reflectly journal app subscription price per month",
+    "title": "Medium",
+    "url": "https://medium.com/@murathanoran/day-one-vs-rosebud-vs-reflectly-i-tested-all-three-ai-journaling-apps-heres-my-honest-verdict-2b08fb01084c",
+    "date": "",
+    "snippet": "# Day One vs. Rosebud vs. Reflectly: I Tested All Three AI Journaling Apps. Here’s My Honest Verdict.\nI’ve kept a journal on and off for years, usually quitting after a few weeks because a blank page felt like homework. Somewhere in the last year, “AI journaling” turned into its own crowded category — prompts, mood summaries, weekly recaps, even a “chat with your past entries” feature. Prices across the category now range from free up to about $20 a month, and every “best of” list kept naming the same three apps, so those are the ones I actually tested: Day One, with its newer Gold AI tier, Rosebud, and Reflectly. I used all three side by side, on the same real entries, for about six weeks before ranking them — not three days of typing test sentences.\n\nWhat I Kept: Day One Gold — $74.99/year [...] \n\nI already paid for Day One’s Silver plan ($49.99/year) for plain journaling, so Gold was really a $25 upgrade, not a whole new subscription. What justified it was one specific feature: Multi-Entry Summary, which pulls a scattered week of half-finished entries into a few honest paragraphs I actually go back and read on a Sunday. I turned off “Go Deeper,” the follow-up-question feature — "
+   },
+   {
+    "week": 0,
+    "kind": "competitor",
+    "query": "Readwise Daily Review vs Day One vs Reflectly journal app subscription price per month",
+    "title": "Journal App Comparison: Privacy, AI, On-Device vs Cloud",
+    "url": "https://www.tryconviction.com/blog/best-journaling-app",
+    "date": "",
+    "snippet": "# Journal App Comparison: Privacy, AI, On-Device vs Cloud\n## Quick comparison (not a “best journaling app” ranking)\nUse product pages instead of this roundup if you have a specific job: DailyVox, Day One, Rosebud, Apple Journal. This URL is kept for old links. It is not trying to rank for “best journaling app.”\n| Feature | Conviction | Day One | Rosebud | Daylio | Apple Journal | Reflectly |\n| --- | --- | --- | --- | --- | --- | --- |\n| Pattern Detection | Magic Mirror + Shadow Patterns | Search only | Limited | Charts only | None | Limited |\n| Data Export | JSON anytime | Multiple formats | Limited | CSV | None | Limited |\n| Price | Free / $3.99 one-time | $3-5/mo | $12.99/mo | $5/mo | Free | $12/mo | [...] \n## Day One\nMarcus used Day One for three years. He loved the writing experience. What he didn’t love was that after 900 entries, the app couldn’t tell him what he kept writing about. For an app competing in this category, that’s a significant gap. Search found keywords. Nothing surfaced themes. He wanted his journal to notice that he wrote about the same conflict with his brother in January, April, and September. Day One stored the entries. It didn’t connect them.\n\nWhat it lac"
+   },
+   {
+    "week": 0,
+    "kind": "competitor",
+    "query": "Readwise Daily Review vs Day One vs Reflectly journal app subscription price per month",
+    "title": "Day One vs Reflectly: Find The Best Journaling App For You",
+    "url": "https://www.reflection.app/best-journaling-apps-compared/day-one-vs-reflectly",
+    "date": "",
+    "snippet": "Reflectly offers enhanced voice transcription, daily prompts, export options, and a free tier. It lacks AI-powered insights, real-time voice coaching, a guide library, personalized prompts, and multi-platform support. Reflectly's structured CBT-based prompts make it easy to get started, but the feature comparison below reveals that its toolset is more limited than apps offering true AI personalization and guided programs.\n\nDay One offers a free plan with one journal and limited entries. The premium plan ($34.99/year on iOS or $24.99/year on Android) unlocks unlimited journals, entries, audio recording, and video attachments."
+   },
+   {
+    "week": 0,
+    "kind": "competitor",
+    "query": "Readwise Daily Review vs Day One vs Reflectly journal app subscription price per month",
+    "title": "Reflectly Review: The Truth About This AI Journal App (2026)",
+    "url": "https://makeheadway.com/blog/reflectly-review",
+    "date": "",
+    "snippet": "# Reflectly pricing: Free tier vs Premium\n| Plan | Price | What's included |\n|---|---|---|\n| Free | $0 | Core mood tracking, basic AI prompts, limited entry history |\n| Premium (monthly) | ~$9.99/month | Full prompt library, personalized insights, advanced mood analytics |\n| Premium (annual, iOS) | ~$39.99–$59.99/year | Same as the monthly Premium, billed yearly |\n| Premium (annual, Android) | ~$19.99–$39.99/year | Same as the monthly Premium, introductory pricing is common on Android | [...] \n# Turn daily reflection into daily growth with Headway!\nFAQs about Reflectly review\n\n## Is Reflectly free to use?\n\nYes, Reflectly offers a basic free version that allows you to log your daily moods and answer standard AI-generated journaling prompts. However, this free tier is quite limited in depth, restricting your access to personalized insights, advanced mood graphs, and the complete library of cognitive behavioral therapy questions.\n\n## How much does Reflectly Premium cost per month and per year?\n\nReflectly Premium typically costs around $9.99 per month if you choose to pay on a monthly basis. If you prefer an annual subscription, the price generally ranges from $39.99 to $59.99 per year"
+   },
+   {
+    "week": 0,
+    "kind": "competitor",
+    "query": "Readwise Daily Review vs Day One vs Reflectly journal app subscription price per month",
+    "title": "Reflectly - Journal & AI Diary - Overview - Apple App Store - US",
+    "url": "https://app.sensortower.com/overview/1241229134?country=US",
+    "date": "",
+    "snippet": "Annual $47.99 Reflectly Premium (Monthly) Monthly $9.99 … offers in-app purchases ranging from $4.99 to $59.99 per item. Receive daily, weekly, and monthly"
+   },
+   {
+    "week": 0,
+    "kind": "competitor",
+    "query": "AI voice journaling app that resurfaces past entries pricing monthly annual",
+    "title": "https://www.taskade.com/blog/best-ai-apps-for-journaling.md",
+    "url": "https://www.taskade.com/blog/best-ai-apps-for-journaling.md",
+    "date": "",
+    "snippet": "If you are struggling, contact a licensed professional. ## What Is the Best AI Journal App in 2026? Rosebud is the best AI journaling app for most people in 2026: it remembers your past entries, shows patterns over time and sends a weekly reflection report, and Bloom costs $8.99 a month billed yearly. Day One is the best journal app overall, with end-to-end encryption on every plan, and its AI features are on Gold at $74.99 a year. [...] suggestions | \\Reflectly | Short mood entries | Free download, trial | Varies by region | Yes | \\Untold | Voice journaling | Free download | $107.99/yr or $12.99/mo | Not stated | Taskade | Work journal or your own app | Yes (earn free AI credits) | $10/mo billed yearly (Pro) | Needs credits | ## How We Compared These Apps We read each app's own pricing page, App Store listing and privacy statement on 2026-10-19, and we compared them on five points: the quality of prompts and follow-up questions, what the AI does with past entries, privacy, platforms, and price. We did not run a long test of every app, so each entry describes what the vendor states and who the app suits. \\`\\`\\`mermaid graph TD A[What do you want\nfrom a journal?] --&gt; B{Reflection"
+   },
+   {
+    "week": 0,
+    "kind": "competitor",
+    "query": "AI voice journaling app that resurfaces past entries pricing monthly annual",
+    "title": "JournPad – AI Voice Journaling App",
+    "url": "https://journpad.com",
+    "date": "",
+    "snippet": "# Say it. We'll journal it.\n## Simple pricing\n### Pro\nPopular\n\n$2.99/month\n\n$34.99 when billed annually\n\nUnlimited voice notes, with optional analytics for your categories.\n* Everything in Free\n* Unlimited entries per month\n* Chat with your entries\n### Ultra Pro\n\nComing soon\n\nVideo journaling.\n* High-quality video journaling (coming soon)\n* Everything in Pro"
+   },
+   {
+    "week": 0,
+    "kind": "competitor",
+    "query": "AI voice journaling app that resurfaces past entries pricing monthly annual",
+    "title": "Best AI Journaling Apps of 2026: Reflection vs Rosebud vs Mindsera | Reflection",
+    "url": "https://www.reflection.app/blog/ai-journaling-apps-compared",
+    "date": "",
+    "snippet": "| Reflection | Rosebud | Mindsera |  |\n|---|---|---|---|\n| Best for | Guided reflection with an AI Coach | Chat-style conversations | Mental models and frameworks |\n| Free plan | Yes, with no time limit | No (retired September 30, 2026) | Yes |\n| Paid plan | $8/month or $69/year | $12.99/month or $107.99/year | $14.99/month or $149/year |\n| Platforms | iOS, Android, macOS, Web | iOS, Android, Web | iOS, Android, Web |\n| How the AI helps | Follow-up questions on each entry, answers drawn from your past entries, weekly, monthly and annual reviews, live voice conversations | Guided check-ins, mood analysis, weekly insights | Mental-model suggestions, pattern and bias analysis |"
+   },
+   {
+    "week": 0,
+    "kind": "competitor",
+    "query": "AI voice journaling app that resurfaces past entries pricing monthly annual",
+    "title": "Best Voice Journaling Apps 2026 – MirrorSelf & 5 Alternatives Compared",
+    "url": "https://www.mirrorselfapp.com/best-voice-journaling-apps",
+    "date": "",
+    "snippet": "# The best voice journaling apps in 2026\n## 6 voice journaling apps worth knowing about\n### MirrorSelf\nMirrorSelf transcribes spoken entries with OpenAI Whisper, then reads across your entries to surface recurring patterns, contradictions, and an AI Pattern Coach nudge — a pattern worth paying attention to, updated based on what you've actually said. Where most voice journal apps stop at transcription (or add goal suggestions), MirrorSelf is built specifically around noticing what you might not notice yourself: the same worry resurfacing in different words, or a stated intention that keeps not matching your actions. Free tier includes unlimited entries and a monthly AI allowance; Pro is $9.99/month or $79.99/year with a 7-day free trial.\n\nSee how voice journaling works in MirrorSelf →\n\n2\n\n### Untold\n\nBest for a guided, question-by-question voice conversation"
+   },
+   {
+    "week": 0,
+    "kind": "competitor",
+    "query": "AI voice journaling app that resurfaces past entries pricing monthly annual",
+    "title": "Best AI Voice Journaling App in 2026",
+    "url": "https://speakwiseapp.com/blog/best-ai-voice-journaling-app-2026",
+    "date": "",
+    "snippet": "# Best AI Voice Journaling App in 2026\n## 2. Day One - Best for the Traditional Journaling Habit with Audio\n### Key Features\n- Audio, text, photo, and video journal entries in one timeline\n- Location and weather auto-stamped on each entry\n- End-to-end encryption on Day One's servers for private entries\n- Streak tracking, reminders, and journaling prompts\n### Pricing\n- Free: Limited entries per month\n- Premium: ~$34.99/year\n- Platinum: ~$49.99/year with advanced features\n### Best For\n- Users who want a structured journaling practice with multiple entry types\n- Anyone who values a beautiful, polished journal with streak tracking and prompts\n### Limitations\n- No AI transcription or summary of audio entries\n- Audio stored as a file, not searchable text\n- AI features in the premium plan are limited compared to dedicated AI tools [...] \n## 4. Voicenotes.com - Best for Minimal Personal Voice Notes with AI\nVoicenotes is a clean, minimal voice note app with AI transcription and summary built in. You record a voice note, and the app transcribes it and generates a short AI summary. The interface is fast and low-friction: tap, talk, done. Voice search across all your notes makes older entries "
+   },
+   {
+    "week": 0,
+    "kind": "customer",
+    "query": "reddit journaling app \"never look back\" OR \"never reread\" old entries subscription too expensive",
+    "title": "‎Afterword - voice journaling App - App Store",
+    "url": "https://apps.apple.com/us/app/afterword-voice-journaling/id6780658140",
+    "date": "",
+    "snippet": "# Afterword - voice journaling\nSpeak your mind — Afterword writes it into a journal you'll actually want to reread. Private, end-to-end encrypted, and free to start. Your voice, beautifully journaled. Afterword turns what you say into a private, well-written journal you'll actually want to reread. Speak your mind for a minute — the AI listens, transcribes, and writes it up as a clean, faithful entry in your own words. No blank page, no typing on a tiny keyboard, no friction between a thought and a memory you keep. [...] Entries live on your device, and if you turn on cloud sync, the server only ever holds encrypted data it cannot read. No ads, no tracking, no third-party SDKs. Your words belong to you. FREE TO START Afterword is free to download and comes with starter credits so you can try everything — voice entries, chat, and weekly summaries. [...] Keep journaling with an optional Plus or Pro subscription (a monthly credit allowance, with monthly or annual billing), and subscribers can top up with non-expiring credit packs. Subscriptions auto-renew until cancelled in your App Store account settings at least 24 hours before the end of the current period. Privacy policy:  Terms of"
+   },
+   {
+    "week": 0,
+    "kind": "customer",
+    "query": "reddit journaling app \"never look back\" OR \"never reread\" old entries subscription too expensive",
+    "title": "‎Headache Tracker & Journaling App - App Store",
+    "url": "https://apps.apple.com/gb/app/headache-tracker-journaling/id6813522307",
+    "date": "",
+    "snippet": "Title: ‎Headache Tracker & Journaling App - App Store"
+   },
+   {
+    "week": 1,
+    "kind": "trend",
+    "query": "trending Instagram Reels formats December 2026",
+    "title": "Instagram Reels Trends | December, 2026 (STARTUP EDITION)",
+    "url": "https://blog.mean.ceo/instagram-reels-trends-december-2026",
+    "date": "",
+    "snippet": "# TL;DR: Instagram Reels Trends, December, 2026 for founders and brands\nInstagram Reels Trends, December, 2026 matter because they show you how to turn seasonal attention into reach, trust, and buyer intent, not just views. This article explains that December Reels win when you match your message to familiar emotional formats like nostalgia, hidden-message clips, year-end recaps, festive edits, and identity-based humor. [...] • What is working now: hidden-message Reels, Christmas list formats, reflective recap videos, “then vs now” origin stories, festive montages, and trending audios tied to holiday mood or current culture. These formats earn more rewatches, saves, shares, and replies because they are easy to process and emotionally loaded. [...] \n# Which Instagram Reels Trends matter most for entrepreneurs and brands?\n## 1. Hidden-message and text-reveal formats\nThis format works best when the message feels slightly dangerous, brutally honest, or painfully true. Safe corporate copy kills it.\n\n### 2. Emotional recap and reflective audio formats\n\n“Slowed Acoustic ‘The Night We Met’” and other nostalgic sounds are ideal for founder storytelling, team reflection, and “before versus a"
+   },
+   {
+    "week": 1,
+    "kind": "trend",
+    "query": "trending Instagram Reels formats December 2026",
+    "title": "Instagram Reels Trends & Ideas Going Viral Now | Virlo",
+    "url": "https://virlo.ai/reels",
+    "date": "",
+    "snippet": "As of December 11, 2026, the top content trends on TikTok and Instagram Reels are \"Pretty Little Liars -A messages\", \"Sean O'Pry snapping fingers meme\" and \"Slowed Acoustic 'The Night We Met'\". Virlo's trend tracker counted 266 creators posting the 6 trends below, and each one comes with the recipe, the day it started and example videos to copy. The list rebuilds every day."
+   },
+   {
+    "week": 1,
+    "kind": "trend",
+    "query": "trending Instagram Reels formats December 2026",
+    "title": "Instagram Trends This Week (December 2026): Reels to Copy",
+    "url": "https://virlo.ai/instagram-trends",
+    "date": "",
+    "snippet": "# Instagram Trends This Week: Reels Trends to Copy\n## What’s trending on Instagram Reels this week?\nDon't let a fanatic see this\n   \n   The on-screen text hook starting with 'Do NOT let a...' or 'Don't show this to...'\n   \n   Sound: PHANTOM LIQUID DESIRE\n   \n   3.1MOpen ReelInstagram Reel following the Don't let a fanatic see this trend, 3.1M views1MOpen ReelInstagram Reel following the Don't let a fanatic see this trend, 1M views993.5KOpen ReelInstagram Reel following the Don't let a fanatic see this trend, 993.5K viewsWhat it is and how to do it →\n2. 2Peaking7 Reels· 10 creators this week [...] \nFirst to react loses challenge\n   \n   The game 'First to react loses' and the back-to-back setup.\n   \n   Sound: Blue Danube Waltz\n   \n   8.8MOpen ReelInstagram Reel following the First to react loses challenge trend, 8.8M views4.4MOpen ReelInstagram Reel following the First to react loses challenge trend, 4.4M views3.6MOpen ReelInstagram Reel following the First to react loses challenge trend, 3.6M viewsWhat it is and how to do it →\n3. 3Fading7 Reels· 59 creators this week [...] \nWhile they're out partying btw\n   \n   The on-screen text 'While they're out partying btw' and the rhythmic bre"
+   },
+   {
+    "week": 1,
+    "kind": "trend",
+    "query": "viral \"lessons I learned the hard way\" 2026 recap posts TikTok Instagram December 2026",
+    "title": "Instagram Trends: What's Trending on Instagram This Week (December 3, 2026) - SocialBee",
+    "url": "https://socialbee.com/blog/latest-instagram-trends",
+    "date": "",
+    "snippet": "# Instagram Trends: What’s Trending on Instagram This Week (December 3, 2026)\n## (October 14, 2026) Instagram trends\n### Things I’d tell my younger self\nThe format encourages vulnerability and connection, while brands and professionals can adapt it to share lessons they’ve learned from experience or advice they wish they’d known when starting out. [...] \n## (September 18, 2026) Instagram trends\n### My latest flops\nWatch the video\n\nThe point is a reminder that even people who seem to be constantly winning have plenty of flops behind the scenes. Brands can use the format to share unsuccessful launches, content that underperformed, mistakes, or lessons learned in a more transparent and relatable way. [...] \n## (February 20, 2026) Instagram trends\n### “Nobody saw me…” trend\nThis trend starts off sounding serious. The text usually lists things like missing lunch, working late nights, making sacrifices, or putting in extra effort. It frames it as if nobody noticed all the hard work happening behind the scenes.\n\nThen comes the twist. Instead of saying people only saw the results and not the sacrifices, the joke is that none of those sacrifices actually happened. The punchline is something"
+   },
+   {
+    "week": 1,
+    "kind": "trend",
+    "query": "\"things I won't do again in 2027\" trend December 2026",
+    "title": "You Don't Need a Rebrand for 2027, but a Return.",
+    "url": "https://alj2pub.substack.com/p/what-if-i-dont-want-a-new-me-in-2027",
+    "date": "",
+    "snippet": "SoloPlan Diaries\n\nSoloPlan Diaries\n\nHomeNotesThe DiariesThe Life AuditsAbout\n\nSubscribeSign in\n\n# What If I Don’t Want a New Me in 2027?\n\nMaybe I don’t need a new vision board, but an action board.\n\nAmanda Jones's avatar\n\nAmanda Jones\n\nDec 8\n\n3\n\n2\n\nShare\n\nIt’s December, and every YouTube video I see is about rebranding, vision boards for 2027, and reinventing yourself before the year ends.\n\nIt made me think: do we really have to reinvent ourselves every year? [...] We change our wardrobe, buy a new planner, but what about your habits? What about your mindset? What about the goals you already have?\n\nInstead of rebranding myself for 2027 and buying new clothes or trying habits that I’ll only do for three months, I want to work on my current habits.\n\nBecause new clothes and hair won’t matter when the inner work is still the same.\n\nRebranding can end up being just new aesthetics.\n\nWhat we need is a new mindset and new habits. [...] \n## What Does a Return Look Like?\nFor me, a return is returning to my goals and values and being confident in myself.\n\nIt’s returning to my original goals and assessing myself in every aspect of my life.\n\nI think in life we all have phases and we evolve, but"
+   },
+   {
+    "week": 1,
+    "kind": "trend",
+    "query": "\"things I won't do again in 2027\" trend December 2026",
+    "title": "everything i want to do before 2027. - by kyla james",
+    "url": "https://silveredthreads.substack.com/p/everything-i-want-to-do-before-2027",
+    "date": "",
+    "snippet": "# everything i want to do before 2027.\n## a little end of year to do, watch, read, eat, and feel list\n75\n\n7\n\n3\n\nShare\n\nthe end of the year is fast approaching (scary! can’t believe it’s nearly over already), and with that in mind i’ve been thinking of all the things i still want to do with what’s left of 2026. not just a to-do list of productivity and locking in—though some of that as well—but also the things that bring joy and magic to the season. the treats still to be baked, the crafts still to be made, films still to be watched before this wonderful season is gone for another year. [...] all the little things that make december feel like the wonderful, magical, mystical month it is. it’s the things i never want to rush past or leave for next year. there are still treats to be baked, and trays of cookies to ice. there are traditions that make december feel like christmas, little rituals that make the season feel like a story. there are movies that deserve a blanket, a warm mug, and my full attention."
+   },
+   {
+    "week": 1,
+    "kind": "trend",
+    "query": "\"things I won't do again in 2027\" trend December 2026",
+    "title": "Activities & Hobbies Trends 2027: Top 50 Rising Now (Updated December 2026)",
+    "url": "https://www.risingtrends.co/trends/activities-hobbies-trends-2027",
+    "date": "",
+    "snippet": "# Activities & Hobbies Trends 2027: Top 50 Rising Now (Updated December 2026)\n## Activities & Hobbies Trends to Watch in 2027\n### Zip String\n11\n\n### Sunday\n\n246K vol2.1X\n\n12\n\n### Padel\n\n165K vol+51%\n\n13\n\n### Cybersigilism\n\n165K vol+64%\n\n14\n\n### Pool Noodles\n\n165K vol+31%\n\n15\n\n### Gaming Cafes\n\n135K vol5.8X\n\n16\n\n### Bathhouse\n\n135K vol+82%\n\n17\n\n### Rave\n\n135K vol+35%\n\n18\n\n### Water Parks Near Me\n\n110K vol+30%\n\n19\n\n### Fantasy Calculator\n\n90.5K vol+22%\n\n20\n\n### Alcohol Markers\n\n90.5K vol+30%\n\n21\n\n### Into Chinese\n\n90.5K vol35.3X\n\n22\n\n### Lego X Mansion\n\n90.5K vol9.1X\n\n23\n\n### Military Calisthenics\n\n74K vol+62%\n\n24 [...] \n\n### Trading Cards\n\n74K vol+40%\n\n25\n\n### Lego Pokemon\n\n74K vol2X\n\n26\n\n### Camping Stove\n\n74K vol+65%\n\n27\n\n### Battery Powered Heater\n\n60.5K vol+79%\n\n28\n\n### Pill Organizer\n\n60.5K vol2.3X\n\n29\n\n### Dragonball Lego\n\n60.5K vol41.3X\n\n30\n\n### Fast Electric Bicycle\n\n49.5K vol+39%\n\n31\n\n### Art Of Play\n\n49.5K vol19.6X\n\n32\n\n### Pottery Painting\n\n49.5K vol+22%\n\n33\n\n### Glitter Dumpling\n\n49.5K vol51.2X\n\n34\n\n### Bird Feeder With Camera\n\n40.5K vol+58%\n\n35\n\n### Lego Book Nook\n\n40.5K vol3.3X\n\n36 [...] \n## What Will Shape Activities & Hobbies in 2027\nCAGR = compound annual growth rat"
+   },
+   {
+    "week": 1,
+    "kind": "trend",
+    "query": "\"things I won't do again in 2027\" trend December 2026",
+    "title": "Pinterest Predicts 2027 trends, from pigeon nails to beans - Mamabella | Everyday Beautiful | Home",
+    "url": "https://www.mamabella.uk/pinterest-predicts-2027-pigeon-nails-swamp-weddings-beans-trend-forecast",
+    "date": "",
+    "snippet": "# Pinterest Predicts 2027: Pigeon nails, swamp weddings and beans lead the annual trend forecast\n## Trends people live\nLast year’s report was built around what Pinterest called ambient chaos, the sense that turmoil had become background noise. Stanback said that produced a lot of passive comfort and nostalgia in 2026, with people mostly trying to get through the year.\n\nPinterest sees two themes in the 2027 report. One is finding ways to express your own taste. The other is making more time for familiar things that help you feel settled."
+   },
+   {
+    "week": 1,
+    "kind": "trend",
+    "query": "New Year's resolutions 2027 survey December 2026",
+    "title": "New year, new financial resolutions: How to start the year right with your ...",
+    "url": "https://current.com/blog/new-year-new-financial-resolutions-how-to-start-the-year-right-with-your-money",
+    "date": "Wed, 09 Dec 2026 16:12:52 GMT",
+    "snippet": "# New year, new financial resolutions: How to start the year right with your money\nThe best way to start 2027 off right with your money is to follow three strategies: focus on one change instead of many, review where your finances stand right now, and start before January 1 rather than waiting for the New Year. Financial planners say small, systematic changes beat big, dramatic ones because small changes are the ones you actually keep. Those three strategies also give you the momentum to follow through, which is where most resolutions fall apart. [...] That is the beauty of the New Year. You can review what worked and what did not, revise your goals, and recommit to getting your financial life in order in 2027.\n\n“A large percentage of New Year’s resolutions involve money, and a very small percentage of people actually stick with them,” says Jamie Bosse, a financial planner in Manhattan, Kansas.\n\n“But it doesn't have to be some huge, drastic change to make a difference and improve your finances. Small changes have a big impact over time.” [...] \n## How can you actually stick to a financial resolution in 2027?\n“A big change in behavior is too difficult to maintain, and too much to ha"
+   },
+   {
+    "week": 1,
+    "kind": "trend",
+    "query": "New Year's resolutions 2027 survey December 2026",
+    "title": "Why New Year's Resolutions Fail: 9 Expert Tips for 2027",
+    "url": "https://health.usnews.com/wellness/articles/why-new-years-resolutions-fail",
+    "date": "Thu, 10 Dec 2026 18:00:00 GMT",
+    "snippet": "Weight loss is a popular New Year's resolution, but focusing exclusively on the number on the scale may undermine your efforts to improve your overall health."
+   },
+   {
+    "week": 2,
+    "kind": "trend",
+    "query": "Instagram Reels trends this week December 2026",
+    "title": "Instagram Reels Trends This Week (December, Updated Weekly) | Chatfuel Blog",
+    "url": "https://chatfuel.com/blog/instagram-reels-trends",
+    "date": "",
+    "snippet": "# Reels trends this week: December 1–7, 2026\n## The \"I'm With You\" slow-motion moment\n@captaintoddb· 6.7M views\n\nWhat it is. Avril Lavigne's 2002 ballad, sung dead serious: one person mouths the first lines in slow motion while the camera circles, and the team joins on the chorus. A fire crew turned it into a food-bank drive and got 6.7 million views. 70 creators used it in the last 7 days, up from 5 the week before (Virlo, December 7).\n\nHow to shoot it. [...] \n## The Kung Fu Fighting bottle kick\nWhat it is. Two bottles stacked on a counter. Each person squares up to the stack and gets one kick at the top bottle, on the beat. Almost nobody hits it, so the Reel is mostly fails, and that's what people rewatch. A bed store's team version passed 119,000 plays in two days, and the song is on 164,000 Reels (NewEngen, December 4). On TikTok there is also a calmer version: the team builds a tower of bottles, one person at a time. In a shop, that version can be built from your own products. [...] \n# FAQ\n## What is trending on Instagram Reels right now?\nThis week (December 1–7, 2026) the new formats for businesses are the Christmas tree filming hack, \"What do you want for Christmas? Me:\", a "
+   },
+   {
+    "week": 2,
+    "kind": "trend",
+    "query": "Instagram Reels trends this week December 2026",
+    "title": "Instagram Trends: What's Trending on Instagram This Week (December 3, 2026) - SocialBee",
+    "url": "https://socialbee.com/blog/latest-instagram-trends",
+    "date": "",
+    "snippet": "# Instagram Trends: What’s Trending on Instagram This Week (December 3, 2026)\n## (September 29, 2026) Instagram trends\n### “Some people call me…”\nWatch the video\n\nFor businesses and professionals, it’s an easy way to promote what they do without making the Reel feel like a traditional ad.\n\n### Autumnaholic\n\nThe “Autumnaholic” trend is a simple celebration of being completely obsessed with fall. Creators place the word “autumnaholic” over a montage of seasonal clips featuring colorful leaves, cozy outfits, coffee, baking, pumpkins, rainy days, and other autumn favorites.\n\nWatch the video [...] \n## Frequently asked questions\n### How do you find what is trending on Instagram?\nYou can find trending Reels by exploring the Reels tab and looking for videos with high engagement and frequently used original audio tracks. Check what competitors and influencers in your niche are posting, and follow creators who share updates on new Instagram trends and sounds. [...] \n## Ready to participate in Instagram’s hottest trends?\nAnd there you have it, the Instagram Reels trends shaping everybody’s feed this week. From quick transitions to memes and beyond, we’ve got you covered."
+   },
+   {
+    "week": 2,
+    "kind": "trend",
+    "query": "\"lessons learned\" 2026 year recap Reels carousel format December 2026",
+    "title": "Facebook Trends | December, 2026 (STARTUP EDITION)",
+    "url": "https://blog.mean.ceo/facebook-trends-december-2026",
+    "date": "",
+    "snippet": "# Is Reels still the main growth engine on Facebook?\n## What kind of Reels work in December 2026?\nDecember is especially good for recap content, prediction content, and “what we learned this year” content. People naturally reflect at the end of the year, and platforms reward what keeps attention and sparks response.\n\nOne warning, though. Do not make the classic mistake of posting polished but emotionally empty corporate video. Facebook in 2026 often rewards content that feels human, direct, and slightly raw."
+   },
+   {
+    "week": 2,
+    "kind": "trend",
+    "query": "\"lessons learned\" 2026 year recap Reels carousel format December 2026",
+    "title": "Instagram Reels Trends | December, 2026 (STARTUP EDITION)",
+    "url": "https://blog.mean.ceo/instagram-reels-trends-december-2026",
+    "date": "",
+    "snippet": "# What are the top Instagram Reels Trends in December 2026?\n- “Christmas list” for gift-guide, wishlist, and subtle product placement content\n- Year-end recap Reels covering lessons, wins, failures, pivots, and predictions\n- Festive edits with winter colors, holiday visuals, and fast transitions\n- Holiday audio usage, especially Wham!’s Last Christmas\n- Justice, Tame Impala and SZA’s “Flower In A Hurricane \\[From GTAVI: Original Score]” as a high-interest audio signal tied to current culture [...] \nThese patterns were reflected across public trend roundups including Later’s December 2026 Instagram Reels trends roundup, SocialPilot’s early December 2026 trending Reels audio list, and New Engen’s weekly Instagram trends report.\n\nThe business lesson is simple. December 2026 Reels reward formats that already contain an emotional script. You do not need to invent the emotion from zero. You need to plug your offer, insight, product, or point of view into an existing emotional structure. [...] \n# Why do these December 2026 Reels trends work so well?\nAs someone trained in linguistics and pragmatics, I look at Reels as compressed social scripts. Each trend gives the viewer a frame. Once the"
+   },
+   {
+    "week": 2,
+    "kind": "trend",
+    "query": "\"lessons learned\" 2026 year recap Reels carousel format December 2026",
+    "title": "Instagram New Features December 2026: What Changed · Palverse Journal",
+    "url": "https://palversemedia.com/journal/instagram-new-features-december-2026",
+    "date": "",
+    "snippet": "# What is the \"2026 Wrapped\" trend on Instagram?\nNew Engen's weekly trend tracker reports that \"2026 Wrapped\" is the year-end format brands are borrowing this week. After Spotify Wrapped landed, businesses, universities and even city governments posted carousels that turn their year's numbers into \"top artist\" style slides. The tracker also lists a \"My Kind of Christmas Tree\" holiday graphic and recap Reels set to popular songs."
+   },
+   {
+    "week": 2,
+    "kind": "trend",
+    "query": "New Year's resolutions 2027 survey money finances December 2026",
+    "title": "Financial Goals for 2027: Examples + a 12-Month Plan | CalculatorAI",
+    "url": "https://calculatorai.app/blog/financial-goals-2027",
+    "date": "Wed, 09 Dec 2026 00:00:00 GMT",
+    "snippet": "Most people are already thinking about it. In Fidelity's 18th Annual Financial Resolutions Study, released November 30, 2026, 63% of Americans said they are considering a financial resolution for the new year, and the top three goals were the same as in past years: save more money (41%), pay down debt (32%) and spend less (26%). This guide turns those three wishes into numbers, using the 2027 retirement limits and one worked 12-month plan. [...] Who this is for: anyone writing financial New Year's resolutions with a regular paycheck. What it does not cover: building the budget itself, which is in how to make a budget, and investment choices.\n\n## What people wantFinancial goals Americans are setting for 2027\n\nFidelity's numbers describe a year of familiar goals with more pressure behind them. [...] \n# Where these numbers come from\n- Resolutions: Fidelity Investments, 18th Annual Financial Resolutions Study, November 30, 2026: online CARAVAN survey of 3,009 U.S. adults by Big Village, October 8–15, 2026, margin of error ±1.8%. The 31% and 22% figures are shares of those considering a resolution; Fidelity does not state the base for the 41%, 32% and 26% goal shares.\n- Emergency saving"
+   },
+   {
+    "week": 2,
+    "kind": "trend",
+    "query": "New Year's resolutions 2027 survey money finances December 2026",
+    "title": "Ten financial resolutions for 2027 | Empower",
+    "url": "https://www.empower.com/the-currency/life/ten-financial-resolutions-for-new-year",
+    "date": "Tue, 08 Dec 2026 22:00:00 GMT",
+    "snippet": "# 10 financial resolutions for 2027\n## Key takeaways\n#### A new year’s resolution can benefit your wallet and wealth by bringing money topics into the spotlight\n\n- Monitoring spending and building an emergency fund support financial stability.\n- Assess progress on goals by tracking net worth.\n- Having a digital estate plan and a will can prepare for the future before it’s needed. [...] \nIf you're giving a little more thought into how to reach your goals at the start of the new year, you're not alone. Empower research found that around a third of Americans create a financial plan (30%) at year’s end. Ready to commit to setting 2027 financial goals but need a little inspiration? Here are 10 New Year’s financial resolutions to spark ideas:\n\n## How well are your investments performing?\n\nAnalyze your portfolio in minutes and receive a target allocation for your goals. [...] \n## Money goals for 2027 and beyond\nSpecific: Be precise. Instead of saying, “My New Year’s resolution is to save money,” put an actual number on it. If you want to set aside more into your 401(k) or IRA account, determine an exact value like a 10% contribution rate.\n\nAttainable: Be practical. Consider your daily hab"
+   },
+   {
+    "week": 2,
+    "kind": "trend",
+    "query": "New Year's resolutions 2027 survey money finances December 2026",
+    "title": "Survey: Americans Expect to Do Well in 2027 if They Can Manage Cost of Living",
+    "url": "https://finance.yahoo.com/economy/articles/survey-americans-expect-well-2027-192120406.html",
+    "date": "Mon, 07 Dec 2026 19:21:20 GMT",
+    "snippet": "Wealth Management\n\n# Survey: Americans Expect to Do Well in 2027 if They Can Manage Cost of Living\n\nYou can find original article here WealthManagement. Subscribe to our free daily WealthManagement newsletters.\n\nAmericans expect to do better financially next year if they can just manage stubbornly high bills for everyday costs like food, gas and housing, according to an annual financial resolutions survey by Fidelity Investments in conjunction with Pew Research. [...] According to a study of 3,009 U.S. adults, 68% expect to be better off financially in 2027 than in 2026, with an even greater 72% saying they already have a plan to reach their financial goals next year. Many of these same respondents, however, feel they'll likely need to budget to keep the high cost of living from crimping their plans. According to the report, Americans' top financial concern, at 42% of respondents, is the \"impact of rising everyday prices.\" [...] Overall, more than half (53%) of Americans said they feel \"overwhelmed by personal finances,\" a potential sign for financial advisors serving the mass affluent, especially as younger respondents showed the greatest concern—with 65% of Generation Z responden"
+   },
+   {
+    "week": 2,
+    "kind": "trend",
+    "query": "New Year's resolutions 2027 survey money finances December 2026",
+    "title": "Daily Financial Regulation Update - Friday, December 11, 2026 | Paul Hastings LLP",
+    "url": "https://www.paulhastings.com/thought-leadership/daily-financial-regulation-update-friday-december-11-2026",
+    "date": "Fri, 11 Dec 2026 05:00:00 GMT",
+    "snippet": "# Daily Financial Regulation Update - Friday, December 11, 2026\n## Federal Agencies\nFDIC Board Approves 2027 Operating Budget\n\nDecember 10, 2026\n\nThe Federal Deposit Insurance Corporation Board of Directors approved a 2027 operating budget totaling $2.36 billion.\n\nFDIC Announces Organizational Changes to Strengthen Supervision and Resolution\n\nDecember 10, 2026\n\nThe Federal Deposit Insurance Corporation announced organizational changes to strengthen supervision and resolution. [...] \n\n### US Department of the Treasury\nFATF Report Recognizes US Leadership in Combating Illicit Finance\n\nDecember 9, 2026\n\nThe U.S. Department of the Treasury announced that the Financial Action Task Force published the Mutual Evaluation Report of the United States.\n\n### Federal Reserve Bank of Boston\n\nReport: ‘New England’s Hospital Sector: Slow Employment Growth and Slim Operating Margins’\n\nDecember 10, 2026 [...] \n### Securities and Exchange Commission\nSpeech: ‘Clear Eyes, Full Hearts, Ambitious Agenda’\n\nDecember 9, 2026\n\nSecurities and Exchange Commission Division of Trading and Markets Director Jamie Selway gave remarks at the Blockchain Association Policy Summit.\n\n### Freddie Mac\n\nMortgage Rates Rema"
+   }
+  ],
+  "Trends": [
+   {
+    "week": 1,
+    "name": "Year-end reflective recap Reels (lessons learned in 2026)",
+    "url": "https://blog.mean.ceo/instagram-reels-trends-december-2026",
+    "date": "",
+    "fit": "strong",
+    "decision": "use",
+    "why": "The blog lists reflective recap videos as working in December 2026, and many 2026 recap Reels mention lessons learned. The product exists to keep lessons, so a recap built from a few hard lessons, written down so they are not repeated, fits without forcing it. Use our own words and visuals, not the trending audio."
+   },
+   {
+    "week": 1,
+    "name": "Things I'd tell my younger self",
+    "url": "https://socialbee.com/blog/latest-instagram-trends",
+    "date": "",
+    "fit": "strong",
+    "decision": "use",
+    "why": "SocialBee lists this format (October 14, 2026 entry) as a way for brands to share lessons learned from experience. That matches the tagline about not learning the same lesson twice. It can be built from the labeled sample lessons on the site, such as writing the price down before saying yes, without inventing user stories."
+   },
+   {
+    "week": 1,
+    "name": "New Year's resolution season, with money as the top 2027 resolution",
+    "url": "",
+    "date": "Wed, 09 Dec 2026 12:32:26 GMT",
+    "fit": "good",
+    "decision": "use",
+    "why": "A Pattrn post cites a Forbes Health / Talker Research survey of 1,000 U.S. adults that puts improving finances first at 28%. Money is one of the app's four life areas, so a post about writing down last year's money lesson before setting a new goal fits the timing. Cite the survey second-hand through this post and steer clear of the weight and sleep items, which are health topics."
+   },
+   {
+    "week": 1,
+    "name": "My latest flops",
+    "url": "https://socialbee.com/blog/latest-instagram-trends",
+    "date": "",
+    "fit": "good",
+    "decision": "skip",
+    "why": "Sharing mistakes fits the product, but SocialBee reports this format from September 2026, so it is older. It also tends to rely on personal flops the owner would have to supply, and we cannot invent them. The two lesson formats above cover the same idea with fresher timing."
+   },
+   {
+    "week": 1,
+    "name": "Hidden-message and text-reveal Reels",
+    "url": "https://blog.mean.ceo/instagram-reels-trends-december-2026",
+    "date": "",
+    "fit": "weak",
+    "decision": "skip",
+    "why": "The format could reveal a lesson line by line. But the source says it works when the message feels dangerous or brutally honest, and the popular versions lean on specific audio. It is a weaker match than the recap and younger-self formats for a few hours a week."
+   },
+   {
+    "week": 1,
+    "name": "Don't let a fanatic see this",
+    "url": "https://virlo.ai/instagram-trends",
+    "date": "",
+    "fit": "weak",
+    "decision": "skip",
+    "why": "This is an on-screen hook tied to a specific sound and fandom humor. There is no natural link to writing down lessons from mistakes, and it would depend on borrowed audio."
+   },
+   {
+    "week": 2,
+    "name": "2026 Wrapped style year-end recap carousels",
+    "url": "https://palversemedia.com/journal/instagram-new-features-december-2026",
+    "date": "",
+    "fit": "good",
+    "decision": "use",
+    "why": "Palverse cites New Engen's tracker: brands are borrowing the Wrapped format this week, turning their year into slides. A carousel of 2026 lessons fits the product and the planned carousel. Build it only from the site's labeled sample lessons and the four life areas. Note My Life has published no user numbers, so it must not invent stats. Use our own design, not Spotify's look or name beyond the generic word."
+   },
+   {
+    "week": 2,
+    "name": "Fidelity financial resolutions study: save more (41%), pay down debt (32%), spend less (26%)",
+    "url": "https://calculatorai.app/blog/financial-goals-2027",
+    "date": "Wed, 09 Dec 2026 00:00:00 GMT",
+    "fit": "good",
+    "decision": "use",
+    "why": "This is a firmer source for the money angle than the second-hand Forbes Health figure. Fidelity's study was released November 30, 2026 and surveyed 3,009 US adults; 63% said they are considering a financial resolution. Money is one of the app's four life areas, so the hook is to write down the 2026 money lesson before setting a 2027 goal. Cite Fidelity via this page. CalculatorAI notes Fidelity does not state the base for the goal shares. Yahoo/WealthManagement credits Pew Research while CalculatorAI names Big Village, so name only Fidelity."
+   },
+   {
+    "week": 2,
+    "name": "\"What we learned this year\" recap Reels on Facebook",
+    "url": "https://blog.mean.ceo/facebook-trends-december-2026",
+    "date": "",
+    "fit": "good",
+    "decision": "use",
+    "why": "The source says December Facebook Reels favor recap and lessons-learned content that feels human and direct, not polished. The Instagram lessons recap Reel can be cross-posted here at almost no extra time. That suits an owner with a few hours a week. Track it with a separate tagged link so its signups are counted on their own."
+   },
+   {
+    "week": 2,
+    "name": "Closing tabs animation",
+    "url": "",
+    "date": "",
+    "fit": "weak",
+    "decision": "skip",
+    "why": "A coach's carousel lists it for showcasing projects or 2026 highlights. Closing tabs on old lessons is a stretch. It depends on a paid template the post promotes, and it adds a new format when hours are limited."
+   },
+   {
+    "week": 2,
+    "name": "Dear Santa (I want to...) wishlist and vision board",
+    "url": "",
+    "date": "",
+    "fit": "weak",
+    "decision": "skip",
+    "why": "This is a festive wishlist crossed with a 2027 vision board. It looks forward to wants, while the product looks back at lessons from mistakes. That pulls against the message. Only one creator's template post reports it."
+   },
+   {
+    "week": 2,
+    "name": "\"I'm With You\" slow-motion team moment",
+    "url": "https://chatfuel.com/blog/instagram-reels-trends",
+    "date": "",
+    "fit": "weak",
+    "decision": "skip",
+    "why": "Chatfuel reports it was used by 70 creators in 7 days. But it depends on Avril Lavigne's song and a group lip-sync, and we do not borrow music. It also has no link to keeping lessons from mistakes."
+   }
+  ],
+  "Strategy": [
+   {
+    "version": 1,
+    "section": "Why this version",
+    "item": "",
+    "detail": "First version, from research"
+   },
+   {
+    "version": 1,
+    "section": "Position",
+    "item": "",
+    "detail": "For people tired of repeating costly mistakes, Note My Life saves one lesson and resurfaces it daily, unlike mood-and-prompt journals."
+   },
+   {
+    "version": 1,
+    "section": "Audience",
+    "item": "",
+    "detail": "US adults reviewing 2026 who keep repeating money or work mistakes and have quit journaling before."
+   },
+   {
+    "version": 1,
+    "section": "Insight",
+    "item": "",
+    "detail": "Day One, Rosebud and Reflectly compete on prompts, mood tracking and weekly recaps. Lessonflow does capture lessons, but for teams with workflows and assignments. None of the reviewed apps resurfaces a person's own lessons from mistakes every day. The case that a blank page drives people away is thin: one Medium reviewer who tested Day One, Rosebud and Reflectly said he kept quitting after a few weeks because it felt like homework. December recap and resolution content is full of lessons learned in 2026, and a Pattrn post citing a Forbes Health survey of 1,000 US adults puts improving finances first at 28%. That gives a timely opening for a lesson keeper, not another journal."
+   },
+   {
+    "version": 1,
+    "section": "Four-week goal",
+    "item": "",
+    "detail": "30 new signups by January 9, 2027, tracked by source"
+   },
+   {
+    "version": 1,
+    "section": "Message",
+    "item": "Write down the lesson once, and it comes back to you every day until it sticks.",
+    "detail": "Remember step: your past wisdom resurfaces once a day. Daily reminders start with the 30-day trial."
+   },
+   {
+    "version": 1,
+    "section": "Message",
+    "item": "No blank page and no daily diary. Type or say one sentence about what went wrong, and it gets filed for you.",
+    "detail": "Capture: type or speak your lesson, and voice notes are transcribed instantly. Organize: lessons are auto-sorted into work, money, relationships and growth."
+   },
+   {
+    "version": 1,
+    "section": "Message",
+    "item": "Before you set a 2027 money goal, save the money lesson 2026 already charged you for. Signing up needs no card.",
+    "detail": "Sign up needs no card, and you can save 3 lessons before starting the trial. Money is one of the four life areas. A Pattrn post cites a Forbes Health survey in which 28% of US adults chose improving finances as their top 2027 resolution."
+   },
+   {
+    "version": 1,
+    "section": "Not doing",
+    "item": "",
+    "detail": "Skip Reddit and price comparisons. Rosebud and Reflectly cost less, and Reels are a better use of limited hours."
+   },
+   {
+    "version": 2,
+    "section": "Why this version",
+    "item": "",
+    "detail": "Reddit moves from not doing to a second test after one post sent 26 visits against 15. The rest stays, since the planned Reel, carousel and blog never ran."
+   },
+   {
+    "version": 2,
+    "section": "Position",
+    "item": "",
+    "detail": "For people tired of repeating costly mistakes, Note My Life saves one lesson and resurfaces it daily, unlike mood-and-prompt journals."
+   },
+   {
+    "version": 2,
+    "section": "Audience",
+    "item": "",
+    "detail": "US adults reviewing 2026 who keep repeating money or work mistakes and have quit journaling before."
+   },
+   {
+    "version": 2,
+    "section": "Insight",
+    "item": "",
+    "detail": "Day One, Rosebud and Reflectly compete on prompts, mood tracking and weekly recaps. Lessonflow captures lessons, but for teams with workflows and assignments. None of the reviewed apps resurfaces a person's own lessons from mistakes every day. The blank-page problem rests on one Medium reviewer who quit journaling after a few weeks because it felt like homework. December recap content is full of lessons learned in 2026, and a Pattrn post citing a Forbes Health survey of 1,000 US adults puts improving finances first at 28%. That leaves room for a lesson keeper, not another journal."
+   },
+   {
+    "version": 2,
+    "section": "Four-week goal",
+    "item": "",
+    "detail": "30 new signups by January 9, 2027, tracked by source"
+   },
+   {
+    "version": 2,
+    "section": "Message",
+    "item": "Write down the lesson once, and it comes back to you every day until it sticks.",
+    "detail": "Remember step: your past wisdom resurfaces once a day. Daily reminders start with the 30-day trial."
+   },
+   {
+    "version": 2,
+    "section": "Message",
+    "item": "No blank page and no daily diary. Type or say one sentence about what went wrong, and it gets filed for you.",
+    "detail": "Capture: type or speak your lesson, and voice notes are transcribed instantly. Organize: lessons are auto-sorted into work, money, relationships and growth."
+   },
+   {
+    "version": 2,
+    "section": "Message",
+    "item": "Before you set a 2027 money goal, save the money lesson 2026 already charged you for. Signing up needs no card.",
+    "detail": "Sign up needs no card, and you can save 3 lessons before starting the trial. Money is one of the four life areas. A Pattrn post cites a Forbes Health survey in which 28% of US adults chose improving finances as their top 2027 resolution."
+   },
+   {
+    "version": 2,
+    "section": "Not doing",
+    "item": "",
+    "detail": "Skip price comparisons: Rosebud and Reflectly cost less, and limited hours go to Reels and one Reddit retest."
+   },
+   {
+    "version": 3,
+    "section": "Why this version",
+    "item": "",
+    "detail": "The money message now cites Fidelity via CalculatorAI instead of a second-hand Forbes figure. The blog becomes the main money channel, and the signup page gets tested because signups stayed flat."
+   },
+   {
+    "version": 3,
+    "section": "Position",
+    "item": "",
+    "detail": "For people tired of repeating costly mistakes, Note My Life saves one lesson and resurfaces it daily, unlike mood-and-prompt journals."
+   },
+   {
+    "version": 3,
+    "section": "Audience",
+    "item": "",
+    "detail": "US adults reviewing 2026 who keep repeating money or work mistakes and have quit journaling."
+   },
+   {
+    "version": 3,
+    "section": "Insight",
+    "item": "",
+    "detail": "Day One, Rosebud and Reflectly compete on prompts, mood tracking and recaps. Lessonflow captures lessons for teams with workflows. None of the reviewed apps resurfaces a person's own lessons daily. The blank-page complaint rests on one Medium reviewer. Fidelity's study, via CalculatorAI, says 63% of Americans are considering a financial resolution, and a simulated money blog post beat its visit target."
+   },
+   {
+    "version": 3,
+    "section": "Four-week goal",
+    "item": "",
+    "detail": "30 tracked signups by January 9, 2027"
+   },
+   {
+    "version": 3,
+    "section": "Message",
+    "item": "Write down the lesson once, and it comes back to you every day until it sticks.",
+    "detail": "Remember step: your past wisdom resurfaces once a day. Daily reminders start with the 30-day trial."
+   },
+   {
+    "version": 3,
+    "section": "Message",
+    "item": "No blank page and no daily diary. Type or say one sentence about what went wrong, and it gets filed for you.",
+    "detail": "Capture: type or speak your lesson, and voice notes are transcribed instantly. Organize: lessons are auto-sorted into work, money, relationships and growth."
+   },
+   {
+    "version": 3,
+    "section": "Message",
+    "item": "Before you set a 2027 money goal, save the money lesson 2026 already charged you for. Signing up needs no card.",
+    "detail": "Sign up needs no card, and you can save 3 lessons before the trial. Money is one of the four life areas. Fidelity's study, via CalculatorAI, found 63% of Americans considering a financial resolution."
+   },
+   {
+    "version": 3,
+    "section": "Not doing",
+    "item": "",
+    "detail": "Skip price comparisons and new trend formats: Rosebud and Reflectly cost less, and hours go to blog and signup page."
+   }
+  ],
+  "Objectives": [
+   {
+    "week": 1,
+    "objective": "Test whether lesson-keeping beats journaling for year-end reflectors.",
+    "targetViews": 500,
+    "targetSignups": 5
+   },
+   {
+    "week": 2,
+    "objective": "Test whether money-lesson messaging turns tracked visits into signups.",
+    "targetViews": 550,
+    "targetSignups": 8
+   }
+  ],
+  "Actions": [
+   {
+    "id": "w1-reel",
+    "week": 1,
+    "action": "Instagram Reel",
+    "title": "Things I'd tell my younger self, as notes",
+    "why": "Show sample lessons saved once and resurfaced daily",
+    "idea": "",
+    "hypothesis": "If we turn the site's labeled sample lessons into a younger-self Reel ending on the daily resurfacing step, then it gets 300 views and at least 2 signups, because the format already invites lessons learned from experience.",
+    "inspiredBy": "https://socialbee.com/blog/latest-instagram-trends",
+    "target": 300,
+    "unit": "views",
+    "doneBy": "Meta Muse",
+    "status": "held",
+    "result": 189,
+    "resultSource": "simulated",
+    "text": "1. Things worth telling your younger self:\n2. Write the price down before you say yes.\n3. Never leave the room without one change written.\n4. Write it once, in one sentence.\n5. During the trial, your saved lessons resurface daily.\n6. Note My Life. Never learn the same lesson twice.\n\nCaption: These are sample lessons from our site. Type or say yours in one sentence. It gets sorted into work, money, relationships or growth, and during the trial it comes back once a day. Sign up needs no card, and you can save 3 lessons before the trial. Link in bio. #lessonslearned #thingsidtellmyyoungerself #2026recap #moneylessons",
+    "link": "https://www.notemylife.com/?utm_source=instagram&utm_medium=organic&utm_campaign=note-my-life-w1&utm_content=w1-reel",
+    "media": "w1-reel.mp4\nw1-reel.jpg",
+    "check": "All claims match your website",
+    "postUrl": "",
+    "pr": "",
+    "data": "{\"scene\":\"dusk\",\"lines\":[\"Things worth telling your younger self:\",\"Write the price down before you say yes.\",\"Never leave the room without one change written.\",\"Write it once, in one sentence.\",\"During the trial, your saved lessons resurface daily.\",\"Note My Life. Never learn the same lesson twice.\"],\"caption\":\"These are sample lessons from our site. Type or say yours in one sentence. It gets sorted into work, money, relationships or growth, and during the trial it comes back once a day. Sign up needs no card, and you can save 3 lessons before the trial. Link in bio. #lessonslearned #thingsidtellmyyoungerself #2026recap #moneylessons\",\"alt\":\"A dusk-colored background with short white text lines appearing one at a time. They read: Things worth telling your younger self. Write the price down before you say yes. Never leave the room without one change written. Write it once, in one sentence. During the trial, your saved lessons resurface daily. The last line names Note My Life with its tagline, Never learn the same lesson twice.\"}"
+   },
+   {
+    "id": "w1-post",
+    "week": 1,
+    "action": "Instagram Post",
+    "title": "Your 2026 money lesson, before 2027 goals",
+    "why": "Tie money resolutions to saving last year's lesson",
+    "idea": "",
+    "hypothesis": "If we post a carousel citing the Pattrn post's Forbes Health figure (28% pick finances) and ask people to save one money lesson with no card needed, then it reaches 200 views and 1 signup, because money is the top 2027 resolution in that survey.",
+    "inspiredBy": "",
+    "target": 200,
+    "unit": "views",
+    "doneBy": "Meta Muse",
+    "status": "held",
+    "result": 257,
+    "resultSource": "simulated",
+    "text": "1. What did money teach you in 2026?\n2. Money tops 2027 goals in a Forbes Health survey.\n3. Like: said yes before writing the price down.\n4. Write that lesson once. See it again daily.\n5. Save your first money lesson free. No card needed.\n\nCaption: A Forbes Health survey of 1,000 US adults, shared by Pattrn, found improving finances was the most common 2027 goal, named by 28%. Before you set yours, write down the money lesson 2026 already charged you for. Note My Life files it under money. Signing up needs no card, and you can save 3 lessons before starting the 30-day trial, when daily reminders begin. Link in bio. #moneylessons #newyearsresolutions #personalfinance #lessonslearned",
+    "link": "https://www.notemylife.com/?utm_source=instagram&utm_medium=organic&utm_campaign=note-my-life-w1&utm_content=w1-post",
+    "media": "w1-post-1.png\nw1-post-2.png\nw1-post-3.png\nw1-post-4.png\nw1-post-5.png",
+    "check": "Corrected: The source lists improving finances as a 2027 goal for 28%, not as respondents' top resolution; the draft overstates it.",
+    "postUrl": "",
+    "pr": "",
+    "data": "{\"scene\":\"dusk\",\"lines\":[\"What did money teach you in 2026?\",\"Money tops 2027 goals in a Forbes Health survey.\",\"Like: said yes before writing the price down.\",\"Write that lesson once. See it again daily.\",\"Save your first money lesson free. No card needed.\"],\"caption\":\"A Forbes Health survey of 1,000 US adults, shared by Pattrn, found improving finances was the most common 2027 goal, named by 28%. Before you set yours, write down the money lesson 2026 already charged you for. Note My Life files it under money. Signing up needs no card, and you can save 3 lessons before starting the 30-day trial, when daily reminders begin. Link in bio. #moneylessons #newyearsresolutions #personalfinance #lessonslearned\",\"alt\":\"Five-slide carousel with plain text on a dusk-colored background. Slide 1 asks what money taught you in 2026. Slide 2 says money tops 2027 goals in a Forbes Health survey. Slide 3 gives a sample lesson: said yes before writing the price down. Slide 4 says write that lesson once and see it again daily. Slide 5 says save your first money lesson free, no card needed.\"}"
+   },
+   {
+    "id": "w1-blog",
+    "week": 1,
+    "action": "Blog Post",
+    "title": "Write down the lesson, not another journal",
+    "why": "Explain the no-blank-page approach for people who quit journaling",
+    "idea": "",
+    "hypothesis": "If we publish a plain guide on saving one sentence per mistake instead of daily entries, then it gets 40 visits and 1 signup, because one reviewer quit journaling when a blank page felt like homework.",
+    "inspiredBy": "https://medium.com/@murathanoran/day-one-vs-rosebud-vs-reflectly-i-tested-all-three-ai-journaling-apps-heres-my-honest-verdict-2b08fb01084c",
+    "target": 40,
+    "unit": "visits",
+    "doneBy": "GitHub",
+    "status": "held",
+    "result": 63,
+    "resultSource": "simulated",
+    "text": "Write down the lesson, not another journal\n\nIf journaling keeps turning into homework, stop trying to journal. Instead, write one sentence each time a mistake costs you something, say what you will do differently, and make sure that sentence comes back to you later.\n\n## Why the blank page loses\n\nA reviewer on Medium who tested Day One, Rosebud and Reflectly wrote that they had kept a journal on and off for years. They usually quit after a few weeks because a blank page felt like homework. That is one person, not a study. Still, if you own a notebook with a dozen pages filled and the rest empty, it may sound familiar.\n\nA daily diary asks you to show up every day with something to say. On most days, nothing much happened. The days worth writing about are the ones where something went wrong. Those are the days you want to remember, and the days you least feel like writing an essay.\n\n## What a lesson note looks like\n\nKeep it short: what happened, then the rule you take from it. Here are two sample lessons from the Note My Life site. They are labeled as samples, not real users:\n\n- **Money:** \"Said yes before writing the price down. Next time the number goes in the note first.\"\n- **Work:** \"Left the room without one change written down. Write the change before leaving.\"\n\nEach one fits on a single line. Neither asks how you felt. Both tell your future self exactly what to do.\n\nA few habits make these notes useful:\n\n- Write it the same day, while the details are clear.\n- Start with what happened, and end with what you will do next time.\n- One mistake, one note. Skip the backstory.\n- Skip the days when nothing went wrong. That is not a broken streak.\n\n## Where this usually breaks: you never read it again\n\nWriting the lesson down is half the job. A lesson sitting in a notes app you never open does nothing when the same situation shows up six months later. You need to see it again, ideally before the next time it matters. You can do that by hand with a weekly reread, or use a tool that puts it in front of you.\n\n## A December exercise\n\nBefore you set a 2027 goal, list three mistakes from 2026 that cost you money, time or a relationship. Write one sentence for each, ending with \"next time.\"\n\nIf money is on your list, you have company. A Pattrn post citing a Forbes Health survey of 1,000 US adults reports that improving finances was the top 2027 resolution, at 28%. A money goal built on a lesson you already paid for has a better starting point than a fresh promise.\n\n## How Note My Life handles it\n\nNote My Life was built for exactly this, not for daily diaries:\n\n- **Capture:** type or speak your lesson. Voice notes are transcribed instantly.\n- **Organize:** lessons are sorted for you into work, money, relationships and growth.\n- **Remember:** your past lessons resurface once a day, so they stick.\n\nSigning up needs no card, and you can save 3 lessons before starting a trial. Daily reminders begin with the 30-day trial, which starts when you add a card at checkout. After that it is $14.99 a month or $119.88 a year, and you can cancel any time. Your notes are private to your account, and Note My Life does not sell them.\n\nIf you have three lessons from this year you would rather not learn again, [write them down in Note My Life](https://www.notemylife.com/?utm_source=blog&utm_medium=organic&utm_campaign=note-my-life-w1&utm_content=w1-blog) tonight.",
+    "link": "https://www.notemylife.com/?utm_source=blog&utm_medium=organic&utm_campaign=note-my-life-w1&utm_content=w1-blog",
+    "media": "",
+    "check": "Corrected: The draft calls the Medium reviewer \"he,\" but neither the source snippet nor the brief states the reviewer's gender.",
+    "postUrl": "",
+    "pr": "",
+    "data": "{\"title\":\"Write down the lesson, not another journal\",\"markdown\":\"If journaling keeps turning into homework, stop trying to journal. Instead, write one sentence each time a mistake costs you something, say what you will do differently, and make sure that sentence comes back to you later.\\n\\n## Why the blank page loses\\n\\nA reviewer on Medium who tested Day One, Rosebud and Reflectly wrote that they had kept a journal on and off for years. They usually quit after a few weeks because a blank page felt like homework. That is one person, not a study. Still, if you own a notebook with a dozen pages filled and the rest empty, it may sound familiar.\\n\\nA daily diary asks you to show up every day with something to say. On most days, nothing much happened. The days worth writing about are the ones where something went wrong. Those are the days you want to remember, and the days you least feel like writing an essay.\\n\\n## What a lesson note looks like\\n\\nKeep it short: what happened, then the rule you take from it. Here are two sample lessons from the Note My Life site. They are labeled as samples, not real users:\\n\\n- **Money:** \\\"Said yes before writing the price down. Next time the number goes in the note first.\\\"\\n- **Work:** \\\"Left the room without one change written down. Write the change before leaving.\\\"\\n\\nEach one fits on a single line. Neither asks how you felt. Both tell your future self exactly what to do.\\n\\nA few habits make these notes useful:\\n\\n- Write it the same day, while the details are clear.\\n- Start with what happened, and end with what you will do next time.\\n- One mistake, one note. Skip the backstory.\\n- Skip the days when nothing went wrong. That is not a broken streak.\\n\\n## Where this usually breaks: you never read it again\\n\\nWriting the lesson down is half the job. A lesson sitting in a notes app you never open does nothing when the same situation shows up six months later. You need to see it again, ideally before the next time it matters. You can do that by hand with a weekly reread, or use a tool that puts it in front of you.\\n\\n## A December exercise\\n\\nBefore you set a 2027 goal, list three mistakes from 2026 that cost you money, time or a relationship. Write one sentence for each, ending with \\\"next time.\\\"\\n\\nIf money is on your list, you have company. A Pattrn post citing a Forbes Health survey of 1,000 US adults reports that improving finances was the top 2027 resolution, at 28%. A money goal built on a lesson you already paid for has a better starting point than a fresh promise.\\n\\n## How Note My Life handles it\\n\\nNote My Life was built for exactly this, not for daily diaries:\\n\\n- **Capture:** type or speak your lesson. Voice notes are transcribed instantly.\\n- **Organize:** lessons are sorted for you into work, money, relationships and growth.\\n- **Remember:** your past lessons resurface once a day, so they stick.\\n\\nSigning up needs no card, and you can save 3 lessons before starting a trial. Daily reminders begin with the 30-day trial, which starts when you add a card at checkout. After that it is $14.99 a month or $119.88 a year, and you can cancel any time. Your notes are private to your account, and Note My Life does not sell them.\\n\\nIf you have three lessons from this year you would rather not learn again, [write them down in Note My Life](https://www.notemylife.com/?utm_source=blog&utm_medium=organic&utm_campaign=note-my-life-w1&utm_content=w1-blog) tonight.\"}"
+   },
+   {
+    "id": "w1-email",
+    "week": 1,
+    "action": "Email",
+    "title": "One lesson 2026 taught you, saved free",
+    "why": "Invite owner's contacts to save three lessons, no card",
+    "idea": "",
+    "hypothesis": "If we email the owner's existing contacts a year-end prompt to save one costly lesson before the trial, then 20 people visit the site, because a no-card first step lowers the effort to try.",
+    "inspiredBy": "https://blog.mean.ceo/instagram-reels-trends-december-2026",
+    "target": 20,
+    "unit": "visits",
+    "doneBy": "Email",
+    "status": "done",
+    "result": 21,
+    "resultSource": "simulated",
+    "text": "Subject: One lesson 2026 taught you, saved free\n\nHi,\n\nBefore the year closes, think of one mistake from 2026 that cost you something. Money, time, a deal you agreed to too fast.\n\nWhat did it teach you? Write that down in one sentence.\n\nYou can keep it in Note My Life without a card. Sign up, then type the lesson. You can save up to 3 lessons and read them later before starting any trial.\n\nIf you later start the 30-day free trial, you can also speak your lessons, they get filed under work, money, relationships or growth for you, and your lessons come back once a day. When the same situation shows up again, you already know what to do.\n\nSave your first lesson here:\nhttps://www.notemylife.com/?utm_source=email&utm_medium=email&utm_campaign=note-my-life-w1&utm_content=w1-email\n\nNever learn the same lesson twice.\nNote My Life",
+    "link": "https://www.notemylife.com/?utm_source=email&utm_medium=email&utm_campaign=note-my-life-w1&utm_content=w1-email",
+    "media": "",
+    "check": "Corrected: Voice capture and AI sorting into life areas are trial features, but the draft implies they work before the trial without a card.",
+    "postUrl": "",
+    "pr": "",
+    "data": "{\"subject\":\"One lesson 2026 taught you, saved free\",\"body\":\"Hi,\\n\\nBefore the year closes, think of one mistake from 2026 that cost you something. Money, time, a deal you agreed to too fast.\\n\\nWhat did it teach you? Write that down in one sentence.\\n\\nYou can keep it in Note My Life without a card. Sign up, then type the lesson. You can save up to 3 lessons and read them later before starting any trial.\\n\\nIf you later start the 30-day free trial, you can also speak your lessons, they get filed under work, money, relationships or growth for you, and your lessons come back once a day. When the same situation shows up again, you already know what to do.\\n\\nSave your first lesson here:\\nhttps://www.notemylife.com/?utm_source=email&utm_medium=email&utm_campaign=note-my-life-w1&utm_content=w1-email\\n\\nNever learn the same lesson twice.\\nNote My Life\"}"
+   },
+   {
+    "id": "w1-reddit",
+    "week": 1,
+    "action": "Reddit Post",
+    "title": "Why I stopped journaling and kept lessons",
+    "why": "Check whether Reddit deserves the skip the strategy gave it",
+    "idea": "",
+    "hypothesis": "If we share one helpful, non-promotional post on keeping lessons instead of a diary in a journaling community, then it sends 15 visits, and fewer would confirm Reddit is not worth the owner's hours.",
+    "inspiredBy": "https://medium.com/@murathanoran/day-one-vs-rosebud-vs-reflectly-i-tested-all-three-ai-journaling-apps-heres-my-honest-verdict-2b08fb01084c",
+    "target": 15,
+    "unit": "visits",
+    "doneBy": "You",
+    "status": "done",
+    "result": 26,
+    "resultSource": "simulated",
+    "text": "r/Journaling\nHas anyone swapped a daily diary for a short list of lessons from mistakes?\n\nOne Medium reviewer who tested Day One, Rosebud and Reflectly wrote that he has kept a journal on and off for years, usually quitting after a few weeks because a blank page felt like homework.\n\nThat makes me curious about a narrower habit. Instead of writing about the whole day, you only write when something goes wrong, and only a line or two: what happened and what you will do differently. For example:\n\n- Said yes to a job before agreeing on the price. Next time, the number gets written down first.\n- Left a meeting without writing down the one change everyone agreed on. Write it down before leaving the room.\n\nThe part I am unsure about is rereading. A diary entry you never reopen still did something for you while you wrote it. A lesson you never reread probably did not.\n\nQuestions for anyone who has tried something like this:\n\n1. Did it stick longer than regular journaling, or did it fizzle out the same way?\n2. How did you get yourself to reread old lessons? Index card, a page at the front of the notebook, a phone note, a weekly review?\n3. Did you sort them by area (work, money, people) or keep one long list?\n4. Has seeing the same lesson written down twice ever actually stopped you the third time?\n\nPaper and app answers are both welcome. December seems like a natural time to go back through the year and pull these out, so I would like to hear what has actually worked for people.\n\nDisclosure: I work on Note My Life, an app built around this idea, so I am biased, and I am not linking it here.",
+    "link": "https://www.notemylife.com/?utm_source=reddit&utm_medium=organic&utm_campaign=note-my-life-w1&utm_content=w1-reddit",
+    "media": "",
+    "check": "Corrected: The opening presents one Medium reviewer's experience as a recurring pattern across journaling app reviews, which the sources do not support.",
+    "postUrl": "",
+    "pr": "",
+    "data": "{\"subreddit\":\"Journaling\",\"title\":\"Has anyone swapped a daily diary for a short list of lessons from mistakes?\",\"body\":\"One Medium reviewer who tested Day One, Rosebud and Reflectly wrote that he has kept a journal on and off for years, usually quitting after a few weeks because a blank page felt like homework.\\n\\nThat makes me curious about a narrower habit. Instead of writing about the whole day, you only write when something goes wrong, and only a line or two: what happened and what you will do differently. For example:\\n\\n- Said yes to a job before agreeing on the price. Next time, the number gets written down first.\\n- Left a meeting without writing down the one change everyone agreed on. Write it down before leaving the room.\\n\\nThe part I am unsure about is rereading. A diary entry you never reopen still did something for you while you wrote it. A lesson you never reread probably did not.\\n\\nQuestions for anyone who has tried something like this:\\n\\n1. Did it stick longer than regular journaling, or did it fizzle out the same way?\\n2. How did you get yourself to reread old lessons? Index card, a page at the front of the notebook, a phone note, a weekly review?\\n3. Did you sort them by area (work, money, people) or keep one long list?\\n4. Has seeing the same lesson written down twice ever actually stopped you the third time?\\n\\nPaper and app answers are both welcome. December seems like a natural time to go back through the year and pull these out, so I would like to hear what has actually worked for people.\\n\\nDisclosure: I work on Note My Life, an app built around this idea, so I am biased, and I am not linking it here.\"}"
+   },
+   {
+    "id": "w1-follow",
+    "week": 1,
+    "action": "Follow 10 people",
+    "title": "Follow people posting 2026 lessons-learned recaps",
+    "why": "Reach people already reflecting on hard lessons this month",
+    "idea": "",
+    "hypothesis": "If we follow 10 accounts posting lessons-learned recap Reels, then at least 2 follow back, because they already care about what their year taught them.",
+    "inspiredBy": "https://blog.mean.ceo/instagram-reels-trends-december-2026",
+    "target": 10,
+    "unit": "people",
+    "doneBy": "You",
+    "status": "done",
+    "result": 10,
+    "resultSource": "owner",
+    "text": "Sample account 1\nPosts for the same audience this campaign wants to reach.\n\nSample account 2\nAsks followers to share a lesson, which matches our message.\n\nSample account 3\nActive this week on the same topic.\n\nSample account 4\nPosts for the same audience this campaign wants to reach.\n\nSample account 5\nAsks followers to share a lesson, which matches our message.\n\nSample account 6\nActive this week on the same topic.\n\nSample account 7\nPosts for the same audience this campaign wants to reach.\n\nSample account 8\nAsks followers to share a lesson, which matches our message.\n\nSample account 9\nActive this week on the same topic.",
+    "link": "https://www.notemylife.com/?utm_source=instagram&utm_medium=organic&utm_campaign=note-my-life-w1&utm_content=w1-follow",
+    "media": "",
+    "check": "Sample accounts stand in for the real ones in this demo",
+    "postUrl": "",
+    "pr": "",
+    "data": "{\"items\": [{\"url\": \"\", \"who\": \"Sample account 1\", \"text\": \"Posts for the same audience this campaign wants to reach.\"}, {\"url\": \"\", \"who\": \"Sample account 2\", \"text\": \"Asks followers to share a lesson, which matches our message.\"}, {\"url\": \"\", \"who\": \"Sample account 3\", \"text\": \"Active this week on the same topic.\"}, {\"url\": \"\", \"who\": \"Sample account 4\", \"text\": \"Posts for the same audience this campaign wants to reach.\"}, {\"url\": \"\", \"who\": \"Sample account 5\", \"text\": \"Asks followers to share a lesson, which matches our message.\"}, {\"url\": \"\", \"who\": \"Sample account 6\", \"text\": \"Active this week on the same topic.\"}, {\"url\": \"\", \"who\": \"Sample account 7\", \"text\": \"Posts for the same audience this campaign wants to reach.\"}, {\"url\": \"\", \"who\": \"Sample account 8\", \"text\": \"Asks followers to share a lesson, which matches our message.\"}, {\"url\": \"\", \"who\": \"Sample account 9\", \"text\": \"Active this week on the same topic.\"}]}"
+   },
+   {
+    "id": "w1-comment",
+    "week": 1,
+    "action": "Comment on 10 posts",
+    "title": "Comment usefully on money resolution posts",
+    "why": "Add one practical lesson-saving tip to resolution conversations",
+    "idea": "",
+    "hypothesis": "If we leave 10 specific, non-salesy comments on 2027 money resolution posts, then at least 3 get replies or likes, because a concrete tip stands out among generic goal talk.",
+    "inspiredBy": "https://current.com/blog/new-year-new-financial-resolutions-how-to-start-the-year-right-with-your-money",
+    "target": 10,
+    "unit": "posts",
+    "doneBy": "You",
+    "status": "done",
+    "result": 10,
+    "resultSource": "owner",
+    "text": "Sample account 1\nWriting the lesson down in one sentence makes it much easier to reread later.\n\nSample account 2\nAsking what went wrong first is the step most planning posts skip.\n\nSample account 3\nA clear, specific goal helps. Adding what to do differently helps even more.\n\nSample account 4\nWriting the lesson down in one sentence makes it much easier to reread later.\n\nSample account 5\nAsking what went wrong first is the step most planning posts skip.\n\nSample account 6\nA clear, specific goal helps. Adding what to do differently helps even more.\n\nSample account 7\nWriting the lesson down in one sentence makes it much easier to reread later.\n\nSample account 8\nAsking what went wrong first is the step most planning posts skip.\n\nSample account 9\nA clear, specific goal helps. Adding what to do differently helps even more.\n\nSample account 10\nWriting the lesson down in one sentence makes it much easier to reread later.",
+    "link": "https://www.notemylife.com/?utm_source=instagram&utm_medium=organic&utm_campaign=note-my-life-w1&utm_content=w1-comment",
+    "media": "",
+    "check": "Sample accounts stand in for the real ones in this demo",
+    "postUrl": "",
+    "pr": "",
+    "data": "{\"items\": [{\"url\": \"\", \"who\": \"Sample account 1\", \"text\": \"Writing the lesson down in one sentence makes it much easier to reread later.\"}, {\"url\": \"\", \"who\": \"Sample account 2\", \"text\": \"Asking what went wrong first is the step most planning posts skip.\"}, {\"url\": \"\", \"who\": \"Sample account 3\", \"text\": \"A clear, specific goal helps. Adding what to do differently helps even more.\"}, {\"url\": \"\", \"who\": \"Sample account 4\", \"text\": \"Writing the lesson down in one sentence makes it much easier to reread later.\"}, {\"url\": \"\", \"who\": \"Sample account 5\", \"text\": \"Asking what went wrong first is the step most planning posts skip.\"}, {\"url\": \"\", \"who\": \"Sample account 6\", \"text\": \"A clear, specific goal helps. Adding what to do differently helps even more.\"}, {\"url\": \"\", \"who\": \"Sample account 7\", \"text\": \"Writing the lesson down in one sentence makes it much easier to reread later.\"}, {\"url\": \"\", \"who\": \"Sample account 8\", \"text\": \"Asking what went wrong first is the step most planning posts skip.\"}, {\"url\": \"\", \"who\": \"Sample account 9\", \"text\": \"A clear, specific goal helps. Adding what to do differently helps even more.\"}, {\"url\": \"\", \"who\": \"Sample account 10\", \"text\": \"Writing the lesson down in one sentence makes it much easier to reread later.\"}]}"
+   },
+   {
+    "id": "w2-reel",
+    "week": 2,
+    "action": "Instagram Reel",
+    "title": "Three 2026 lessons, saved once, shown daily",
+    "why": "Run the held lessons Reel as a year-end recap",
+    "idea": "",
+    "hypothesis": "If we post a year-end recap Reel built from the site's labeled sample lessons, ending on the once-a-day resurfacing step, with our own visuals and no trending audio, then it gets 300 views and 2 tracked signups, because December recap Reels are full of lessons learned. Under 150 views would say the format does not carry our message.",
+    "inspiredBy": "https://blog.mean.ceo/instagram-reels-trends-december-2026",
+    "target": 300,
+    "unit": "views",
+    "doneBy": "Meta Muse",
+    "status": "held",
+    "result": 305,
+    "resultSource": "simulated",
+    "text": "1. 2026 lessons you should not pay for twice:\n2. Said yes before writing the price down.\n3. Left the room without one change written down.\n4. Write it once. Your lessons resurface daily.\n5. Type it or say it. One sentence is enough.\n6. Note My Life. Never learn the same lesson twice.\n\nCaption: Year-end recaps are full of lessons learned. The hard part is not learning them again in 2027. Save a lesson in one sentence, typed or spoken, and Note My Life brings your lessons back once a day. Lessons shown are samples. Signing up needs no card. Daily reminders start with the 30 day free trial, which needs a card. Link in bio. #lessonslearned #2026recap #yearinreview #newyear2027",
+    "link": "https://www.notemylife.com/?utm_source=instagram&utm_medium=organic&utm_campaign=note-my-life-w2&utm_content=w2-reel",
+    "media": "w2-reel.mp4\nw2-reel.jpg",
+    "check": "The pull request was closed without a report on this",
+    "postUrl": "",
+    "pr": "https://github.com/nadvolod/miami-build-dec12/pull/2",
+    "data": "{\"scene\":\"dusk\",\"lines\":[\"2026 lessons you should not pay for twice:\",\"Said yes before writing the price down.\",\"Left the room without one change written down.\",\"Write it once. Your lessons resurface daily.\",\"Type it or say it. One sentence is enough.\",\"Note My Life. Never learn the same lesson twice.\"],\"caption\":\"Year-end recaps are full of lessons learned. The hard part is not learning them again in 2027. Save a lesson in one sentence, typed or spoken, and Note My Life brings your lessons back once a day. Lessons shown are samples. Signing up needs no card. Daily reminders start with the 30 day free trial, which needs a card. Link in bio. #lessonslearned #2026recap #yearinreview #newyear2027\",\"alt\":\"A silent Reel on a dusk-toned background with six short lines of white text appearing one at a time. It opens with 2026 lessons you should not pay for twice. It shows two sample lessons: writing the price down before saying yes, and writing a change down before leaving the room. It explains that lessons written once resurface daily and that you can type or say one sentence. It ends on the name Note My Life and its tagline.\"}"
+   },
+   {
+    "id": "w2-post",
+    "week": 2,
+    "action": "Instagram Post",
+    "title": "Your 2026 lessons, wrapped by life area",
+    "why": "Test a Wrapped-style carousel using only sample lessons",
+    "idea": "",
+    "hypothesis": "If we post a recap carousel with one labeled sample lesson per life area (work, money, relationships, growth) and a final slide saying signup needs no card, then it reaches 250 views and 1 tracked signup, because brands are borrowing the Wrapped format this week. We use no invented stats, so weak results point at the format, not the numbers.",
+    "inspiredBy": "https://palversemedia.com/journal/instagram-new-features-december-2026",
+    "target": 250,
+    "unit": "views",
+    "doneBy": "Meta Muse",
+    "status": "held",
+    "result": 257,
+    "resultSource": "simulated",
+    "text": "1. Your 2026, wrapped: the lessons you already paid for\n2. Money: Said yes before writing the price down.\n3. Work: Write the change before leaving.\n4. Filed by life area, resurfaced daily during the trial.\n5. Save your first 3 lessons. No card needed.\n\nCaption: Most 2026 recaps list the wins. This one lists the lessons you already paid for, so 2027 does not charge you twice. The lessons shown are samples from our site, not real users. During the 30-day trial, you can type or say a lesson, and Note My Life files it by life area and resurfaces it daily. Signup needs no card, and you can save 3 lessons before any trial. Link in bio. #2026wrapped #lessonslearned #yearinreview #newyear2027",
+    "link": "https://www.notemylife.com/?utm_source=instagram&utm_medium=organic&utm_campaign=note-my-life-w2&utm_content=w2-post",
+    "media": "w2-post-1.png\nw2-post-2.png\nw2-post-3.png\nw2-post-4.png\nw2-post-5.png",
+    "check": "The pull request was closed without a report on this",
+    "postUrl": "",
+    "pr": "https://github.com/nadvolod/miami-build-dec12/pull/2",
+    "data": "{\"scene\":\"dusk\",\"lines\":[\"Your 2026, wrapped: the lessons you already paid for\",\"Money: Said yes before writing the price down.\",\"Work: Write the change before leaving.\",\"Filed by life area, resurfaced daily during the trial.\",\"Save your first 3 lessons. No card needed.\"],\"caption\":\"Most 2026 recaps list the wins. This one lists the lessons you already paid for, so 2027 does not charge you twice. The lessons shown are samples from our site, not real users. During the 30-day trial, you can type or say a lesson, and Note My Life files it by life area and resurfaces it daily. Signup needs no card, and you can save 3 lessons before any trial. Link in bio. #2026wrapped #lessonslearned #yearinreview #newyear2027\",\"alt\":\"A five-slide carousel on a dusk-toned background with plain white text, one line per slide. Slide 1 reads: Your 2026, wrapped: the lessons you already paid for. Slide 2 reads: Money: Said yes before writing the price down. Slide 3 reads: Work: Write the change before leaving. Slide 4 reads: Filed by life area, resurfaced daily during the trial. Slide 5 reads: Save your first 3 lessons. No card needed.\"}"
+   },
+   {
+    "id": "w2-blog",
+    "week": 2,
+    "action": "Blog Post",
+    "title": "Save your 2026 money lesson before 2027 goals",
+    "why": "Publish a money guide citing Fidelity's resolutions study",
+    "idea": "",
+    "hypothesis": "If we publish a plain guide on writing one sentence about a costly 2026 money mistake before setting a 2027 goal, citing Fidelity's study via CalculatorAI that 63% of Americans are considering a financial resolution, then it gets 40 visits and 1 signup, because money resolutions peak now. Fewer than 20 visits means the topic needs a distribution channel, not just a page.",
+    "inspiredBy": "https://calculatorai.app/blog/financial-goals-2027",
+    "target": 40,
+    "unit": "visits",
+    "doneBy": "GitHub",
+    "status": "done",
+    "result": 68,
+    "resultSource": "simulated",
+    "text": "Save your 2026 money lesson before 2027 goals\n\nBefore you write a 2027 money goal, write one sentence about the money mistake 2026 already charged you for. That sentence shows you which goal matters and what to do differently, so next year's plan is not this year's plan with a new date on it.\n\n## Why this is the week to do it\n\nFidelity's 18th Annual Financial Resolutions Study, released November 30, 2026, found that 63% of Americans are considering a financial resolution for the new year, as reported by [CalculatorAI](https://calculatorai.app/blog/financial-goals-2027). The top three goals were save more money (41%), pay down debt (32%) and spend less (26%). CalculatorAI notes these are the same top three as in past years.\n\nIf the goals keep repeating, the mistakes behind them may be repeating too. A goal says where you want to end up. A lesson says what tripped you last time. You need both, and the lesson is the part most people skip.\n\n## The one-sentence rule\n\nKeep it to two parts: what happened, and what you will do next time. Here is a sample lesson from the Note My Life site (a sample, not a real user):\n\n> Said yes before writing the price down. Next time the number goes in the note first.\n\nThat is the whole thing. No diary entry, no page of feelings, no blank page to fill. If you can say it out loud in one breath, it is the right length.\n\n## How to find your sentence\n\n1. **Pick one moment.** Not every money regret from the year. The one that still bothers you when you think about it.\n2. **Say what you did, plainly.** Not what someone else did to you. What you did, so you can change it.\n3. **Write the next-time rule.** Make it something you could actually do on an ordinary Tuesday, like \"check the total before I tap pay.\"\n4. **Test it.** Picture the same situation coming up again. Would this sentence change what you do? If not, make it more specific.\n\nSome questions that help if nothing comes to mind: Where did a quick yes cost more than you expected? What did you pay for that you stopped using? What bill surprised you?\n\n## Then set the 2027 goal\n\nNow match your lesson to a goal. If your lesson was about agreeing to things before knowing the price, \"spend less\" has a concrete first step. If it was about a bill you kept forgetting, \"pay down debt\" starts there. The lesson turns a broad wish into one thing to do differently.\n\nOne goal with one lesson behind it is easier to keep than three goals with nothing behind them.\n\n## Keep it where you will see it again\n\nA lesson written in December is easy to forget by February. That is the problem Note My Life was built for. You type or speak your lesson, voice notes are transcribed, and it is sorted into an area of your life such as money or work. Once your trial starts, your past lessons resurface once a day so they stick.\n\nSigning up needs no card, and you can save 3 lessons before you start anything. Daily reminders begin with the 30-day free trial, which needs a card and is $14.99 a month after 30 days unless you cancel.\n\nIf you have your sentence, [save your 2026 money lesson in Note My Life](https://www.notemylife.com/?utm_source=blog&utm_medium=organic&utm_campaign=note-my-life-w2&utm_content=w2-blog) before you write the goal.",
+    "link": "https://www.notemylife.com/?utm_source=blog&utm_medium=organic&utm_campaign=note-my-life-w2&utm_content=w2-blog",
+    "media": "",
+    "check": "All claims match your website",
+    "postUrl": "https://nadvolod.github.io/miami-build-dec12/blog/note-my-life-w2-blog.html",
+    "pr": "https://github.com/nadvolod/miami-build-dec12/pull/1",
+    "data": "{\"title\":\"Save your 2026 money lesson before 2027 goals\",\"markdown\":\"Before you write a 2027 money goal, write one sentence about the money mistake 2026 already charged you for. That sentence shows you which goal matters and what to do differently, so next year's plan is not this year's plan with a new date on it.\\n\\n## Why this is the week to do it\\n\\nFidelity's 18th Annual Financial Resolutions Study, released November 30, 2026, found that 63% of Americans are considering a financial resolution for the new year, as reported by [CalculatorAI](https://calculatorai.app/blog/financial-goals-2027). The top three goals were save more money (41%), pay down debt (32%) and spend less (26%). CalculatorAI notes these are the same top three as in past years.\\n\\nIf the goals keep repeating, the mistakes behind them may be repeating too. A goal says where you want to end up. A lesson says what tripped you last time. You need both, and the lesson is the part most people skip.\\n\\n## The one-sentence rule\\n\\nKeep it to two parts: what happened, and what you will do next time. Here is a sample lesson from the Note My Life site (a sample, not a real user):\\n\\n> Said yes before writing the price down. Next time the number goes in the note first.\\n\\nThat is the whole thing. No diary entry, no page of feelings, no blank page to fill. If you can say it out loud in one breath, it is the right length.\\n\\n## How to find your sentence\\n\\n1. **Pick one moment.** Not every money regret from the year. The one that still bothers you when you think about it.\\n2. **Say what you did, plainly.** Not what someone else did to you. What you did, so you can change it.\\n3. **Write the next-time rule.** Make it something you could actually do on an ordinary Tuesday, like \\\"check the total before I tap pay.\\\"\\n4. **Test it.** Picture the same situation coming up again. Would this sentence change what you do? If not, make it more specific.\\n\\nSome questions that help if nothing comes to mind: Where did a quick yes cost more than you expected? What did you pay for that you stopped using? What bill surprised you?\\n\\n## Then set the 2027 goal\\n\\nNow match your lesson to a goal. If your lesson was about agreeing to things before knowing the price, \\\"spend less\\\" has a concrete first step. If it was about a bill you kept forgetting, \\\"pay down debt\\\" starts there. The lesson turns a broad wish into one thing to do differently.\\n\\nOne goal with one lesson behind it is easier to keep than three goals with nothing behind them.\\n\\n## Keep it where you will see it again\\n\\nA lesson written in December is easy to forget by February. That is the problem Note My Life was built for. You type or speak your lesson, voice notes are transcribed, and it is sorted into an area of your life such as money or work. Once your trial starts, your past lessons resurface once a day so they stick.\\n\\nSigning up needs no card, and you can save 3 lessons before you start anything. Daily reminders begin with the 30-day free trial, which needs a card and is $14.99 a month after 30 days unless you cancel.\\n\\nIf you have your sentence, [save your 2026 money lesson in Note My Life](https://www.notemylife.com/?utm_source=blog&utm_medium=organic&utm_campaign=note-my-life-w2&utm_content=w2-blog) before you write the goal.\"}"
+   },
+   {
+    "id": "w2-email",
+    "week": 2,
+    "action": "Email",
+    "title": "The money lesson 2026 already charged you",
+    "why": "Send follow-up email with tracked link to measure signups",
+    "idea": "",
+    "hypothesis": "If we send existing contacts a follow-up asking them to save the money lesson 2026 cost them, with signup needing no card and 3 lessons free before the trial, then it gets 20 visits and 2 signups, because last week's email narrowly met its visit target. Matching visits with zero signups would point at the signup page, not the email.",
+    "inspiredBy": "learning",
+    "target": 20,
+    "unit": "visits",
+    "doneBy": "Email",
+    "status": "yours",
+    "result": "",
+    "resultSource": "",
+    "text": "Subject: The money lesson 2026 already charged you\n\nHi,\n\nBefore you set a money goal for 2027, it's worth writing down what 2026 already cost you to learn.\n\nNot a budget. Not a diary entry. Just one sentence, like this sample from our site: \"Said yes before writing the price down. Next time the number goes in the note first.\"\n\nSigning up needs no card, and you can save 3 lessons before you start the trial. Once the trial starts, you can also say your lessons out loud, and they get filed under money for you.\n\nSo here is my one ask: what money lesson do you not want to pay for twice? Save it here:\n\nhttps://www.notemylife.com/?utm_source=email&utm_medium=email&utm_campaign=note-my-life-w2&utm_content=w2-email\n\nThanks for reading,\nNote My Life",
+    "link": "https://www.notemylife.com/?utm_source=email&utm_medium=email&utm_campaign=note-my-life-w2&utm_content=w2-email",
+    "media": "",
+    "check": "Corrected: Voice capture and AI organization are trial features, but the draft implies they work for the 3 lessons saved before the trial.",
+    "postUrl": "",
+    "pr": "",
+    "data": "{\"subject\":\"The money lesson 2026 already charged you\",\"body\":\"Hi,\\n\\nBefore you set a money goal for 2027, it's worth writing down what 2026 already cost you to learn.\\n\\nNot a budget. Not a diary entry. Just one sentence, like this sample from our site: \\\"Said yes before writing the price down. Next time the number goes in the note first.\\\"\\n\\nSigning up needs no card, and you can save 3 lessons before you start the trial. Once the trial starts, you can also say your lessons out loud, and they get filed under money for you.\\n\\nSo here is my one ask: what money lesson do you not want to pay for twice? Save it here:\\n\\nhttps://www.notemylife.com/?utm_source=email&utm_medium=email&utm_campaign=note-my-life-w2&utm_content=w2-email\\n\\nThanks for reading,\\nNote My Life\"}"
+   },
+   {
+    "id": "w2-reddit",
+    "week": 2,
+    "action": "Reddit Post",
+    "title": "One sentence per money mistake, not a budget diary",
+    "why": "Retest Reddit in a personal finance community",
+    "idea": "",
+    "hypothesis": "If we share one helpful, non-promotional post on writing down one money mistake per sentence instead of a diary, in a personal finance community, with a tracked link, then it sends 20 visits, because last week's single journaling post sent 26. Under 10 visits would mean last week's result was luck or specific to journaling.",
+    "inspiredBy": "learning",
+    "target": 20,
+    "unit": "visits",
+    "doneBy": "You",
+    "status": "yours",
+    "result": "",
+    "resultSource": "",
+    "text": "r/personalfinance\nBefore setting a 2027 money goal, does anyone write down the money mistakes from 2026, one sentence each?\n\nResolution season is here. Fidelity's annual financial resolutions study, released November 30, found 63% of Americans are considering a financial resolution for 2027. The top goals were the usual ones: save more (41%), pay down debt (32%), spend less (26%).\n\nMost advice says to look back at your year first: review statements, see where the money went. That helps with the numbers. But I think a lot of what costs people money isn't a spending category. It's a decision pattern that repeats, and a budget spreadsheet doesn't show that.\n\nSo here's an alternative to a budget diary. For each money mistake, write one sentence about what happened and one about what to do next time. Nothing else. A couple of examples of the format:\n\n- \"Said yes before writing the price down. Next time the number goes in the note first.\"\n- \"Signed up for the annual plan to save a few dollars and never used it. Next time, try a month before committing to a year.\"\n\nThe idea is that it's small enough to actually keep doing, unlike a daily journal. One reviewer of journaling apps on Medium wrote that they kept quitting after a few weeks because a blank page felt like homework.\n\nSome questions for people who've tried something like this, or decided it isn't worth it:\n\n1. Do you keep any record of money mistakes, or just remember the big ones?\n2. If you write them down, do you ever reread them? When? Before big purchases, once a year, never?\n3. Has a written rule like \"never co-sign\" or \"24 hours before any purchase over $X\" actually stopped you from repeating something?\n4. Is there a money mistake you made more than once even though you knew better the second time?\n\nI'm especially curious about the rereading part. Writing a lesson down seems easy. Having it in front of you the next time it matters seems to be where things break down.\n\nDisclosure: I work on Note My Life, an app for saving lessons from mistakes. I'm not linking it here because I really want to hear what works for people with a notes app, paper, or nothing at all.",
+    "link": "https://www.notemylife.com/?utm_source=reddit&utm_medium=organic&utm_campaign=note-my-life-w2&utm_content=w2-reddit",
+    "media": "",
+    "check": "Needs your check: The Medium source does not identify the reviewer's gender, so 'he' is unsupported.",
+    "postUrl": "",
+    "pr": "",
+    "data": "{\"subreddit\":\"personalfinance\",\"title\":\"Before setting a 2027 money goal, does anyone write down the money mistakes from 2026, one sentence each?\",\"body\":\"Resolution season is here. Fidelity's annual financial resolutions study, released November 30, found 63% of Americans are considering a financial resolution for 2027. The top goals were the usual ones: save more (41%), pay down debt (32%), spend less (26%).\\n\\nMost advice says to look back at your year first: review statements, see where the money went. That helps with the numbers. But I think a lot of what costs people money isn't a spending category. It's a decision pattern that repeats, and a budget spreadsheet doesn't show that.\\n\\nSo here's an alternative to a budget diary. For each money mistake, write one sentence about what happened and one about what to do next time. Nothing else. A couple of examples of the format:\\n\\n- \\\"Said yes before writing the price down. Next time the number goes in the note first.\\\"\\n- \\\"Signed up for the annual plan to save a few dollars and never used it. Next time, try a month before committing to a year.\\\"\\n\\nThe idea is that it's small enough to actually keep doing, unlike a daily journal. One reviewer of journaling apps on Medium wrote that they kept quitting after a few weeks because a blank page felt like homework.\\n\\nSome questions for people who've tried something like this, or decided it isn't worth it:\\n\\n1. Do you keep any record of money mistakes, or just remember the big ones?\\n2. If you write them down, do you ever reread them? When? Before big purchases, once a year, never?\\n3. Has a written rule like \\\"never co-sign\\\" or \\\"24 hours before any purchase over $X\\\" actually stopped you from repeating something?\\n4. Is there a money mistake you made more than once even though you knew better the second time?\\n\\nI'm especially curious about the rereading part. Writing a lesson down seems easy. Having it in front of you the next time it matters seems to be where things break down.\\n\\nDisclosure: I work on Note My Life, an app for saving lessons from mistakes. I'm not linking it here because I really want to hear what works for people with a notes app, paper, or nothing at all.\"}"
+   },
+   {
+    "id": "w2-follow",
+    "week": 2,
+    "action": "Follow 10 people",
+    "title": "Follow money resolution creators, log follow-backs",
+    "why": "Repeat follows and record follow-backs the same day",
+    "idea": "",
+    "hypothesis": "If we follow 10 accounts posting 2027 money resolution content and log follow-backs daily, then at least 2 follow back, because they already talk about learning from 2026 money mistakes. Zero follow-backs over the week would say this audience ignores small accounts.",
+    "inspiredBy": "",
+    "target": 10,
+    "unit": "people",
+    "doneBy": "You",
+    "status": "yours",
+    "result": "",
+    "resultSource": "",
+    "text": "Sample account 1\nPosts for the same audience this campaign wants to reach.\n\nSample account 2\nAsks followers to share a lesson, which matches our message.\n\nSample account 3\nActive this week on the same topic.\n\nSample account 4\nPosts for the same audience this campaign wants to reach.\n\nSample account 5\nAsks followers to share a lesson, which matches our message.\n\nSample account 6\nActive this week on the same topic.\n\nSample account 7\nPosts for the same audience this campaign wants to reach.\n\nSample account 8\nAsks followers to share a lesson, which matches our message.\n\nSample account 9\nActive this week on the same topic.\n\nSample account 10\nPosts for the same audience this campaign wants to reach.",
+    "link": "https://www.notemylife.com/?utm_source=instagram&utm_medium=organic&utm_campaign=note-my-life-w2&utm_content=w2-follow",
+    "media": "",
+    "check": "Sample accounts stand in for the real ones in this demo",
+    "postUrl": "",
+    "pr": "",
+    "data": "{\"items\": [{\"url\": \"\", \"who\": \"Sample account 1\", \"text\": \"Posts for the same audience this campaign wants to reach.\"}, {\"url\": \"\", \"who\": \"Sample account 2\", \"text\": \"Asks followers to share a lesson, which matches our message.\"}, {\"url\": \"\", \"who\": \"Sample account 3\", \"text\": \"Active this week on the same topic.\"}, {\"url\": \"\", \"who\": \"Sample account 4\", \"text\": \"Posts for the same audience this campaign wants to reach.\"}, {\"url\": \"\", \"who\": \"Sample account 5\", \"text\": \"Asks followers to share a lesson, which matches our message.\"}, {\"url\": \"\", \"who\": \"Sample account 6\", \"text\": \"Active this week on the same topic.\"}, {\"url\": \"\", \"who\": \"Sample account 7\", \"text\": \"Posts for the same audience this campaign wants to reach.\"}, {\"url\": \"\", \"who\": \"Sample account 8\", \"text\": \"Asks followers to share a lesson, which matches our message.\"}, {\"url\": \"\", \"who\": \"Sample account 9\", \"text\": \"Active this week on the same topic.\"}, {\"url\": \"\", \"who\": \"Sample account 10\", \"text\": \"Posts for the same audience this campaign wants to reach.\"}]}"
+   },
+   {
+    "id": "w2-comment",
+    "week": 2,
+    "action": "Comment on 10 posts",
+    "title": "Comment on lessons-learned recaps, log replies",
+    "why": "Repeat useful comments and record replies and likes",
+    "idea": "",
+    "hypothesis": "If we leave 10 specific comments on lessons-learned recap Reels suggesting one line to keep each lesson, and log replies and likes, then at least 3 get a response, because recap posters invite reflection. Fewer than 2 would mean comments are not worth the owner's time.",
+    "inspiredBy": "https://blog.mean.ceo/facebook-trends-december-2026",
+    "target": 10,
+    "unit": "posts",
+    "doneBy": "You",
+    "status": "yours",
+    "result": "",
+    "resultSource": "",
+    "text": "Sample account 1\nWriting the lesson down in one sentence makes it much easier to reread later.\n\nSample account 2\nAsking what went wrong first is the step most planning posts skip.\n\nSample account 3\nA clear, specific goal helps. Adding what to do differently helps even more.\n\nSample account 4\nWriting the lesson down in one sentence makes it much easier to reread later.\n\nSample account 5\nAsking what went wrong first is the step most planning posts skip.\n\nSample account 6\nA clear, specific goal helps. Adding what to do differently helps even more.\n\nSample account 7\nWriting the lesson down in one sentence makes it much easier to reread later.\n\nSample account 8\nAsking what went wrong first is the step most planning posts skip.\n\nSample account 9\nA clear, specific goal helps. Adding what to do differently helps even more.\n\nSample account 10\nWriting the lesson down in one sentence makes it much easier to reread later.",
+    "link": "https://www.notemylife.com/?utm_source=instagram&utm_medium=organic&utm_campaign=note-my-life-w2&utm_content=w2-comment",
+    "media": "",
+    "check": "Sample accounts stand in for the real ones in this demo",
+    "postUrl": "",
+    "pr": "",
+    "data": "{\"items\": [{\"url\": \"\", \"who\": \"Sample account 1\", \"text\": \"Writing the lesson down in one sentence makes it much easier to reread later.\"}, {\"url\": \"\", \"who\": \"Sample account 2\", \"text\": \"Asking what went wrong first is the step most planning posts skip.\"}, {\"url\": \"\", \"who\": \"Sample account 3\", \"text\": \"A clear, specific goal helps. Adding what to do differently helps even more.\"}, {\"url\": \"\", \"who\": \"Sample account 4\", \"text\": \"Writing the lesson down in one sentence makes it much easier to reread later.\"}, {\"url\": \"\", \"who\": \"Sample account 5\", \"text\": \"Asking what went wrong first is the step most planning posts skip.\"}, {\"url\": \"\", \"who\": \"Sample account 6\", \"text\": \"A clear, specific goal helps. Adding what to do differently helps even more.\"}, {\"url\": \"\", \"who\": \"Sample account 7\", \"text\": \"Writing the lesson down in one sentence makes it much easier to reread later.\"}, {\"url\": \"\", \"who\": \"Sample account 8\", \"text\": \"Asking what went wrong first is the step most planning posts skip.\"}, {\"url\": \"\", \"who\": \"Sample account 9\", \"text\": \"A clear, specific goal helps. Adding what to do differently helps even more.\"}, {\"url\": \"\", \"who\": \"Sample account 10\", \"text\": \"Writing the lesson down in one sentence makes it much easier to reread later.\"}]}"
+   }
+  ],
+  "PullRequests": [
+   {
+    "number": 2,
+    "week": 2,
+    "state": "closed",
+    "title": "For Meta Muse: week 2 of note-my-life",
+    "reports": 0,
+    "url": "https://github.com/nadvolod/miami-build-dec12/pull/2",
+    "checkedAt": "2026-12-12T20:09:23.708Z",
+    "numbersAt": ""
+   },
+   {
+    "number": 1,
+    "week": 2,
+    "state": "merged",
+    "title": "Week 2 content for note-my-life",
+    "reports": 0,
+    "url": "https://github.com/nadvolod/miami-build-dec12/pull/1",
+    "checkedAt": "2026-12-12T19:08:57.102Z",
+    "numbersAt": ""
+   }
+  ],
+  "Metrics": [
+   {
+    "week": 1,
+    "source": "Instagram",
+    "metric": "views",
+    "value": 446,
+    "note": "simulated",
+    "pulledAt": "2026-12-12T18:46:34.378Z"
+   },
+   {
+    "week": 1,
+    "source": "Google Analytics",
+    "metric": "visits",
+    "value": 119,
+    "note": "simulated",
+    "pulledAt": "2026-12-12T18:46:34.378Z"
+   },
+   {
+    "week": 1,
+    "source": "Google Analytics",
+    "metric": "signups",
+    "value": 11,
+    "note": "simulated",
+    "pulledAt": "2026-12-12T18:46:34.378Z"
+   },
+   {
+    "week": 1,
+    "source": "Stripe",
+    "metric": "trials",
+    "value": 4,
+    "note": "simulated",
+    "pulledAt": "2026-12-12T18:46:34.378Z"
+   },
+   {
+    "week": 1,
+    "source": "Stripe",
+    "metric": "new MRR",
+    "value": 0,
+    "note": "simulated",
+    "pulledAt": "2026-12-12T18:46:34.378Z"
+   },
+   {
+    "week": 1,
+    "source": "Analyst",
+    "metric": "headline",
+    "value": "Reddit and email beat visit targets; sitewide signups stayed flat.",
+    "note": "",
+    "pulledAt": "2026-12-12T18:47:04.087Z"
+   },
+   {
+    "week": 2,
+    "source": "Instagram",
+    "metric": "views",
+    "value": 562,
+    "note": "simulated",
+    "pulledAt": "2026-12-12T18:54:36.926Z"
+   },
+   {
+    "week": 2,
+    "source": "Google Analytics",
+    "metric": "visits",
+    "value": 79,
+    "note": "simulated",
+    "pulledAt": "2026-12-12T18:54:36.926Z"
+   },
+   {
+    "week": 2,
+    "source": "Google Analytics",
+    "metric": "signups",
+    "value": 7,
+    "note": "simulated",
+    "pulledAt": "2026-12-12T18:54:36.926Z"
+   },
+   {
+    "week": 2,
+    "source": "Stripe",
+    "metric": "trials",
+    "value": 2,
+    "note": "simulated",
+    "pulledAt": "2026-12-12T18:54:36.926Z"
+   },
+   {
+    "week": 2,
+    "source": "Stripe",
+    "metric": "new MRR",
+    "value": 0,
+    "note": "simulated",
+    "pulledAt": "2026-12-12T18:54:36.926Z"
+   },
+   {
+    "week": 2,
+    "source": "Analyst",
+    "metric": "headline",
+    "value": "Blog beat its target, but sitewide signups stayed flat at 17.",
+    "note": "",
+    "pulledAt": "2026-12-12T18:55:01.361Z"
+   }
+  ],
+  "Business": [
+   {
+    "weekEnding": "2026-10-10",
+    "metric": "visits",
+    "source": "Google Analytics",
+    "value": 310,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-10-17",
+    "metric": "visits",
+    "source": "Google Analytics",
+    "value": 335,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-10-24",
+    "metric": "visits",
+    "source": "Google Analytics",
+    "value": 332,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-10-31",
+    "metric": "visits",
+    "source": "Google Analytics",
+    "value": 329,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-07",
+    "metric": "visits",
+    "source": "Google Analytics",
+    "value": 354,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-14",
+    "metric": "visits",
+    "source": "Google Analytics",
+    "value": 385,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-21",
+    "metric": "visits",
+    "source": "Google Analytics",
+    "value": 437,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-28",
+    "metric": "visits",
+    "source": "Google Analytics",
+    "value": 463,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-10-10",
+    "metric": "signups",
+    "source": "Google Analytics",
+    "value": 13,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-10-17",
+    "metric": "signups",
+    "source": "Google Analytics",
+    "value": 14,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-10-24",
+    "metric": "signups",
+    "source": "Google Analytics",
+    "value": 14,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-10-31",
+    "metric": "signups",
+    "source": "Google Analytics",
+    "value": 15,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-07",
+    "metric": "signups",
+    "source": "Google Analytics",
+    "value": 15,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-14",
+    "metric": "signups",
+    "source": "Google Analytics",
+    "value": 17,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-21",
+    "metric": "signups",
+    "source": "Google Analytics",
+    "value": 17,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-28",
+    "metric": "signups",
+    "source": "Google Analytics",
+    "value": 17,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-10-10",
+    "metric": "trials",
+    "source": "Stripe",
+    "value": 4,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-10-17",
+    "metric": "trials",
+    "source": "Stripe",
+    "value": 4,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-10-24",
+    "metric": "trials",
+    "source": "Stripe",
+    "value": 4,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-10-31",
+    "metric": "trials",
+    "source": "Stripe",
+    "value": 4,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-07",
+    "metric": "trials",
+    "source": "Stripe",
+    "value": 4,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-14",
+    "metric": "trials",
+    "source": "Stripe",
+    "value": 4,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-21",
+    "metric": "trials",
+    "source": "Stripe",
+    "value": 4,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-28",
+    "metric": "trials",
+    "source": "Stripe",
+    "value": 4,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-10-10",
+    "metric": "mrr",
+    "source": "Stripe",
+    "value": 344,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-10-17",
+    "metric": "mrr",
+    "source": "Stripe",
+    "value": 341,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-10-24",
+    "metric": "mrr",
+    "source": "Stripe",
+    "value": 332,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-10-31",
+    "metric": "mrr",
+    "source": "Stripe",
+    "value": 382,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-07",
+    "metric": "mrr",
+    "source": "Stripe",
+    "value": 380,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-14",
+    "metric": "mrr",
+    "source": "Stripe",
+    "value": 387,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-21",
+    "metric": "mrr",
+    "source": "Stripe",
+    "value": 398,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-28",
+    "metric": "mrr",
+    "source": "Stripe",
+    "value": 400,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-10-10",
+    "metric": "followers",
+    "source": "Instagram",
+    "value": 196,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-10-17",
+    "metric": "followers",
+    "source": "Instagram",
+    "value": 207,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-10-24",
+    "metric": "followers",
+    "source": "Instagram",
+    "value": 219,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-10-31",
+    "metric": "followers",
+    "source": "Instagram",
+    "value": 231,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-07",
+    "metric": "followers",
+    "source": "Instagram",
+    "value": 239,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-14",
+    "metric": "followers",
+    "source": "Instagram",
+    "value": 256,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-21",
+    "metric": "followers",
+    "source": "Instagram",
+    "value": 271,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-11-28",
+    "metric": "followers",
+    "source": "Instagram",
+    "value": 278,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-12-05",
+    "metric": "visits",
+    "source": "Google Analytics",
+    "value": 488,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-12-05",
+    "metric": "signups",
+    "source": "Google Analytics",
+    "value": 19,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-12-05",
+    "metric": "trials",
+    "source": "Stripe",
+    "value": 5,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-12-05",
+    "metric": "mrr",
+    "source": "Stripe",
+    "value": 463,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-12-05",
+    "metric": "followers",
+    "source": "Instagram",
+    "value": 296,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-12-12",
+    "metric": "visits",
+    "source": "Google Analytics",
+    "value": 547,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-12-12",
+    "metric": "signups",
+    "source": "Google Analytics",
+    "value": 21,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-12-12",
+    "metric": "trials",
+    "source": "Stripe",
+    "value": 5,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-12-12",
+    "metric": "mrr",
+    "source": "Stripe",
+    "value": 523,
+    "note": "simulated"
+   },
+   {
+    "weekEnding": "2026-12-12",
+    "metric": "followers",
+    "source": "Instagram",
+    "value": 319,
+    "note": "simulated"
+   }
+  ],
+  "Growth": [],
+  "Learnings": [
+   {
+    "week": 1,
+    "type": "change",
+    "insight": "One Reddit post on keeping lessons instead of a diary sent 26 visits against a 15 target. That contradicts our reason for skipping Reddit.",
+    "evidence": "Reddit Post: 26 visits vs 15 target, carried out, simulated. One post is a single data point, so this is a reason to retest, not proof.",
+    "action": "Remove Reddit from the not-doing list and run one more helpful, non-promotional post in a different journaling or personal finance community, with a tracked link."
+   },
+   {
+    "week": 1,
+    "type": "keep",
+    "insight": "The year-end email to existing contacts met its target narrowly: 21 visits against 20.",
+    "evidence": "Email: 21 visits vs 20 target, carried out, simulated. One point over target is within normal noise, so the result is inconclusive.",
+    "action": "Send one follow-up email using the money-lesson message, with a tracked link so signups, not just visits, can be tied to it."
+   },
+   {
+    "week": 1,
+    "type": "test",
+    "insight": "Sitewide visits rose from 385 to 463 over three weeks, but weekly signups held at 17, so signups per visit fell from about 4.4% to 3.7%.",
+    "evidence": "Whole-business data, simulated: visits 385, 437, 463; signups 17, 17, 17. Visits were already rising before week 1, so the campaign cannot claim that growth. The 11 signups in week 1 totals are not tied to any action.",
+    "action": "Tag every link by source next week. If signups stay flat while visits rise, test the signup page wording around the no-card, 3-lesson first step."
+   },
+   {
+    "week": 1,
+    "type": "test",
+    "insight": "Following 10 recap accounts and commenting on 10 money posts were done, but follow-backs and replies were not recorded.",
+    "evidence": "Both actions show 10 of 10 completed. The hypotheses were 2 follow-backs and 3 replies or likes; that data is missing, so nothing can be concluded. Followers rose by 7 (271 to 278), which no single action can explain.",
+    "action": "Repeat both and log follow-backs and replies on the day they happen."
+   },
+   {
+    "week": 2,
+    "type": "keep",
+    "insight": "The money-lesson blog post drew 68 visits against a 40 target, the clearest result this week.",
+    "evidence": "Blog Post: 68 visits vs 40 target, simulated. It is one post, so it suggests the money topic pulls visits but does not prove a pattern. It made up 68 of the 79 campaign visits in Google Analytics.",
+    "action": "Publish one more plain guide on the same money-lesson angle with its own tagged link. Use it as the link in the Reddit post if that runs."
+   },
+   {
+    "week": 2,
+    "type": "test",
+    "insight": "The Reel (305 vs 300 views) and carousel (257 vs 250 views) only just cleared their targets. That is inconclusive.",
+    "evidence": "Both simulated. Instagram views totaled 562 against the 550 objective. Margins of 5 and 7 views are within normal noise, and neither post had a per-post tracked signup link.",
+    "action": "Run one Reel only, with a post-specific tagged link. Judge it on views against 300 and treat any signup count as a separate tracked number."
+   },
+   {
+    "week": 2,
+    "type": "change",
+    "insight": "Sitewide signups held at 17 for a third week while visits rose from 385 to 463. Signups per visit fell to 3.7%.",
+    "evidence": "Whole-business data, simulated. The campaign shows 7 signups (target 8) and 2 Stripe trials, not tied to any single action. New MRR of 0 is expected while trials run. Rows dated after today (Dec 19 and 26) are ignored.",
+    "action": "Rewrite the signup page lead around the first step: no card, save 3 lessons first. Compare signups per visit against this week's 3.7%."
+   }
+  ],
+  "Approvals": [
+   {
+    "time": "2026-12-12T18:45:14.638Z",
+    "step": "strategy",
+    "week": 0,
+    "by": "Owner"
+   },
+   {
+    "time": "2026-12-12T18:46:31.951Z",
+    "step": "plan",
+    "week": 1,
+    "by": "Owner"
+   },
+   {
+    "time": "2026-12-12T18:46:34.348Z",
+    "step": "do",
+    "week": 1,
+    "by": "Owner"
+   },
+   {
+    "time": "2026-12-12T18:51:26.786Z",
+    "step": "plan",
+    "week": 2,
+    "by": "Owner"
+   },
+   {
+    "time": "2026-12-12T18:54:36.819Z",
+    "step": "do",
+    "week": 2,
+    "by": "Owner"
+   }
+  ],
+  "Log": [
+   {
+    "time": "2026-12-12T18:43:46.094Z",
+    "step": "research",
+    "week": 0,
+    "who": "Tavily",
+    "message": "Reading https://www.notemylife.com/"
+   },
+   {
+    "time": "2026-12-12T18:44:15.067Z",
+    "step": "research",
+    "week": 0,
+    "who": "Tavily",
+    "message": "Reading https://www.notemylife.com/"
+   },
+   {
+    "time": "2026-12-12T18:44:28.971Z",
+    "step": "research",
+    "week": 0,
+    "who": "Researcher",
+    "message": "Found 19 facts on your website"
+   },
+   {
+    "time": "2026-12-12T18:44:29.001Z",
+    "step": "research",
+    "week": 0,
+    "who": "Tavily",
+    "message": "Comparing your competitors"
+   },
+   {
+    "time": "2026-12-12T18:44:29.019Z",
+    "step": "research",
+    "week": 0,
+    "who": "Tavily",
+    "message": "Reading what their customers complain about"
+   },
+   {
+    "time": "2026-12-12T18:44:35.597Z",
+    "step": "research",
+    "week": 0,
+    "who": "Tavily",
+    "message": "Finding what people are sharing this week"
+   },
+   {
+    "time": "2026-12-12T18:44:51.183Z",
+    "step": "research",
+    "week": 0,
+    "who": "Researcher",
+    "message": "Kept 3 of 6 trends"
+   },
+   {
+    "time": "2026-12-12T18:44:57.318Z",
+    "step": "strategy",
+    "week": 0,
+    "who": "Strategist",
+    "message": "Choosing who to win first"
+   },
+   {
+    "time": "2026-12-12T18:45:14.676Z",
+    "step": "plan",
+    "week": 1,
+    "who": "Strategist",
+    "message": "Setting the objective for the week"
+   },
+   {
+    "time": "2026-12-12T18:45:32.672Z",
+    "step": "plan",
+    "week": 1,
+    "who": "Creator",
+    "message": "Preparing: Instagram Reel"
+   },
+   {
+    "time": "2026-12-12T18:45:32.693Z",
+    "step": "plan",
+    "week": 1,
+    "who": "Creator",
+    "message": "Preparing: Instagram Post"
+   },
+   {
+    "time": "2026-12-12T18:45:32.718Z",
+    "step": "plan",
+    "week": 1,
+    "who": "Creator",
+    "message": "Preparing: Blog Post"
+   },
+   {
+    "time": "2026-12-12T18:45:32.742Z",
+    "step": "plan",
+    "week": 1,
+    "who": "Creator",
+    "message": "Preparing: Email"
+   },
+   {
+    "time": "2026-12-12T18:45:32.762Z",
+    "step": "plan",
+    "week": 1,
+    "who": "Creator",
+    "message": "Preparing: Reddit Post"
+   },
+   {
+    "time": "2026-12-12T18:45:32.783Z",
+    "step": "plan",
+    "week": 1,
+    "who": "Creator",
+    "message": "Preparing: Follow 10 people"
+   },
+   {
+    "time": "2026-12-12T18:45:32.810Z",
+    "step": "plan",
+    "week": 1,
+    "who": "Creator",
+    "message": "Preparing: Comment on 10 posts"
+   },
+   {
+    "time": "2026-12-12T18:45:41.860Z",
+    "step": "plan",
+    "week": 1,
+    "who": "Fact checker",
+    "message": "Checking: Email"
+   },
+   {
+    "time": "2026-12-12T18:45:42.490Z",
+    "step": "plan",
+    "week": 1,
+    "who": "Fact checker",
+    "message": "Checking: Instagram Post"
+   },
+   {
+    "time": "2026-12-12T18:45:42.846Z",
+    "step": "plan",
+    "week": 1,
+    "who": "Fact checker",
+    "message": "Checking: Instagram Reel"
+   },
+   {
+    "time": "2026-12-12T18:45:46.410Z",
+    "step": "plan",
+    "week": 1,
+    "who": "Fact checker",
+    "message": "Checking: Reddit Post"
+   },
+   {
+    "time": "2026-12-12T18:45:48.688Z",
+    "step": "plan",
+    "week": 1,
+    "who": "Studio",
+    "message": "Rendering the Reel"
+   },
+   {
+    "time": "2026-12-12T18:45:53.439Z",
+    "step": "plan",
+    "week": 1,
+    "who": "Fact checker",
+    "message": "Checking: Blog Post"
+   },
+   {
+    "time": "2026-12-12T18:46:03.225Z",
+    "step": "plan",
+    "week": 1,
+    "who": "Studio",
+    "message": "Rendering the slides"
+   },
+   {
+    "time": "2026-12-12T18:46:32.022Z",
+    "step": "do",
+    "week": 1,
+    "who": "GitHub",
+    "message": "Publishing is switched off, so nothing was sent"
+   },
+   {
+    "time": "2026-12-12T18:46:34.156Z",
+    "step": "do",
+    "week": 1,
+    "who": "You",
+    "message": "Finished: Email"
+   },
+   {
+    "time": "2026-12-12T18:46:34.208Z",
+    "step": "do",
+    "week": 1,
+    "who": "You",
+    "message": "Finished: Reddit Post"
+   },
+   {
+    "time": "2026-12-12T18:46:34.257Z",
+    "step": "do",
+    "week": 1,
+    "who": "You",
+    "message": "Finished: Follow 10 people"
+   },
+   {
+    "time": "2026-12-12T18:46:34.309Z",
+    "step": "do",
+    "week": 1,
+    "who": "You",
+    "message": "Finished: Comment on 10 posts"
+   },
+   {
+    "time": "2026-12-12T18:46:34.387Z",
+    "step": "review",
+    "week": 1,
+    "who": "Instagram",
+    "message": "Pulling views"
+   },
+   {
+    "time": "2026-12-12T18:46:34.408Z",
+    "step": "review",
+    "week": 1,
+    "who": "Google Analytics",
+    "message": "Pulling visits and signups"
+   },
+   {
+    "time": "2026-12-12T18:46:34.424Z",
+    "step": "review",
+    "week": 1,
+    "who": "Stripe",
+    "message": "Pulling trials and revenue"
+   },
+   {
+    "time": "2026-12-12T18:46:34.483Z",
+    "step": "review",
+    "week": 1,
+    "who": "Analyst",
+    "message": "Working out what to keep, test and change"
+   },
+   {
+    "time": "2026-12-12T18:47:05.713Z",
+    "step": "plan",
+    "week": 2,
+    "who": "Tavily",
+    "message": "Finding what people are sharing this week"
+   },
+   {
+    "time": "2026-12-12T18:47:27.758Z",
+    "step": "plan",
+    "week": 2,
+    "who": "Researcher",
+    "message": "Kept 3 of 6 trends"
+   },
+   {
+    "time": "2026-12-12T18:47:27.794Z",
+    "step": "plan",
+    "week": 2,
+    "who": "Strategist",
+    "message": "Setting the objective for the week"
+   },
+   {
+    "time": "2026-12-12T18:47:46.923Z",
+    "step": "plan",
+    "week": 2,
+    "who": "Creator",
+    "message": "Preparing: Instagram Reel"
+   },
+   {
+    "time": "2026-12-12T18:47:46.948Z",
+    "step": "plan",
+    "week": 2,
+    "who": "Creator",
+    "message": "Preparing: Instagram Post"
+   },
+   {
+    "time": "2026-12-12T18:47:46.979Z",
+    "step": "plan",
+    "week": 2,
+    "who": "Creator",
+    "message": "Preparing: Blog Post"
+   },
+   {
+    "time": "2026-12-12T18:47:47.014Z",
+    "step": "plan",
+    "week": 2,
+    "who": "Creator",
+    "message": "Preparing: Email"
+   },
+   {
+    "time": "2026-12-12T18:47:47.046Z",
+    "step": "plan",
+    "week": 2,
+    "who": "Creator",
+    "message": "Preparing: Reddit Post"
+   },
+   {
+    "time": "2026-12-12T18:47:47.072Z",
+    "step": "plan",
+    "week": 2,
+    "who": "Creator",
+    "message": "Preparing: Follow 10 people"
+   },
+   {
+    "time": "2026-12-12T18:47:47.098Z",
+    "step": "plan",
+    "week": 2,
+    "who": "Creator",
+    "message": "Preparing: Comment on 10 posts"
+   },
+   {
+    "time": "2026-12-12T18:47:54.319Z",
+    "step": "plan",
+    "week": 2,
+    "who": "Fact checker",
+    "message": "Checking: Email"
+   },
+   {
+    "time": "2026-12-12T18:47:57.181Z",
+    "step": "plan",
+    "week": 2,
+    "who": "Fact checker",
+    "message": "Checking: Instagram Reel"
+   },
+   {
+    "time": "2026-12-12T18:47:57.304Z",
+    "step": "plan",
+    "week": 2,
+    "who": "Fact checker",
+    "message": "Checking: Instagram Post"
+   },
+   {
+    "time": "2026-12-12T18:48:00.697Z",
+    "step": "plan",
+    "week": 2,
+    "who": "Fact checker",
+    "message": "Checking: Reddit Post"
+   },
+   {
+    "time": "2026-12-12T18:48:06.118Z",
+    "step": "plan",
+    "week": 2,
+    "who": "Fact checker",
+    "message": "Checking: Blog Post"
+   },
+   {
+    "time": "2026-12-12T18:48:15.801Z",
+    "step": "plan",
+    "week": 2,
+    "who": "Studio",
+    "message": "Rendering the slides"
+   },
+   {
+    "time": "2026-12-12T18:48:17.053Z",
+    "step": "plan",
+    "week": 2,
+    "who": "Studio",
+    "message": "Rendering the Reel"
+   },
+   {
+    "time": "2026-12-12T18:51:26.899Z",
+    "step": "do",
+    "week": 2,
+    "who": "GitHub",
+    "message": "Opening a pull request for Meta Muse"
+   },
+   {
+    "time": "2026-12-12T18:51:53.545Z",
+    "step": "do",
+    "week": 2,
+    "who": "GitHub",
+    "message": "Published the blog post and handed the Reel and post to Meta Muse"
+   },
+   {
+    "time": "2026-12-12T18:54:36.937Z",
+    "step": "review",
+    "week": 2,
+    "who": "Instagram",
+    "message": "Pulling views"
+   },
+   {
+    "time": "2026-12-12T18:54:36.973Z",
+    "step": "review",
+    "week": 2,
+    "who": "Google Analytics",
+    "message": "Pulling visits and signups"
+   },
+   {
+    "time": "2026-12-12T18:54:37.002Z",
+    "step": "review",
+    "week": 2,
+    "who": "Stripe",
+    "message": "Pulling trials and new MRR"
+   },
+   {
+    "time": "2026-12-12T18:54:37.090Z",
+    "step": "review",
+    "week": 2,
+    "who": "Analyst",
+    "message": "Working out what to keep, test and change"
+   },
+   {
+    "time": "2026-12-12T20:09:23.708Z",
+    "step": "do",
+    "week": 2,
+    "who": "GitHub",
+    "message": "Pull request #2 was closed"
+   },
+   {
+    "time": "2026-12-12T20:09:23.708Z",
+    "step": "do",
+    "week": 2,
+    "who": "Meta Muse",
+    "message": "Not done: Three 2026 lessons, saved once, shown daily"
+   },
+   {
+    "time": "2026-12-12T20:09:23.708Z",
+    "step": "do",
+    "week": 2,
+    "who": "Meta Muse",
+    "message": "Not done: Your 2026 lessons, wrapped by life area"
+   }
+  ]
+ },
+ "next": {
+  "step": "review",
+  "week": 2,
+  "kind": "end"
+ },
+ "week": 3,
+ "job": {
+  "busy": false,
+  "error": ""
+ },
+ "connections": {
+  "analytics": false,
+  "stripe": false,
+  "publishing": false,
+  "canPublish": false,
+  "email": false,
+  "google": ""
+ },
+ "sheet": {
+  "url": "",
+  "at": "",
+  "error": "",
+  "busy": false
+ }
+}

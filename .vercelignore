@@ -1,0 +1,9 @@
+# Only what the demo needs is uploaded. Keys and real campaigns never are.
+/*
+!/demo
+!/docs
+!/public
+!/vercel.json
+demo/dist
+docs/blog
+docs/social
