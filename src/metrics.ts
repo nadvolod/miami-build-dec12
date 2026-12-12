@@ -6,20 +6,21 @@ import { approvalOf, brief, DEMO_WEEKS, isDemo, load, update, type Campaign, typ
 
 type Pulled = { metrics: [metric: string, value: number][]; perAction?: Record<string, number> };
 
-/** Signups are the website's own signup event. A site without one uses whatever its owner marked as a key event. */
-const signupsMetric = (a: Accounts) => ({ metrics: [{ name: a.signupEvent ? "eventCount" : "keyEvents" }], filter: a.signupEvent ? { filter: { fieldName: "eventName", stringFilter: { value: a.signupEvent } } } : undefined });
+/** Visits where someone stayed or looked around. Plain sessions also count robots and automated tests. */
+const VISITS = [{ name: "engagedSessions" }];
+/** Signups are the website's own signup event. Without one they stay unknown: other key events are not signups. */
+const signupFilter = (a: Accounts) => ({ filter: { fieldName: "eventName", stringFilter: { value: a.signupEvent! } } });
 
 async function analytics(a: Accounts, slug: string, week: number, since: Date): Promise<Pulled> {
   const campaign = { filter: { fieldName: "sessionCampaignName", stringFilter: { value: `${slug}-w${week}` } } };
   const common = { dateRanges: [{ startDate: since.toISOString().slice(0, 10), endDate: "today" }], dimensions: [{ name: "sessionManualAdContent" }] };
-  const s = signupsMetric(a);
   const [visits, signups] = await Promise.all([
-    analyticsReport(a, { ...common, metrics: [{ name: "sessions" }], dimensionFilter: campaign }),
-    analyticsReport(a, { ...common, metrics: s.metrics, dimensionFilter: s.filter ? { andGroup: { expressions: [campaign, s.filter] } } : campaign }),
+    analyticsReport(a, { ...common, metrics: VISITS, dimensionFilter: campaign }),
+    a.signupEvent ? analyticsReport(a, { ...common, metrics: [{ name: "eventCount" }], dimensionFilter: { andGroup: { expressions: [campaign, signupFilter(a)] } } }) : undefined,
   ]);
   const rows = (report: any): [string, number][] => (report.rows ?? []).map((r: any) => [r.dimensionValues[0].value, Number(r.metricValues[0].value)]);
   const total = (report: any) => rows(report).reduce((n, r) => n + r[1], 0);
-  return { metrics: [["visits", total(visits)], ["signups", total(signups)]], perAction: Object.fromEntries(rows(visits)) };
+  return { metrics: [["visits", total(visits)], ...(signups ? [["signups", total(signups)] as [string, number]] : [])], perAction: Object.fromEntries(rows(visits)) };
 }
 
 const MONTHLY: Record<string, number> = { day: 365 / 12, week: 52 / 12, month: 1, year: 1 / 12 };
@@ -100,7 +101,7 @@ export async function pullBusiness(slug: string, newWeek = false) {
   const ends = Array.from({ length: WEEKS }, (_, i) => day(now - (WEEKS - 1 - i) * 7 * DAY));
   const bucket = (date: string) => ends.findIndex((e) => date <= e);
   const series = () => Array<number>(WEEKS).fill(0);
-  const live = {
+  const live: Record<"analytics" | "stripe", () => Promise<Record<string, number[]>>> = {
     analytics: async () => {
       const weekly = async (metrics: object[], dimensionFilter?: object) => {
         const r = await analyticsReport(a, { dateRanges: [{ startDate: day(since.getTime()), endDate: day(now) }], dimensions: [{ name: "date" }], metrics, dimensionFilter });
@@ -111,9 +112,8 @@ export async function pullBusiness(slug: string, newWeek = false) {
         }
         return weeks;
       };
-      const s = signupsMetric(a);
-      const [visits, signups] = await Promise.all([weekly([{ name: "sessions" }]), weekly(s.metrics, s.filter)]);
-      return { visits, signups };
+      const [visits, signups] = await Promise.all([weekly(VISITS), a.signupEvent ? weekly([{ name: "eventCount" }], signupFilter(a)) : undefined]);
+      return signups ? { visits, signups } : { visits };
     },
     stripe: async () => {
       const subs = await subscriptions(a);
