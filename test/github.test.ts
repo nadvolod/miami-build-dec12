@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { blogPage, describe, fence, parseReports, type QueueItem } from "../src/github.ts";
+import { blogPage, describe, fence, parseNumbers, parseReports, type QueueItem } from "../src/github.ts";
 
 const report = (o: Record<string, string> = {}) => {
   const r = { post: "my-shop-w1-reel", platform: "instagram", status: "published", url: "https://www.instagram.com/reel/abc/", ...o };
@@ -86,4 +86,12 @@ test("the pull request tells Muse to report and then close without merging", () 
   assert.match(body, /## What to do/);
   assert.match(body, /Close it, do not merge it/);
   assert.ok(body.includes("post: <id>") && !body.includes("count: <"));
+});
+
+test("reads the newest account numbers from the owner only", () => {
+  const text = (n: number) => `account: instagram\nfollowers: ${n}\nviews my-shop-w2-reel: 305\nviews my-shop-w2-post: 257`;
+  assert.deepEqual(parseNumbers([by(text(120), "owner", 9), by(text(100), "owner", 1), by(text(999), "stranger", 10)], "owner"), {
+    at: "2026-12-12T18:09:00Z", followers: 120, views: { "w2-reel": 305, "w2-post": 257 },
+  });
+  for (const bad of ["account: instagram\nfollowers: 1.2K", "account: instagram\nfollowers: 12\nGreat week!"]) assert.equal(parseNumbers([by(bad)], "owner"), undefined);
 });

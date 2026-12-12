@@ -1,10 +1,10 @@
 // The weekly actions. To add one, add an entry here: what Claude returns, who does it, how it is measured.
 import { z } from "zod";
 
-export const SCENES = ["sunrise", "night", "coral", "teal", "gold", "dusk"] as const;
-const visual = (min: string) =>
+export const SCENES = ["sunrise", "night", "coral", "teal", "gold", "dusk", "bold"] as const;
+const visual = (min: string, scenes: readonly string[] = SCENES) =>
   z.object({
-    scene: z.enum(SCENES).describe("Background mood"),
+    scene: z.enum(scenes as [string, ...string[]]).describe("Background mood. bold is loud type on solid colour; the others are calm landscapes"),
     lines: z.array(z.string()).describe(`${min}. Each line at most 9 words, read in under 3 seconds`),
     caption: z.string(),
     alt: z.string().describe("Describes the visual for someone who cannot see it"),
@@ -25,11 +25,27 @@ type Def = {
 const visualText = (d: any) => `${d.lines.map((l: string, i: number) => `${i + 1}. ${l}`).join("\n")}\n\nCaption: ${d.caption}`;
 const listText = (d: any) => d.items.map((x: any) => `${x.who}\n${x.url}\n${x.text}`).join("\n\n");
 
+// The pattern behind creators who post for attention every day, as public breakdowns describe it. The pattern only: no one's words or likeness.
+const REEL = "Write 5 to 7 lines, shown one at a time and understood with the sound off. Line 1 is the hook: something a stranger recognises in one second, or a blunt claim or command, not an introduction. Talk straight to one person, in short spoken sentences, with one idea, real numbers where a fact has them, and a warm push at the end worth sending to a friend. Do not name, quote or imitate a real person, and do not swear. The last line names the business. The caption is under 60 words, opens with a line that stands alone, says 'Link in bio', has no web address, and ends with 3 to 5 hashtags.";
+const reel = (scenes: readonly string[]) => ({ doneBy: "Meta Muse", unit: "views", source: "instagram", schema: visual("5 to 7 lines", scenes), text: visualText }) as const;
+
 export const ACTIONS: Def[] = [
   {
-    key: "reel", name: "Instagram Reel", doneBy: "Meta Muse", unit: "views", source: "instagram",
-    brief: "Write 5 or 6 lines shown one at a time as a silent-friendly Reel. Line 1 is the hook. The last line names the business. The caption is under 60 words, says 'Link in bio', has no web address, and ends with 3 to 5 hashtags.",
-    schema: visual("5 or 6 lines"), text: visualText,
+    key: "funny", name: "Funny Reel", ...reel(["bold"]),
+    brief: `Make them laugh, then nod. Take one small, real habit of this audience and exaggerate it until it is absurd, with a turn they do not see coming. The joke is on the situation or on us, never on a customer or a group of people. The business appears only in the last line. ${REEL}`,
+  },
+  {
+    key: "value", name: "Value Reel", ...reel(SCENES),
+    brief: `Teach one thing they can use today, even if they never buy. Line 1 promises the result, the next lines are the steps, concrete enough to follow. No pitch before the last line. ${REEL}`,
+  },
+  {
+    key: "trending", name: "Trending Topic Reel", ...reel(SCENES),
+    brief: `Join the trend in inspiredBy, as its source in <trends> describes it, and give it this audience's point of view. Someone who knows the trend must recognise it from line 1. Say nothing about the trend that its source does not say. If inspiredBy is empty, take a question this audience is asking now and do not call it a trend. ${REEL}`,
+  },
+  {
+    key: "wild", name: "Crazy Viral Content", doneBy: "Meta Muse", unit: "views", source: "instagram",
+    brief: `Make the piece nobody else in this market would dare to post, yet still about this audience's life. Choose a Reel or a carousel, whichever makes the idea stronger, and use a form the other posts this week do not use: a fake argument, a ranking, a confession box, a warning label, a countdown, a letter. Strange is good. Misleading, mean or shocking for its own sake is not. ${REEL}`,
+    schema: visual("5 to 7 lines or slides", ["bold"]).extend({ format: z.enum(["reel", "carousel"]) }), text: visualText,
   },
   {
     key: "post", name: "Instagram Post", doneBy: "Meta Muse", unit: "views", source: "instagram",
@@ -62,4 +78,8 @@ export const ACTIONS: Def[] = [
     schema: list("The comment, ready to post"), text: listText,
   },
 ];
-export const actionByName = (name: unknown) => ACTIONS.find((a) => a.name === name)!;
+// Weeks planned before the four formats still have this one.
+const RETIRED: Def[] = [{ key: "reel", name: "Instagram Reel", ...reel(SCENES), brief: REEL }];
+export const actionByName = (name: unknown) => [...ACTIONS, ...RETIRED].find((a) => a.name === name)!;
+/** Only the wild one chooses its format. The carousel is the one other action with pictures. */
+export const isReel = (name: unknown, draft: { format?: string }) => (draft.format ? draft.format === "reel" : name !== "Instagram Post");

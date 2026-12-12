@@ -2,11 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Main Street CMO</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='9' fill='%23ff6a2b'/%3E%3Ccircle cx='14' cy='14' r='5.5' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f5f5f3,#101011);--card:light-dark(#fff,#1b1b1d);--ink:light-dark(#141414,#f4f4f2);--soft:light-dark(#62625f,#a6a6a3);--line:light-dark(#e5e5e1,#303034);--hot:light-dark(#c93c0a,#ff8a59);--hotbg:light-dark(#ffede4,#3b2117);--ok:light-dark(#16794a,#5fd39b);--okbg:light-dark(#e2f5ea,#16301f);--sh:0 1px 2px rgb(0 0 0/.05),0 14px 36px -14px rgb(0 0 0/.16)}
+:root{color-scheme:light dark;--bg:light-dark(#fff6ea,#191210);--card:light-dark(#fff,#261c18);--ink:light-dark(#2b1a12,#fff3e6);--soft:light-dark(#6f5a4d,#c2aa9b);--line:light-dark(#f0dfcc,#43332b);--hot:light-dark(#c93c0a,#ff8a59);--hotbg:light-dark(#ffede4,#3b2117);--ok:light-dark(#16794a,#5fd39b);--okbg:light-dark(#e2f5ea,#16301f);--sh:0 1px 2px rgb(0 0 0/.05),0 14px 36px -14px rgb(0 0 0/.16)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,ui-rounded,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}
 h1{font-size:clamp(34px,5vw,52px);font-weight:600;line-height:1.04;letter-spacing:-.04em;text-wrap:balance}h2{font-size:24px;font-weight:600;letter-spacing:-.025em;line-height:1.2}h3{font-size:16px;font-weight:600;line-height:1.35}
 a{color:inherit;text-underline-offset:3px}.s{color:var(--soft)}.sm{font-size:14px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -14,7 +14,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;bo
 .b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:99px;font-weight:500;box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;white-space:nowrap}.b.go{background:var(--ink);color:var(--bg);box-shadow:none}.b.hot{background:var(--hot);color:light-dark(#fff,#1d0d06);box-shadow:none}.b.mini{min-height:36px;padding:0 14px;font-size:14px}.b:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}header>div{max-width:1180px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:10px 20px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.02em;margin-right:auto;min-height:44px;text-decoration:none}.logo svg{width:28px;height:28px;border-radius:9px;flex:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.02em;margin-right:auto;min-height:44px;text-decoration:none}.logo svg{width:42px;height:42px;flex:none}
 .sw{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}.sw i{width:46px;height:28px;border-radius:99px;background:light-dark(#b9b9b4,#4a4a4f);position:relative;transition:background .2s;flex:none}.sw i::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .2s}.sw[aria-checked=true] i{background:var(--hot)}.sw[aria-checked=true] i::after{transform:translateX(18px)}
 #start{max-width:1180px;margin:auto;padding:clamp(22px,4vw,48px) 20px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
 #hero{border-radius:30px;aspect-ratio:5/6;box-shadow:var(--sh)}form{display:grid;gap:16px;margin-top:28px}label{display:grid;gap:6px;font-size:14px;font-weight:500}
@@ -59,20 +59,31 @@ thead{display:none}tr{display:grid;grid-template-columns:1fr auto;gap:8px 12px;p
 .gate .b{flex:1 1 auto}}
 @media(max-width:440px){.duo{grid-template-columns:minmax(0,1fr)}.logo span{font-size:15px}.hd .tag{padding:4px 9px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.ic.work{animation-duration:4s}}
+h1,h2,h3,h4,.logo,.b,.tag,.say,#biz strong,.kp strong,.art .q1{font-family:Fredoka,ui-rounded,system-ui,sans-serif;letter-spacing:-.01em}.b{transition:transform .15s}.b:hover:not(:disabled){transform:translateY(-2px)}.b:active:not(:disabled){transform:scale(.97)}
+.b.go{background:var(--hot);color:light-dark(#fff,#1d0d06)}
+.gr{padding:0 24px 22px}.gr ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:8px}.gr li{background:var(--bg);border-radius:16px;padding:11px 13px;display:grid;align-content:start}.gr li.g{background:var(--okbg)}.gr li.l{background:var(--hotbg)}.gr b{font:600 22px/1.35 Fredoka,ui-rounded,system-ui,sans-serif}.gr b.s{font-size:16px;line-height:30px}@media(max-width:1000px){.gr ul{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+#demo{display:flex;align-items:center;gap:14px;margin-top:24px;padding:12px 18px 12px 12px;border-radius:24px;background:var(--card);box-shadow:var(--sh);text-decoration:none;transition:transform .15s}#demo:hover{transform:translateY(-2px)}#demo>svg{width:64px;height:64px;flex:none}#demo>span:nth-child(2){flex:1;display:grid}#demo b{font:600 18px/1.3 Fredoka,ui-rounded,system-ui,sans-serif}
+#pal{display:flex;align-items:center;gap:6px;margin:-6px 0 14px}#pal>svg{width:112px;height:112px;flex:none}.bub{position:relative;background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.bub::before{content:"";position:absolute;left:-7px;top:calc(50% - 8px);width:16px;height:16px;border-radius:4px;background:var(--card);transform:rotate(45deg)}.bub p{flex:1 1 220px;font-weight:600}
+.sun *{transform-box:fill-box}.sun .hop{animation:hop 2.6s ease-in-out infinite;transform-origin:50% 100%}.sun.work .hop{animation-duration:1.1s}.sun .lid{animation:lid 4.6s infinite;transform-origin:center}.sun .wave{animation:wave 1.3s ease-in-out infinite;transform-origin:0 100%}.sun .zz{animation:zz 2.6s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:scale(1.03,.97)}50%{transform:translateY(-4px) scale(.98,1.03)}}@keyframes lid{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}@keyframes wave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(22deg)}}@keyframes zz{0%,100%{opacity:.35}50%{opacity:1;transform:translate(2px,-4px)}}
+@media(max-width:860px){.rail .more #mode{flex:1 1 100%}.rail .more{flex-wrap:wrap}}
+@media(max-width:700px){.art .q1{display:none}#pal>svg{width:78px;height:78px}.bub{padding:12px 16px}}
+@media(prefers-reduced-motion:reduce){.sun *{animation:none!important}.b:hover:not(:disabled),.b:active:not(:disabled){transform:none}}
 </style></head><body>
-<header><div><a class="logo" href="#" aria-label="Main Street CMO, start page"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" fill="#ff6a2b"/><circle cx="14" cy="14" r="5.5" fill="#fff"/><path d="M0 19q7-5 14 0t14 0v9H0z" fill="#141414"/></svg><span>Main Street CMO</span></a><button class="sw" id="auto" type="button" role="switch" aria-checked="false"><span>Autopilot</span><i></i></button></div></header>
-<section id="start" hidden><div><h1>A marketing team for your business, starting now</h1><p class="s" style="font-size:18px;margin-top:16px;max-width:46ch">Share your website. A team of AI agents researches your market, builds a plan and runs it week after week.</p>
+<header><div><a class="logo" href="#" aria-label="Main Street CMO, start page"><span id="lg" style="display:contents"></span><span>Main Street CMO</span></a><button class="sw" id="auto" type="button" role="switch" aria-checked="false"><span>Autopilot</span><i></i></button></div></header>
+<section id="start" hidden><div><h1>A marketing team for your business, starting now</h1><p class="s" style="font-size:18px;margin-top:16px;max-width:46ch">Share your website. Sunny and a team of AI agents research your market, build a plan and run it week after week.</p>
+<a id="demo" hidden></a>
 <form id="f"><label>Website<input id="website" required autocomplete="url" inputmode="url" placeholder="yourbusiness.com"></label>
 <div class="duo"><label>Business name<input id="name" required autocomplete="organization" placeholder="Your business"></label><label>Where are your customers?<input id="location" placeholder="Little Havana, Miami"></label></div>
 <label>What do you want most?<select id="goal"><option>More signups</option><option>More local visits</option><option>More calls and bookings</option><option>More online sales</option></select></label>
 <label>Style guide (optional)<textarea id="guide" aria-describedby="guideh" style="background:var(--card)" placeholder="Colors, fonts, words you use or avoid"></textarea><span class="s" id="guideh" style="font-weight:400">Leave this empty and we will match your website.</span></label>
-<label class="chk"><input type="checkbox" id="demo"><span>Demo mode: simulate results and skip the waiting week</span></label>
 <button class="b go" id="sub" style="min-height:54px;font-size:17px">Build my marketing plan</button>
 <p class="sm s" id="hint"></p></form><div class="past" id="past" hidden><h3>Your campaigns</h3><ul id="list"></ul></div></div><div class="art" id="hero"></div></section>
 <section id="biz" aria-label="Business this week" hidden></section>
-<main id="run" hidden><div class="rail"><h3 id="who"></h3><ol id="rail" aria-label="Steps"></ol><div class="more"><p class="sm s" id="mode"></p><p style="margin-top:12px"><a class="b mini" id="xl" download>Open spreadsheet</a></p></div></div><div id="feed"></div></main>
+<main id="run" hidden><div class="rail"><h3 id="who"></h3><ol id="rail" aria-label="Steps"></ol><div class="more"><p class="sm s" id="mode"></p><p style="margin-top:12px"><span id="gs"></span></p><p class="sm s" id="gn" style="margin-top:8px"></p><p class="sm" style="margin-top:8px"><a id="xl" download>Download Excel</a></p></div></div><div><div id="pal"></div><div id="feed"></div></div></main>
 <p class="sr" id="live" role="status"></p><div id="toast" role="alert" hidden></div>
 <dialog id="d" aria-labelledby="dt"></dialog>
+<dialog id="cx" aria-labelledby="cxt"></dialog>
 <script>{
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -95,13 +106,35 @@ async function api(path,body){
 }
 let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;if($('d').open)$('d').append(t);else document.body.append(t);clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,5000)};
 
+// Sunny, the mascot: the sun over Main Street, in a shop awning for a hat
+const sunG=m=>{
+  const eye=x=>m=='happy'?`<path d="M${x-6} 69q6-8 12 0" fill="none" stroke="#3a1a10" stroke-width="3.4" stroke-linecap="round"/>`:m=='nap'?`<path d="M${x-6} 67q6 6 12 0" fill="none" stroke="#3a1a10" stroke-width="3.4" stroke-linecap="round"/>`:`<g class="lid"><ellipse cx="${x}" cy="67" rx="5.6" ry="7.2" fill="#3a1a10"/><circle cx="${x+2}" cy="64" r="2.2" fill="#fff"/></g>`;
+  const rays=[...Array(12)].map((_,i)=>{const t=i*Math.PI/6;return`<circle cx="${(60+37*Math.cos(t)).toFixed(1)}" cy="${(68+37*Math.sin(t)).toFixed(1)}" r="9" fill="#ffc45c"/>`}).join('');
+  const hat=[0,1,2,3,4].map(i=>{const c=i%2?'#fff6e6':'#e0431c',b=27+i*13.2,t=36+i*9.6;return`<path d="M${t} 18h9.6L${b+13.2} 38a6.6 6.6 0 0 1-13.2 0z" fill="${c}"/>`}).join('');
+  const mouth=m=='oops'?'<path d="M54 83q6-6 12 0" fill="none" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>':m=='nap'?'<circle cx="60" cy="81" r="3" fill="#3a1a10"/>':m=='work'?'<path d="M55 80h10" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>':'<path d="M52 77q8 12 16 0z" fill="#3a1a10" stroke="#3a1a10" stroke-width="2.4" stroke-linejoin="round"/><path d="M56.500 82q3.500-2 7 0-3.500 3.600-7 0z" fill="#ff7d7d"/>';
+  const arm=(d,c='')=>`<path class="${c}" d="${d}" fill="none" stroke="#f08a1d" stroke-width="6.5" stroke-linecap="round"/>`;
+  return`<ellipse cx="60" cy="114" rx="26" ry="3.500" fill="#000" opacity=".12"/><path d="M50 102v9M70 102v9" stroke="#f08a1d" stroke-width="6.500" stroke-linecap="round"/><g class="hop">${rays}${arm('M27 76q-8 4-9 12')}${m=='wave'||m=='happy'?arm('M93 72q9-5 12-15','wave'):arm('M93 76q8 4 9 12')}<circle cx="60" cy="68" r="36" fill="#ffa62b"/>${eye(47)}${eye(73)}<circle cx="38" cy="78" r="5" fill="#ff7d6b" opacity=".75"/><circle cx="82" cy="78" r="5" fill="#ff7d6b" opacity=".75"/>${mouth}${hat}<path d="M36 18q24-7 48 0" fill="none" stroke="#a92d10" stroke-width="3.500" stroke-linecap="round"/>${m=='work'?'<g transform="rotate(28 103 84)"><path d="M99.500 70h7v22l-3.500 7-3.500-7z" fill="#3d7bd9"/><path d="M101.500 95l1.500 4 1.500-4z" fill="#3a1a10"/></g>':''}${m=='oops'?'<path d="M92 48q6 8 0 11-6-3 0-11z" fill="#6bb8ff"/>':''}</g>${m=='nap'?'<text class="zz" x="94" y="36" font-size="20" font-weight="700" fill="#e0431c" font-family="Fredoka,sans-serif">z</text>':''}${m=='happy'?'<path d="M12 34l2.500 6 6 2.500-6 2.500-2.500 6-2.500-6-6-2.500 6-2.500zM106 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffc45c"/>':''}`;
+};
+const sunny=(m,vb='0 0 120 120')=>`<svg xmlns="http://www.w3.org/2000/svg" class="sun ${m}" viewBox="${vb}" aria-hidden="true">${sunG(m)}</svg>`;
+$('lg').innerHTML=sunny('wave','14 8 92 100');
+document.querySelector('link[rel=icon]').href='data:image/svg+xml,'+encodeURIComponent(sunny('wave','14 8 92 100'));
+const CHAT={research:"I'm reading your website and looking around your market.",branding:"I'm mixing your colors and finding your voice.",strategy:"I'm working out who we should win first.",plan:"I'm getting this week's posts ready. The Reels take me a few minutes.",do:"I'm handing everything over.",review:"I'm reading the numbers to see what worked."};
+function pal(c){
+  if(!c)return[D.next.kind=='end'?'happy':'wave',D.next.kind=='end'?'Two weeks done! Look at what we learned.':'All caught up.'];
+  if(c.s=='work')return['work',CHAT[c.k]];
+  if(c.s=='error')return['oops','Oops, I got stuck. Your work is saved, so we can try again.'];
+  if(c.s=='paused')return['nap','Just resting. Press Continue to wake me up.'];
+  if(c.k=='do')return['happy',"This week is under way. Tell me when you want the results."];
+  return['wave',c.k=='plan'?`Week ${c.w} is ready! Have a look, then say yes.`:'Your strategy is ready! Have a look, then say yes.'];
+}
+
 // Icons
 const P={search:'M7 12A5 5 0 107 2a5 5 0 000 10zM11 11l3.5 3.5',plan:'M3 13V8M8 13V3M13 13v-7',pen:'M2.5 13.5l1-3.5 7.5-7.5 2.5 2.5L6 12.5z',check:'M3 8.5l3.2 3.2L13 5',chart:'M2 13h12M3.5 10.5l3-4 3 2.5 3.5-5.5',film:'M2 3.5h12v9H2zM6.5 6v4l3.5-2z',git:'M4.5 5.5v5M4.5 5.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM4.5 13.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM11.5 7.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM11.5 7.5c0 3-4 2-6 4',send:'M2 8l12-5.5L10 14 7.5 9z',user:'M8 8a2.7 2.7 0 100-5.4A2.7 2.7 0 008 8zM3 13.5c0-5 10-5 10 0',blog:'M4 2h8v12H4zM6.5 5.5h3M6.5 8h3M6.5 10.5h3',mail:'M2 4h12v8.5H2zM2.5 4.5L8 9l5.5-4.5',talk:'M2 3h12v8H7.5L4.5 13.5V11H2z',follow:'M6.5 8a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM2 13.5c0-5 9-5 9 0M13 5v4M11 7h4',say:'M2 3h12v8H7.5L4.5 13.5V11H2zM5 6h6M5 8.3h4',drop:'M8 2c3 3.5 4.5 5.6 4.5 7.6a4.5 4.5 0 01-9 0C3.5 7.6 5 5.5 8 2z',open:'M4.5 5.5v5M4.5 5.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM4.5 13.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM11.5 13.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM11.5 10.5V6.5a2 2 0 00-2-2H8M9.5 2.8L7.8 4.5l1.7 1.7',closed:'M4.5 5.5v5M4.5 5.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM4.5 13.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM11.5 13.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM11.5 10.5V8M10 2.8l3 3M13 2.8l-3 3',merged:'M4.5 5.5v5M4.5 5.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM4.5 13.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM11.5 10a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM4.5 5.5c.5 2.200 2.500 3 5.500 3'};
 const svg=n=>`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 const TEAM={'Tavily':['search','#1f5fbf'],'Researcher':['search','#0c6b78'],'Strategist':['plan','#2c2f7a'],'Creator':['pen','#b5410d'],'Fact checker':['check','#16794a'],'Analyst':['chart','#7a2b55'],'Designer':['drop','#6b3fa0'],'Studio':['film','#9a5a08'],'GitHub':['git','#33333a'],'Meta Muse':['send','#1a63d8'],'Owner':['user','#5d5d5a']};
 const av=w=>{const t=TEAM[w]||['pen','#5d5d5a'];return`<span class="av" style="background:${t[1]}">${svg(t[0])}</span>`};
 const ic=(s,x='')=>`<span class="ic ${s} ${x}" aria-hidden="true">${s=='done'?svg('check'):s=='error'?'!':s=='ready'||s=='paused'?'':''}</span>`;
-const KIND={'Instagram Reel':'film','Instagram Post':'film','Blog Post':'blog','Email':'mail','Reddit Post':'talk','Follow 10 people':'follow','Comment on 10 posts':'say'};
+const KIND={'Instagram Reel':'film','Funny Reel':'film','Value Reel':'film','Trending Topic Reel':'film','Crazy Viral Content':'film','Instagram Post':'film','Blog Post':'blog','Email':'mail','Reddit Post':'talk','Follow 10 people':'follow','Comment on 10 posts':'say'};
 const TINT={blog:'#0c6b78',mail:'#b5610a',talk:'#b23a2a',follow:'#2c2f7a',say:'#7a2b55',film:'#c2401c'};
 
 // Data helpers
@@ -136,6 +169,47 @@ function summary(x){
   return(wk('Metrics',x.w).find(r=>r.metric=='headline')||{}).value||'Reviewed';
 }
 
+// Connecting accounts
+const SRC={visits:'analytics',signups:'analytics',trials:'stripe',mrr:'stripe',followers:'instagram'};
+const KEYSTEPS=api=>[
+  `Turn on the ${a('https://console.cloud.google.com/apis/library/'+api[0],api[1])}. Create a project if Google asks.`,
+  `Open ${a('https://console.cloud.google.com/iam-admin/serviceaccounts','Service accounts')} in the same project and create one. It is a robot user for this app and needs no roles.`,
+  'Open it, go to Keys, choose Add key, Create new key, JSON. A file downloads.'];
+const CN={
+  analytics:{name:'Google Analytics',why:'Shows website visits and signups. The app can only read them.',google:1,
+    steps:()=>[...(D.connections.google?[`Turn on the ${a('https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com','Google Analytics Data API')}.`]:KEYSTEPS(['analyticsdata.googleapis.com','Google Analytics Data API'])),
+      'In Google Analytics, open Admin, then Access Management under Property. Add the address below as a Viewer.','Copy the number in Property settings, under Property ID.'],
+    fields:[['property','Property ID','123456789','numeric']]},
+  stripe:{name:'Stripe',why:'Shows free trials and MRR. The app can only read subscriptions, and cannot move money.',
+    steps:()=>[`Open ${a('https://dashboard.stripe.com/apikeys','API keys in Stripe')} and create a new key.`,'Choose custom permissions, not full access. Set Subscriptions to Read and leave the rest at None.','Create the key and copy it. It starts with rk_live_.'],
+    fields:[['key','Restricted key','rk_live_...','secret']]},
+  instagram:{name:'Meta Muse, weekly'},
+  publishing:{name:'publishing',why:'Approving a week will then publish its blog post and open a pull request that Meta Muse posts from.',go:'Turn on',
+    steps:()=>['Anyone can see the blog post and the pull request on GitHub.','Muse posts from the Instagram account it is signed in to, so turn this on only if that account belongs to this business.'],fields:[]},
+  sheet:{name:'Google Sheet',why:'Your plan, results, growth, strategy and learnings go into your Sheet after each step. Claude writes them for you, so there is no key to set up.',
+    steps:()=>[`Add the Google Sheets connector to your ${a('https://claude.ai/settings/connectors','Claude account')}. You do this once.`,`Open the Sheet you want to use, or create a ${a('https://sheets.new','new one')}.`,'Copy its link and paste it here.'],
+    fields:[['url','Link of the Sheet','https://docs.google.com/spreadsheets/d/...','url']]}
+};
+const sheetBtn=c=>D.sheet?.url?a(D.sheet.url,'Open Google Sheet','b '+c):`<button type="button" class="b ${c}" data-a="connect" data-id="sheet">Connect Google Sheet</button>`;
+let cxKey='';
+function openConnect(k){
+  const c=CN[k],mail=D.connections.google;cxKey='';
+  $('cx').innerHTML=`<button type="button" class="x" data-a="cxshut" aria-label="Close">&times;</button><form id="cxf" data-k="${k}" style="margin:0;padding:28px"><div style="padding-right:48px"><h2 id="cxt">${c.go||'Connect'} ${c.name}</h2><p class="s" style="margin-top:6px">${c.why}</p></div><ol style="display:grid;gap:8px;margin:0;padding-left:20px;list-style:decimal">${c.steps().map(x=>`<li>${x}</li>`).join('')}</ol>${c.google?`${mail?'':'<label>Google key file<input type="file" id="cxfile" accept=".json,application/json" style="padding:12px 16px"></label><label>Or paste the key text<input type="password" id="cxpaste" autocomplete="off" placeholder="All of its text, or the same in base64"></label>'}<p id="cxmail" class="sm" ${mail?'':'hidden'}></p>`:''}${c.fields.map(([id,l,ph,t])=>`<label>${l}<input name="${id}" required autocomplete="off" spellcheck="false" placeholder="${ph}" ${t=='secret'?'type="password"':t=='numeric'?'inputmode="numeric"':'type="url"'}></label>`).join('')}<p id="cxe" class="sm" role="alert" style="color:var(--hot)" hidden></p><div class="gate" style="margin:0"><p class="sm s">${k=='publishing'?'This applies to this business only.':k=='sheet'?'The first update takes about a minute.':'The key is tested first and stays on this computer.'}</p><button class="b go" id="cxgo">${c.go||'Connect'}</button></div></form>`;
+  const show=m=>{$('cxmail').hidden=false;$('cxmail').innerHTML=`<strong>Share with this address:</strong> <span style="overflow-wrap:anywhere">${esc(m)}</span> <button type="button" class="b mini" data-copy="${esc(m)}">Copy</button>`};
+  if(mail&&c.google)show(mail);
+  $('cxfile')?.addEventListener('change',async e=>{const f=e.target.files[0];cxKey='';$('cxe').hidden=true;if(!f)return;
+    try{cxKey=f.size<20000?await f.text():'';show(JSON.parse(cxKey).client_email||(()=>{throw 0})())}catch{cxKey='';$('cxmail').hidden=true;$('cxe').textContent='That file is not a Google key. Choose the .json file you downloaded.';$('cxe').hidden=false}});
+  $('cxpaste')?.addEventListener('input',e=>{const t=e.target.value.trim();cxKey=t;$('cxe').hidden=true;try{show(JSON.parse(t[0]=='{'?t:atob(t)).client_email||(()=>{throw 0})())}catch{$('cxmail').hidden=true}});
+  $('cx').showModal();
+}
+document.addEventListener('submit',async e=>{if(e.target.id!='cxf')return;e.preventDefault();
+  const k=e.target.dataset.k,v=Object.fromEntries([...new FormData(e.target)].filter(x=>typeof x[1]=='string').map(([n,t])=>[n,t.trim()]));
+  $('cxgo').disabled=true;$('cxgo').textContent=k=='sheet'?'Writing':'Testing';$('cxe').hidden=true;
+  try{await api(k=='sheet'?'/'+encodeURIComponent(slug)+'/sheet':'/'+encodeURIComponent(slug)+'/connections',k=='sheet'?v:{source:k,...v,file:cxKey});
+    cxKey='';$('cx').close();$('cx').innerHTML='';toast(k=='publishing'?'Publishing is on for this business':CN[k].name+' is connected');poll()}
+  catch(x){if($('cxe')){$('cxe').textContent=x.message;$('cxe').hidden=false;$('cxgo').disabled=false;$('cxgo').textContent=CN[k].go||'Connect'}}
+});
+
 // Business cards
 const BIZ=[['visits','Website visits'],['signups','Signups'],['trials','Free trials'],['mrr','MRR'],['followers','Instagram followers']];
 const has=v=>v!==''&&v!=null&&!isNaN(Number(v));
@@ -144,12 +218,12 @@ function biz(){
   return`<div><h3>Your business, week by week</h3>${B.some(r=>sim(r.note))?SIM:''}</div><ul tabindex="0" aria-label="Business metrics">${BIZ.map(([m,label])=>{
     const R=B.filter(r=>r.metric==m).slice(-8),last=R[R.length-1],prev=R[R.length-2];
     const note=last?.note&&!sim(last.note)?String(last.note):'';
-    if(!last||!has(last.value))return`<li><span class="sm s">${label}</span><strong class="none">${esc(note||(last?'No data yet':'Not connected'))}</strong><span class="sm s">${esc(last?.source||'')}</span></li>`;
+    if(!last||!has(last.value))return`<li><span class="sm s">${label}</span><strong class="none">${m=='followers'&&D.connections?'Not reported yet':esc(D.connections[SRC[m]]?(note&&!/^not connected/i.test(note)?note.charAt(0).toUpperCase()+note.slice(1):'No data yet'):'Not connected')}</strong><span class="sm s">${CN[SRC[m]].name}</span>${D.connections[SRC[m]]||m=='followers'?'':`<button type="button" class="b mini" style="margin-top:10px" data-a="connect" data-id="${SRC[m]}" aria-label="Connect ${CN[SRC[m]].name} for ${label}">Connect</button>`}</li>`;
     const f=v=>(m=='mrr'?'$':'')+Number(v).toLocaleString('en-US',{maximumFractionDigits:2}),v=Number(last.value);
     const ch=prev&&has(prev.value)&&Number(prev.value)!==0?Math.round(100*(v-Number(prev.value))/Math.abs(Number(prev.value))):null;
     const V=R.filter(r=>has(r.value)).map(r=>Number(r.value)),lo=Math.min(...V),hi=Math.max(...V),pt=V.map((y,i)=>[V.length>1?i*100/(V.length-1):50,hi>lo?30-26*(y-lo)/(hi-lo):17]);
     const col=ch==null||ch==0?'var(--soft)':ch>0?'var(--ok)':'var(--hot)';
-    return`<li><span class="sm s">${label}</span><strong>${f(v)}</strong><span class="sm ${ch>0?'up':ch<0?'dn':'s'}">${ch==null?'No earlier week':ch==0?'No change':(ch>0?'Up ':'Down ')+Math.abs(ch)+'% on last week'}</span><svg viewBox="0 0 100 34" preserveAspectRatio="none" role="img" aria-label="${label}, last ${V.length} ${V.length==1?'week':'weeks'}: ${V.map(f).join(', ')}">${V.length>1?`<polyline points="${pt.map(q=>q.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`:`<path d="M0 17H100" stroke="var(--line)" stroke-width="2" vector-effect="non-scaling-stroke"/>`}</svg></li>`}).join('')}</ul>`;
+    return`<li><span class="sm s">${label}</span><strong>${f(v)}</strong><span class="sm ${ch>0?'up':ch<0?'dn':'s'}">${ch==null?(prev&&has(prev.value)?(v>0?'Up from 0':'No change'):'No earlier week'):ch==0?'No change':(ch>0?'Up ':'Down ')+Math.abs(ch)+'% on last week'}</span><svg viewBox="0 0 100 34" preserveAspectRatio="none" role="img" aria-label="${label}, last ${V.length} ${V.length==1?'week':'weeks'}: ${V.map(f).join(', ')}">${V.length>1?`<polyline points="${pt.map(q=>q.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`:`<path d="M0 17H100" stroke="var(--line)" stroke-width="2" vector-effect="non-scaling-stroke"/>`}</svg></li>`}).join('')}</ul>`;
 }
 
 // Pieces
@@ -240,13 +314,27 @@ function strategy(v){
   const d=s=>{const t=String(g(s).detail),o=old?.find(r=>r.section==s);return old&&o&&String(o.detail)!==t?`<mark>${esc(t)}</mark>`:esc(t)};
   return`<p class="say">${d('Position')}</p>${v>1||/owner/i.test(g('Why this version').detail)?`<p><strong>Version ${v}.</strong> <span class="s">${esc(g('Why this version').detail)}</span></p>${v>1&&brief().mode=='demo'?`<p class="sm s">${SIM} The facts and market research are real, with sources in the spreadsheet. The weekly results behind this change are demo numbers.</p>`:''}`:''}<div class="three">${['Audience','Four-week goal','Insight','Not doing'].filter(s=>g(s).detail).map(s=>`<div><h3>${{Audience:'Who to win first',Insight:'The opening'}[s]||s}</h3><p class="s">${d(s)}</p></div>`).join('')}</div><div><h3>What we will say</h3><ul class="three" style="margin-top:8px">${R.filter(r=>r.section=='Message').map(r=>`<li style="margin:0"><span>${old&&!old.some(o=>o.item===r.item)?`<mark>${esc(r.item)}</mark>`:esc(r.item)}</span><p class="s sm">${esc(r.detail)}</p></li>`).join('')}</ul></div>`;
 }
-const CONN={'Google Analytics':'analytics',Instagram:'instagram',Stripe:'stripe'};
+const CONN={'Google Analytics':'analytics',Stripe:'stripe'};
 function tiles(w){
   const M=wk('Metrics',w).filter(r=>r.metric!='headline'),miss=Object.keys(CONN).filter(s=>!M.some(r=>r.source==s));
   const any=M.some(r=>sim(r.note));
   return`<div>${any?`<p class="sm s" style="margin-bottom:10px">${SIM} These results are demo numbers, not real ones.</p>`:''}<ul class="kp">${M.map(r=>{const none=r.value===''||r.value==null,n=String(r.metric),money=/revenue|mrr/i.test(n)&&!isNaN(Number(r.value));
-    const key=CONN[r.source],off=none&&(!key||!D.connections?.[key]);
+    const key=CONN[r.source],off=none&&key&&!D.connections?.[key];
     return`<li><span class="sm s">${esc(n.charAt(0).toUpperCase()+n.slice(1))}</span><strong class="${none?'none':''}">${none?(off?'Not connected':'No data yet'):esc((money?'$':'')+(isNaN(Number(r.value))?r.value:num(Number(r.value))))}</strong><span class="sm s">${esc(r.source)}${r.note&&!/^simulated\.?$/i.test(r.note)?'. '+esc(r.note):''}</span></li>`}).concat(miss.map(s=>`<li><span class="sm s">${s}</span><strong class="none">${D.connections?.[CONN[s]]?'No data yet':'Not connected'}</strong></li>`)).join('')}</ul></div>`;
+}
+// How the business moved in one reviewed week
+function growth(w){
+  let G=wk('Growth',w);
+  if(!G.length&&S('Business').some(r=>sim(r.note))){ // demo weeks reviewed before these were saved: one point was added per review
+    const back=Math.max(...S('Metrics').map(r=>Number(r.week)))-w;
+    G=BIZ.map(([metric])=>{const R=S('Business').filter(r=>r.metric==metric),i=R.length-1-back;return{metric,value:R[i]?.value??'',previous:R[i-1]?.value??'',note:R[i]?.note??''}});
+  }
+  const any=G.some(r=>sim(r.note));
+  return`<div class="gr"><p class="sm"><strong>Growth in week ${w}</strong> ${any?SIM:''}</p><ul>${BIZ.map(([m,label])=>{
+    const g=G.find(r=>r.metric==m),$=m=='mrr'?'$':'',n=v=>$+Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:2});
+    if(!g||!has(g.value))return`<li><span class="sm s">${label}</span><b class="s">Not measured</b><span class="sm s">${m=='followers'?'Muse had not reported':CN[SRC[m]].name+(D.connections[SRC[m]]?'':' is not connected')}</span></li>`;
+    const v=Number(g.value),p=has(g.previous)?Number(g.previous):null,d=p==null?null:v-p,pct=p?` (${Math.abs(Math.round(100*d/p))}%)`:'';
+    return`<li class="${d>0?'g':d<0?'l':''}"><span class="sm s">${label}</span><b>${d==null?n(v):d==0?'No change':`${d>0?'+':'\u2212'}${n(d)}`}</b><span class="sm ${d>0?'up':d<0?'dn':'s'}">${d==null?'First week measured':d==0?`Stayed at ${n(v)}`:`${d>0?'Up':'Down'} to ${n(v)}${pct}`}</span></li>`}).join('')}</ul></div>`;
 }
 function lessons(w){
   const L=wk('Learnings',w),H={keep:['Keep','up'],test:['Test',''],change:['Change','dn']};
@@ -260,7 +348,7 @@ function gate(x){
     return`<div class="gate"><p class="sm s">${[y?`${y} ${y==1?'action needs':'actions need'} your own account. The text, links and people are ready: open each one, then mark it done.`:'',sent?'Meta Muse posts on its own schedule, and each row updates when it replies.':'',held?'Publishing is switched off, so some posts were not sent.':'',b.mode=='demo'?'Finishing the week fills in simulated results.':b.autopilot=='on'?'Autopilot reviews the week seven days after it was approved.':'Finish the week when you want the results reviewed.'].filter(Boolean).join(' ')}</p><button type="button" class="b hot" data-a="approve" ${dis}>Finish the week</button></div>`}
   if(ask==x.id)return`<div class="gate"><label style="flex:1 1 100%">What should change?<textarea id="ask" placeholder="For example: aim at small business owners"></textarea></label><button type="button" class="b go" data-a="change" ${dis}>Send to the team</button><button type="button" class="b" data-a="ask">Cancel</button></div>`;
   const fl=x.k=='plan'?wk('Actions',x.w).filter(r=>r.status=='flagged').length:0;
-  return`<div class="gate"><p class="sm s">${fl?`${fl} ${fl==1?'action has':'actions have'} a claim we could not confirm. Open it before you approve.`:x.k=='plan'?(D.connections.publishing?'Approving publishes the blog and opens a pull request for Meta Muse with the Reel, post, follows and comments. Anyone can see it on GitHub.':'Publishing is off, so approving sends nothing out.')+' Open any action to see exactly what it says.':(S('Style').length?'Approving covers the strategy and the branding above. Week 1 is planned next.':'Approving starts the plan for week 1.')}</p><button type="button" class="b" data-a="ask" data-id="${x.id}">Ask for a change</button><button type="button" class="b hot" data-a="approve" ${dis}>${x.k=='plan'?'Approve and start':'Approve strategy'}</button></div>`;
+  return`<div class="gate"><p class="sm s">${fl?`${fl} ${fl==1?'action has':'actions have'} a claim we could not confirm. Open it before you approve.`:x.k=='plan'?(D.connections.publishing?'Approving publishes the blog and opens a pull request for Meta Muse with the Reel, post, follows and comments. Anyone can see it on GitHub.':'Publishing is off for this business, so approving sends nothing out.')+' Open any action to see exactly what it says.':(S('Style').length?'Approving covers the strategy and the branding above. Week 1 is planned next.':'Approving starts the plan for week 1.')}</p>${x.k=='plan'&&!D.connections.publishing&&D.connections.canPublish?'<button type="button" class="b" data-a="connect" data-id="publishing">Turn on publishing</button>':''}<button type="button" class="b" data-a="ask" data-id="${x.id}">Ask for a change</button><button type="button" class="b hot" data-a="approve" ${dis}>${x.k=='plan'?'Approve and start':'Approve strategy'}</button></div>`;
 }
 function card(x){
   if(x.k=='branding'&&(x.s=='done'||x.s=='unset'))return styleCard();
@@ -273,9 +361,10 @@ function card(x){
     const main=x.k=='branding'?'':x.k=='research'?(live||!S('Facts').length?'':research()):x.k=='strategy'?strategy(maxV()):x.k=='plan'?(x.w>1?`${T}${trends(x.w)}`:T):x.k=='do'?T+pulls(x.w):T+(live?'':tiles(x.w)+lessons(x.w));
     body=`<div class="bd">${live?team(x):''}${x.s=='error'?`<div class="err" role="alert">${esc(D.job.error)}</div>`:''}${main}${live?'':history(x)}${x.s=='ready'?gate(x):''}${x.s=='error'||x.s=='paused'?`<div class="gate"><p class="sm s">Finished work is saved, so nothing is done twice.</p><button type="button" class="b hot" data-a="run" ${busyPost?'disabled':''}>${x.s=='error'?'Try again':'Continue'}</button></div>`:''}</div>`;
   }
+  if(x.k=='review'&&done)body=growth(x.w)+body;
   return(done?`<button type="button" class="hd" data-o="${x.id}" aria-expanded="${!!open[x.id]}">${head}</button>`:`<div class="hd">${head}</div>`)+body;
 }
-const endCard=()=>{const v=maxV();return`<div class="hd">${ic('done')}<div><h2>Two weeks done</h2><span class="s sm">The demo stops here. A live campaign keeps going every week.</span></div></div><div class="bd">${strategy(v)}<div class="gate"><p class="sm s">Every step, decision and result is in the spreadsheet.</p><a class="b" href="#">Start another campaign</a><a class="b go" href="/sheet/${encodeURIComponent(slug)}" download>Open spreadsheet</a></div></div>`};
+const endCard=()=>{const v=maxV();return`<div class="hd">${ic('done')}<div><h2>Two weeks done</h2><span class="s sm">The demo stops here. A live campaign keeps going every week.</span></div></div><div class="bd">${strategy(v)}<div class="gate"><p class="sm s">Every step, decision and result is in the spreadsheet.</p><a class="b" href="#">Start another campaign</a>${sheetBtn('go')}</div></div>`};
 
 // Patch one element without losing focus, typed text or scroll position
 function put(el,html){
@@ -291,6 +380,8 @@ function draw(){
   const b=brief(),L=steps(),on=b.autopilot=='on';
   $('auto').setAttribute('aria-checked',on);$('who').textContent=b.name||slug;document.title=(b.name||slug)+' | Main Street CMO';
   $('xl').href='/sheet/'+encodeURIComponent(slug);
+  const gs=sheetBtn('mini');if($('gs').dataset.h!=gs){$('gs').dataset.h=gs;$('gs').innerHTML=gs}
+  $('gn').textContent=D.sheet?.error||(D.sheet?.url?'Updates by itself after each step.':'');
   $('mode').textContent=on?'Autopilot is on. Steps run and content is published without asking you. Actions that need your own account wait in your list.':'You approve the strategy and each week before anything is published.';
   put($('rail'),L.map(x=>`<li class="${x.s}" ${!['done','wait','unset'].includes(x.s)?'aria-current="step"':''}>${ic(x.s)}<div><b>${title(x)}</b><small>${{done:'Done',work:'Working',ready:'Needs you',error:'Stopped',paused:'Paused',unset:'Not set'}[x.s]||''}</small>${x.k=='do'?prs(x.w).map(r=>`<small class="prl ${prState(r)}">${svg(prState(r))}PR #${esc(r.number)} ${PR[prState(r)].toLowerCase()}</small>`).join(''):''}</div></li>`).join(''));
   {const h=biz(),e=$('biz'),l=e.querySelector('ul')?.scrollLeft;e.hidden=!h;put(e,h);if(l)e.querySelector('ul').scrollLeft=l}
@@ -305,6 +396,7 @@ function draw(){
     const r=$('rail').querySelector('[aria-current]');if(r&&$('rail').scrollWidth>$('rail').clientWidth)$('rail').scrollLeft=r.offsetLeft-30;
   }
   const c=L.find(x=>!['done','wait','unset'].includes(x.s)),say=c?`${title(c)}: ${{work:'working',ready:'needs your review',error:'stopped',paused:'paused'}[c.s]}`:'Campaign finished';if($('live').textContent!=say)$('live').textContent=say;
+  {const[m,t]=pal(c);put($('pal'),`${sunny(m)}<div class="bub"><p>${esc(t)}</p>${c?`<button type="button" class="b mini" data-a="jump" data-id="${c.id}">Show me</button>`:''}</div>`)}
   drawDialog();
 }
 
@@ -361,6 +453,9 @@ async function post(path,body,ok){
   busyPost=false;draw();drawDialog();await poll();
 }
 const ACT={
+  jump:b=>$('c-'+b.dataset.id)?.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}),
+  connect:b=>openConnect(b.dataset.id),
+  cxshut:()=>{cxKey='';$('cx').close();$('cx').innerHTML=''},
   approve:()=>post('/approve',{},()=>{ask='';draft=''}),
   run:()=>post('/run',{}),
   ask:b=>{ask=ask?'':b.dataset.id;draw();$('ask')?.focus()},
@@ -377,7 +472,7 @@ async function route(){
   $('feed').replaceChildren();$('rail')._h='';$('start').hidden=!!h;$('run').hidden=!h;$('biz').hidden=true;$('biz')._h='';scrollTo(0,0);
   if(h){$('who').textContent='Opening';return poll()}
   document.title='Main Street CMO';hint();
-  try{const{campaigns}=await api('');$('past').hidden=!campaigns.length;$('list').innerHTML=campaigns.map(c=>`<li><a class="b" href="#${encodeURIComponent(c.slug)}">${esc(c.name||c.slug)}</a></li>`).join('')}catch(e){toast(e.message)}
+  try{const{campaigns,demo}=await api('');$('demo').hidden=!demo;if(demo){$('demo').href='#'+encodeURIComponent(demo.slug);$('demo').innerHTML=`${sunny('happy')}<span><b>Demo mode</b><span class="s sm">Open ${esc(demo.name)}, already set up with its own accounts</span></span><span class="tag ready">Open</span>`}$('past').hidden=!campaigns.length;$('list').innerHTML=campaigns.map(c=>`<li><a class="b" href="#${encodeURIComponent(c.slug)}">${esc(c.name||c.slug)}</a></li>`).join('')}catch(e){toast(e.message)}
 }
 const hint=()=>{$('auto').setAttribute('aria-checked',startAuto);$('hint').textContent=startAuto?'Autopilot is on: steps run and content is published without asking you.':"You approve the strategy and each week's plan. Turn on Autopilot to let it run without asking."};
 document.addEventListener('click',e=>{
@@ -399,9 +494,9 @@ document.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k&&open[k]
 document.addEventListener('keydown',e=>{if(e.target.id=='slides'&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();e.target.scrollBy({left:(e.key=='ArrowRight'?1:-1)*e.target.clientWidth})}});
 $('d').addEventListener('close',()=>{$('d').innerHTML='';dlg=null});
 $('f').addEventListener('submit',async e=>{e.preventDefault();$('sub').disabled=true;
-  try{const r=await api('',{website:$('website').value.trim(),name:$('name').value.trim(),location:$('location').value.trim(),goal:$('goal').value,autopilot:startAuto,demo:$('demo').checked,style:$('guide').value.trim()});$('f').reset();location.hash=encodeURIComponent(r.slug)}catch(x){toast(x.message)}
+  try{const r=await api('',{website:$('website').value.trim(),name:$('name').value.trim(),location:$('location').value.trim(),goal:$('goal').value,autopilot:startAuto,style:$('guide').value.trim()});$('f').reset();location.hash=encodeURIComponent(r.slug)}catch(x){toast(x.message)}
   $('sub').disabled=false});
 addEventListener('hashchange',route);
-$('hero').innerHTML='<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#ff7a3d"/><stop offset=".75" stop-color="#ffd08a"/></linearGradient></defs><rect width="400" height="600" fill="url(#g)"/><circle cx="285" cy="190" r="98" fill="#fff3d6" opacity=".16"/><circle cx="285" cy="190" r="56" fill="#fff3d6"/><path d="M0 360Q90 270 190 335T400 300V600H0z" fill="#c2401c" opacity=".62"/><path d="M0 410Q120 330 230 410T400 385V600H0z" fill="#c2401c"/><path d="M0 490Q100 410 220 470T400 440V600H0z" fill="#7d2216"/><path d="M0 545Q140 490 260 540T400 520V600H0z" fill="#3b100f"/></svg><p class="q1">It researches, plans, posts and learns. You say yes.</p>';
+$('hero').innerHTML='<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#ff7a3d"/><stop offset=".75" stop-color="#ffd08a"/></linearGradient></defs><rect width="400" height="600" fill="url(#g)"/><circle cx="200" cy="270" r="170" fill="#fff3d6" opacity=".2"/><path d="M0 360Q90 270 190 335T400 300V600H0z" fill="#c2401c" opacity=".62"/><path d="M0 410Q120 330 230 410T400 385V600H0z" fill="#c2401c"/><g class="sun wave" transform="translate(74 158) scale(2.1)">'+sunG('wave')+'</g><path d="M0 490Q100 410 220 470T400 440V600H0z" fill="#7d2216"/><path d="M0 545Q140 490 260 540T400 520V600H0z" fill="#3b100f"/></svg><p class="q1">Hi, I am Sunny. I plan, post and learn. You say yes.</p>';
 route();
 }</script></body></html>

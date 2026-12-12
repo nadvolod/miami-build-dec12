@@ -5,9 +5,11 @@ import path from "node:path";
 import { parseEnv } from "node:util";
 import { changeAction, changeStep, log, readStyle, redraw, run } from "./agent.ts";
 import { readPull } from "./github.ts";
+import { connectSheet, sheetState, syncSheet } from "./sheets.ts";
 import { COLOURS, isFont, isHex, setStyle, styleOf } from "./style.ts";
-import { connections, pullBusiness } from "./metrics.ts";
-import { approve, autopilotMayPass, brief, create, currentWeek, DATA_DIR, fileFor, list, load, nextStep, setBrief, slugify, update } from "./store.ts";
+import { connect, connections, siteId } from "./connect.ts";
+import { addFollowers, pullBusiness } from "./metrics.ts";
+import { approve, autopilotMayPass, brief, create, currentWeek, DATA_DIR, fileFor, isDemo, list, load, nextStep, setBrief, slugify, update } from "./store.ts";
 
 // This file wins over the shell, which node --env-file does not do: a stale key there would break every run.
 if (existsSync(".env.local")) Object.assign(process.env, parseEnv(readFileSync(".env.local", "utf8")));
@@ -37,14 +39,20 @@ function start(slug: string, work: () => Promise<void>) {
       console.error(e);
       job.error = e instanceof Error ? e.message : String(e);
     })
-    .finally(() => (job.busy = false));
+    .finally(() => {
+      job.busy = false;
+      void syncSheet(slug);
+    });
 }
 
 async function api(req: IncomingMessage, res: ServerResponse, [slug, action]: string[]) {
   if (req.method === "GET") {
-    if (!slug) return json(res, { campaigns: await Promise.all((await list()).map(async (s) => ({ slug: s, name: brief(await load(s)).name }))) });
+    if (!slug) {
+      const campaigns = await Promise.all((await list()).map(async (s) => ({ slug: s, name: brief(await load(s)).name })));
+      return json(res, { campaigns, demo: campaigns.find((c) => c.slug === process.env.DEMO_CAMPAIGN) });
+    }
     const c = await load(slug);
-    return json(res, { sheets: c, next: nextStep(c), week: currentWeek(c), job: jobs.get(slug) ?? { busy: false, error: "" }, connections: connections() });
+    return json(res, { sheets: c, next: nextStep(c), week: currentWeek(c), job: jobs.get(slug) ?? { busy: false, error: "" }, connections: connections(brief(c).website), sheet: sheetState(slug, c) });
   }
   if (req.method !== "POST") return json(res, { error: "Not allowed" }, 405);
   // A JSON body forces a CORS preflight, so other websites cannot post here.
@@ -92,6 +100,16 @@ async function api(req: IncomingMessage, res: ServerResponse, [slug, action]: st
       await log(slug, nextStep(c), "You", `Finished: ${c.Actions.find((a) => a.id === text("id"))!.action}`);
       break;
     }
+    case "connections": {
+      const { website } = brief(await load(slug));
+      await connect(website, text("source"), { key: text("key"), property: text("property"), file: text("file") });
+      await refresh(website);
+      return json(res, { ok: true, connections: connections(website) });
+    }
+    case "sheet":
+      free(slug);
+      await connectSheet(slug, text("url"));
+      break;
     case "style": {
       free(slug);
       const at = nextStep(await load(slug));
@@ -187,6 +205,14 @@ async function followPulls(slug: string) {
           news.push(["Meta Muse", `Not done: ${a.title}`, week]);
         }
       }
+      const n = pull.numbers;
+      const seen = x.PullRequests.find((p) => p.url === url)!;
+      if (n && n.at !== seen.numbersAt && !isDemo(x)) {
+        seen.numbersAt = n.at;
+        addFollowers(x, n.at, n.followers);
+        for (const a of mine) if (a.unit === "views" && n.views[String(a.id)] !== undefined) Object.assign(a, { result: n.views[String(a.id)], resultSource: "Meta Muse" });
+        news.push(["Meta Muse", `Reported ${n.followers} followers and the views on ${Object.keys(n.views).length} posts`, week]);
+      }
       for (const [who, message, w] of news) x.Log.push({ time: new Date().toISOString(), step: "do", week: w, who, message });
     });
   }
@@ -199,6 +225,7 @@ async function tick() {
   ticking = true;
   for (const slug of await list()) {
     if (busy(slug)) continue;
+    void syncSheet(slug);
     try {
       if (process.env.GITHUB_REPO) await followPulls(slug);
       const c = await load(slug);
@@ -212,8 +239,8 @@ async function tick() {
 setInterval(tick, 20_000);
 void tick();
 
-async function refresh() {
-  for (const slug of await list()) if (!busy(slug)) await pullBusiness(slug).catch((e) => console.error(`${slug}:`, e instanceof Error ? e.message : e));
+async function refresh(website = "") {
+  for (const slug of await list()) if (!website || siteId(brief(await load(slug)).website) === siteId(website)) await pullBusiness(slug).catch((e) => console.error(`${slug}:`, e instanceof Error ? e.message : e));
 }
-setInterval(refresh, 60 * 60_000);
+setInterval(() => refresh(), 60 * 60_000);
 void refresh();

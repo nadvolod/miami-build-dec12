@@ -12,6 +12,10 @@ svg{position:absolute;inset:0;width:100%;height:100%}
 #dots i{width:14px;height:14px;border-radius:99px;background:#fff;opacity:.35}#dots i.on{opacity:1;width:44px}
 #logo{position:absolute;display:none}#logo img{display:block}
 .brand #text{color:var(--ink);font-weight:var(--weight);text-shadow:none}.brand #bar{background:color-mix(in srgb,var(--ink) 25%,transparent)}.brand #bar i,.brand #dots i{background:var(--ink)}
+.bold #art,.bold #shade,.bold #dots{display:none}
+.bold #text{font-family:Geist,"SF Pro Display","Helvetica Neue",Inter,Arial,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.94;text-shadow:none;-webkit-text-stroke:.012em currentColor;overflow-wrap:anywhere;transform-origin:50% 50%}
+.bold #text .key.box{padding:.02em .12em .02em .09em;margin:.03em 0}
+.bold #bar{height:8px;border-radius:0;background:color-mix(in srgb,var(--ink) 25%,transparent)}.bold #bar i{border-radius:0;background:var(--ink)}
 </style></head><body>
 <svg id="art" xmlns="http://www.w3.org/2000/svg"></svg><div id="shade"></div><div id="logo"></div><div id="text"></div><div id="bar"><i></i></div><div id="dots"></div>
 <script>
@@ -104,6 +108,7 @@ async function logo(src) {
 
 let B;
 window.setup = async (o) => {
+  if (o.scene === 'bold') return setupBold(o);
   S = o; const { w, h } = o; B = o.brand && palette(o.brand, o.scene); const c = B ? B.c : SCENES[o.scene] || SCENES.sunrise;
   $('art').setAttribute('viewBox', `0 0 ${w} ${h}`);
   const defs = el('defs', {});
@@ -190,4 +195,105 @@ window.seek = (t, slide) => {
   });
   $('bar').firstElementChild.style.width = p * 100 + '%';
 };
+
+// --- Bold: solid blocks of the brand's colours, huge type, hard cuts on the beat ---
+const COMMON = new Set('a about after all also am an and any are as at be because been before being but by can could did do does doing dont every for from get gets getting go going got had has have having he her here hers him his how i if im in into is isnt it its just like make me more most much my no not now of off on once one only or other our out over really she should so some than that thats the their them then there these they thing things this those through to too up us very was way we were what when where which while who why will with without would you your youre yours'.split(' '));
+const bare = (word) => word.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+/** The longest word that is not a common one; the first of them when several are as long. */
+function keyWord(words) {
+  const size = words.map((x) => [...bare(x)].length), real = size.map((n, i) => COMMON.has(bare(words[i])) ? 0 : n);
+  const from = Math.max(...real) ? real : size;
+  return from.indexOf(Math.max(...from));
+}
+const apart = (a, b) => Math.hypot(...rgb(a).map((v, i) => v - rgb(b)[i]));
+const bestInk = (on, choices = []) => choices.find((c) => c && contrast(c, on) >= 7) || ['#0b0b0d', '#ffffff', '#000000'].find((c) => contrast(c, on) >= 4.5); // black or white always reaches it
+
+/** Solid blocks that all differ, each with its text, highlight box and contrast colour, all at least 4.5 to 1. */
+function boldBlocks(b) {
+  b = b || { background: '#16130f', text: '#fff4e0', accent: '#ff5a36', secondary: '#2f49ff' };
+  const lead = b.accent || b.secondary || b.background, base = b.background || (b.text && lum(b.text) > .5 ? '#14161c' : '#ffffff');
+  const dark = lum(base) < .18 ? base : b.text && lum(b.text) < .06 ? b.text : mix(lead, '#000000', .84);
+  const light = lum(base) > .6 ? base : b.text && lum(b.text) > .6 ? b.text : mix(lead, '#ffffff', .88);
+  const used = [];
+  for (const c of [lead, dark, b.secondary, light, base, mix(lead, '#000000', .6), mix(lead, '#ffffff', .6)]) if (c && used.length < 4 && used.every((u) => apart(u, c) > 70)) used.push(c);
+  return used.map((bg) => {
+    const ink = bestInk(bg, [b.text, dark, light]), others = [lead, b.secondary, dark, light].filter((c) => c && c !== bg);
+    const tone = others.find((c) => contrast(c, bg) >= 4.5 && apart(c, ink) > 110);
+    const box = others.find((c) => contrast(c, bg) >= 3) || ink;
+    const boxInk = [lead, b.secondary, bg].find((c) => c && contrast(c, box) >= 4.5) || bestInk(box);
+    return { bg, ink, tone, box, boxInk };
+  });
+}
+
+async function setupBold(o) {
+  S = o; const { w, h } = o, b = o.brand;
+  const blocks = boldBlocks(b); S.blocks = blocks;
+  document.body.className = 'bold';
+  if (b?.font) {
+    if (b.fontData) try { document.fonts.add(await new FontFace(b.font, `url(${b.fontData})`, { weight: '100 900' }).load()); } catch {}
+    $('text').style.fontFamily = `"${b.font}",Geist,"SF Pro Display","Helvetica Neue",Inter,Arial,sans-serif`;
+  }
+  const left = w * .075, width = o.video ? w * .79 : w * .85;
+  S.chips = b?.logoData ? await boldLogo(b.logoData, left) : null;
+  S.area = { left: left + 12, width: width - 24, top: h * (o.video ? (S.chips ? .205 : .15) : (S.chips ? .15 : .075)), bottom: h * (o.video ? .735 : .9) };
+  Object.assign($('bar').style, { left: left + 'px', width: width + 'px', top: h * (o.video ? .763 : .938) + 'px' });
+  Object.assign($('text').style, { left: S.area.left + 'px', width: S.area.width + 'px' });
+  window.seek = seekBold;
+}
+
+/** A small logo. Returns the backing it needs on each block so that it never disappears. */
+async function boldLogo(src, left) {
+  const img = new Image(); img.src = src;
+  try { await img.decode(); } catch { return; }
+  const { w, h } = S, iw = img.naturalWidth || 300, ih = img.naturalHeight || 150, k = Math.min(w * .22 / iw, w * .07 / ih), pad = w * .013;
+  const cv = document.createElement('canvas'); cv.width = 120; cv.height = Math.max(1, Math.round(120 * ih / iw));
+  const g = cv.getContext('2d'); g.drawImage(img, 0, 0, cv.width, cv.height);
+  const px = g.getImageData(0, 0, cv.width, cv.height).data, ls = [];
+  for (let i = 0; i < px.length; i += 4) if (px[i + 3] > 128) ls.push(lumOf([px[i], px[i + 1], px[i + 2]]));
+  if (!ls.length) return;
+  const lost = (back) => ls.filter((l) => ratio(l, back) < 2).length / ls.length;
+  Object.assign(img.style, { width: iw * k + 'px', height: ih * k + 'px' });
+  Object.assign($('logo').style, { display: 'block', left: left + 'px', top: h * (S.video ? .135 : .06) + 'px', padding: pad + 'px' });
+  $('logo').replaceChildren(img);
+  return S.blocks.map(({ bg }) => lost(lum(bg)) <= .3 ? '' : lost(1) <= lost(.004) ? '#ffffff' : '#0b0b0d');
+}
+
+function showBold(i) {
+  if (i === shown) return; shown = i;
+  const { area, blocks, lines } = S, c = blocks[i % blocks.length], box = $('text'), words = lines[i].trim().split(/\s+/), key = keyWord(words);
+  document.body.style.background = c.bg; document.body.style.setProperty('--ink', c.ink); box.style.color = c.ink;
+  box.replaceChildren(...words.flatMap((word, k) => { const s = document.createElement('span'); s.textContent = word; return k ? [' ', s] : [s]; }));
+  const star = box.children[key]; star.className = 'key';
+  // On every other turn through the colours the key word is coloured instead of boxed, where that is readable.
+  if (c.tone && (i + Math.floor(i / blocks.length)) % 2 === 0) star.style.color = c.tone;
+  else { star.classList.add('box'); star.style.background = c.box; star.style.color = c.boxInk; }
+  if (S.chips) { const chip = S.chips[i % blocks.length]; $('logo').style.background = chip || 'none'; $('logo').style.marginLeft = chip ? 0 : -S.w * .013 + 'px'; }
+  for (const s of box.children) s.style.transform = '';
+  const room = area.bottom - area.top;
+  const fits = (px, whole) => { box.style.fontSize = px + 'px'; return box.offsetHeight <= room && (!whole || [...box.children].every((s) => s.offsetHeight < px * 1.5)) && box.scrollWidth <= box.clientWidth + 1; };
+  let px = 440; while (px > 56 && !fits(px, true)) px -= 4;
+  if (!fits(px, true)) { px = 150; while (px > 24 && !fits(px, false)) px -= 4; } // only a very long word is ever split
+  box.style.top = area.top + (room - box.offsetHeight) / 2 + 'px';
+}
+
+const back = (x) => { x = clamp(x) - 1; return 1 + 2.9 * x ** 3 + 1.9 * x ** 2; }; // a quick arrival with a slight overshoot
+const TILT = [-1.6, 1.3, -.9, 1.7, -1.3];
+function seekBold(t, slide) {
+  const still = slide !== undefined, i = still ? slide : Math.max(0, S.starts.findLastIndex((s) => s <= t + 1e-4));
+  showBold(i);
+  const spans = [...$('text').children], tilt = TILT[i % TILT.length];
+  $('bar').firstElementChild.style.width = (still ? (i + 1) / S.lines.length : t / S.total) * 100 + '%';
+  if (still) { $('text').style.transform = `rotate(${tilt}deg)`; return; }
+  const at = t - S.starts[i], long = (S.starts[i + 1] ?? S.total) - S.starts[i];
+  const step = [S.beat / 2, S.beat / 4].find((x) => x * spans.length <= long * .5) || long * .5 / spans.length;
+  // Every two beats the whole line nudges to a slightly different angle and size.
+  const turn = Math.floor(at / S.beat / 2 + 1e-3), k = back((at - turn * 2 * S.beat) / .2), pose = (n) => n < 0 ? [0, .9] : [tilt * (n % 2 ? -.55 : 1), n % 2 ? .965 : 1];
+  const [a, b] = [pose(turn - 1), pose(turn)];
+  $('text').style.transform = `rotate(${a[0] + (b[0] - a[0]) * k}deg) scale(${a[1] + (b[1] - a[1]) * k})`;
+  spans.forEach((s, n) => {
+    const x = (at - n * step) / .19, key = s.classList.contains('key');
+    s.style.opacity = x >= -1e-3 ? 1 : 0;
+    s.style.transform = `scale(${key ? 1.1 - .1 * back(x) : .55 + .45 * back(x)}) rotate(${(1 - back(x)) * (n % 2 ? 5 : -5)}deg)`;
+  });
+}
 </script></body></html>

@@ -21,7 +21,7 @@ You approve the strategy and each week's plan. **Autopilot** skips those approva
 
 | Action | Who finishes it |
 | --- | --- |
-| Instagram Reel, Instagram Post, Follow 10 people, Comment on 10 posts | Meta Muse, from an open GitHub pull request. The app follows it until Muse closes it |
+| Funny Reel, Value Reel, Trending Topic Reel, Crazy Viral Content (a Reel or carousel), Instagram Post, Follow 10 people, Comment on 10 posts | Meta Muse, from an open GitHub pull request. The app follows it until Muse closes it |
 | Blog Post | GitHub Pages, as soon as you approve |
 | Email, Reddit Post | You, with everything prepared |
 
@@ -42,18 +42,19 @@ npx playwright install chromium
 npm start
 ```
 
-Open http://localhost:4321. Choose **Demo mode** to see two weeks without waiting. Its results are simulated and labelled that way.
+Open http://localhost:4321. Enter a website to start a campaign. **Demo mode** on the home screen opens a campaign you already have: set `DEMO_CAMPAIGN` in `.env.local` to its name in the address bar.
 
 ## Optional connections
 
-Anything missing is shown as "not connected", never as zero.
+Press **Connect** on a number in the app to link Google Analytics or Stripe. Meta Muse reports Instagram followers and post views in each week's pull request, so there is nothing to connect. Each one is tested before it is saved, and read-only access is enough. If a business already prints its new users and MRR in a GitHub Actions log, the app can read them there instead (see `src/totals.ts`). A connection belongs to one website: every campaign for that website shares it, and no other business sees it. The keys stay on this computer, in `data/accounts/`. Anything missing is shown as "Not connected", never as zero.
+
+Press **Connect Google Sheet** and paste a link to have the app keep a Sheet up to date. It writes through the Google Sheets connector of your Claude account, so you need [Claude Code](https://claude.com/claude-code) signed in and that connector added. The app does not read changes back; to edit what the team uses, edit the Excel file.
+
+Publishing is set in `.env.local`:
 
 | Setting | What it adds |
 | --- | --- |
-| `GITHUB_REPO=owner/name` | Publishing. Needs the `gh` CLI signed in, and GitHub Pages serving `/docs` on `main` |
-| `GA4_PROPERTY_ID` | Visits and signups. Also run `gcloud auth application-default login --scopes=https://www.googleapis.com/auth/analytics.readonly,https://www.googleapis.com/auth/cloud-platform` |
-| `INSTAGRAM_ACCESS_TOKEN` | Views for each post |
-| `STRIPE_RESTRICTED_KEY` | Trials and MRR. Use a restricted key that can only read subscriptions |
+| `GITHUB_REPO=owner/name` | Lets a business publish, once you press **Turn on publishing** in its plan. Needs the `gh` CLI signed in, and GitHub Pages serving `/docs` on `main` |
 
 For Meta Muse, paste the prompt in [`MUSE.md`](./MUSE.md) once.
 
