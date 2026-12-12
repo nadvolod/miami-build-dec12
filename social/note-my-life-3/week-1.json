@@ -1,0 +1,120 @@
+[
+  {
+    "id": "note-my-life-3-w1-reel",
+    "title": "Year recap: the lesson 2026 charged you for",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "type": "reel",
+    "caption": "Before the year closes, name the one mistake you would not repeat. Note My Life sorts it into work, money, relationships or growth and brings it back once a day. Your notes are private to you. Sign up needs no card. The 30 day free trial, where sorting and daily reminders start, does. Link in bio. #yearinreview #lessonslearned #founderlife #newyearreflection",
+    "altText": "Near-black background with white bold text appearing one line at a time, with warm amber-to-orange highlights. The lines ask what mistake 2026 charged you for, invite you to write down the lesson you would not repeat, and end with the name Note My Life and its tagline.",
+    "mediaUrls": [
+      "w1-reel.mp4"
+    ],
+    "aiLabel": false
+  },
+  {
+    "id": "note-my-life-3-w1-post",
+    "title": "My latest flops, and what each one taught",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "type": "carousel",
+    "caption": "These three stories are shared anonymously on our site. Each person paid a lot for one lesson. Note My Life sorts your lessons by life area and resurfaces your past lessons once a day. Your notes are private to you. Sign up needs no card, and you can save 3 lessons before any trial. Start with the one that cost you most. Link in bio. #lessonslearned #founders #yearinreview #journaling",
+    "altText": "A five-slide carousel on a near-black background with bold white Space Grotesk text and amber-to-orange highlights on key words. Slide 1 reads: Three real flops. Years lost. Six figures gone. Slide 2: Divorce cost him 13 years. He wrote it down. Slide 3: Co-founder not full-time. Startup failed. Hard lesson. Slide 4: Crypto hack, over $100,000 gone. The lesson stays. Slide 5 asks: What did your 2026 flop teach you? The Note My Life logo sits small in a corner.",
+    "mediaUrls": [
+      "w1-post-1.png",
+      "w1-post-2.png",
+      "w1-post-3.png",
+      "w1-post-4.png",
+      "w1-post-5.png"
+    ],
+    "aiLabel": false
+  },
+  {
+    "id": "note-my-life-3-w1-follow",
+    "title": "Follow founders posting year-end lessons",
+    "platforms": [
+      "instagram"
+    ],
+    "type": "follow",
+    "targets": [
+      {
+        "url": "https://www.instagram.com/p/DgDgZVwMWPz"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DgnBRKctnzq"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DgvEM3rBaLE"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DfDxuwjO6Mr"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DVjEj76DSvF"
+      },
+      {
+        "url": "https://www.instagram.com/reel9/reel/DgpGDU6BQyK"
+      },
+      {
+        "url": "https://www.instagram.com/p/DeKTC4oDCMV"
+      },
+      {
+        "url": "https://www.instagram.com/p/DgiulcACSKu"
+      }
+    ]
+  },
+  {
+    "id": "note-my-life-3-w1-comment",
+    "title": "Comment on flops and lessons posts",
+    "platforms": [
+      "instagram"
+    ],
+    "type": "comment",
+    "targets": [
+      {
+        "url": "https://www.instagram.com/p/DgWrWgnD8S1",
+        "comment": "Posting the creative flops takes more nerve than posting the wins. Did any of these turn into a better idea later, or are they staying in the drawer?"
+      },
+      {
+        "url": "https://www.instagram.com/reel9/reel/DgpGDU6BQyK",
+        "comment": "Losing money at 17 and then facing people who were waiting to say they were right is a lot to carry. Looking back, did those people change how you chose who to tell about your next business?"
+      },
+      {
+        "url": "https://www.instagram.com/p/Df6c3LZF8hh",
+        "comment": "The Somewhere lesson, that a great product is not enough without alignment from everyone who has power over the company, gets said rarely and clearly here. When you started Holo, what did you do differently with investors and the board from day one?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/Df49_zKBIvi",
+        "comment": "\"Change the idea, not the partner\" stands out, especially paired with one owner for every decision. During the big pivot, who owned the call to pivot, or was that the one decision you made together?"
+      },
+      {
+        "url": "https://www.instagram.com/p/DgXyohYkYiW",
+        "comment": "Running out of money, co-founder fallouts and bad timing really are the same list in every market, so the framing question is fair. Do you think more founders sharing honest shutdown stories would change how the next failure gets read?"
+      },
+      {
+        "url": "https://www.instagram.com/p/Dgr2Nrgl4zx",
+        "comment": "Useful that the Carta data shows most departures in years one to three, right when people tend to skip the paperwork. Does the four-year vesting with a one-year cliff still make sense if one co-founder joins several months after the other?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/Dgb8iIJpUA1",
+        "comment": "Doing extra work before the variation is signed off is such an easy trap when you want to keep the client happy. What does your rule look like now, nothing extra starts until it is in writing?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DgmGRrgAnRQ",
+        "comment": "Whose name is on the contract deciding the tax treatment is the kind of detail nobody checks until it is too late. What should someone look for on a contract before signing so they are not surprised by the full self-employment tax?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/Dgby0kxvb2m",
+        "comment": "Seeing paid help as buying hours back instead of wasting money is a real shift. Which task did you hand off first, and how did you know it was the right one?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DfsUNVykWzt",
+        "comment": "\"They showed up at 11pm\" is exactly where most of these lessons land. Of the ones you listed, which would you most want a new owner to hear before their first payroll?"
+      }
+    ]
+  }
+]
