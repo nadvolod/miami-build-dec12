@@ -1,0 +1,120 @@
+[
+  {
+    "id": "note-my-life-3-w2-reel",
+    "title": "Things I'd never do again, by life area",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "type": "reel",
+    "caption": "Three anonymous stories from our site, each one an expensive lesson. Note My Life sorts what you learned into work, money, relationships and growth, and resurfaces your past lessons once a day. Sign up needs no card. Start with the lesson that cost you most. Link in bio. #LessonsFrom2026 #ThingsIdNeverDoAgain #FounderLessons #YearInReview",
+    "altText": "A silent text Reel on a near-black background. Bold white lines appear one at a time with amber-to-orange highlights. It opens with \"Things I'd never do again, from three real stories,\" then lists three things not to repeat: choosing a co-founder who isn't in full-time, forgetting what a costly divorce taught, and losing six figures to a crypto hack a second time. It closes with \"Write the lesson once. See it again daily\" and the name Note My Life.",
+    "mediaUrls": [
+      "w2-reel.mp4"
+    ],
+    "aiLabel": false
+  },
+  {
+    "id": "note-my-life-3-w2-post",
+    "title": "Lessons Wrapped: one 2026 lesson per area",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "type": "carousel",
+    "caption": "Three of these slides come from anonymous stories shared on our site. Each person paid for the lesson. The last slide is yours: what did 2026 teach you that you never want to learn again? Write it down once. Sign up needs no card and lets you save 3 lessons. Start the 30 day free trial, which needs a card, and Note My Life sorts lessons into work, money, relationships or growth and brings them back once a day. Your notes stay private to you. Link in bio. #LessonsFrom2026 #2026Wrapped #YearInReview #FounderLessons",
+    "altText": "A five-slide carousel on a near-black background with an amber-to-orange gradient glow, styled like a year-end Wrapped recap. Bold white grotesk text on each slide. Slide 1 reads: Your 2026 Lessons Wrapped. What did it cost? The next three slides each name a life area and a costly lesson: work, a startup failed after a not-full-time co-founder; money, a crypto hack took over $100,000; relationships, one divorce, 13 years, hundreds of thousands. The last slide, growth, asks the reader which lesson they never want twice.",
+    "mediaUrls": [
+      "w2-post-1.png",
+      "w2-post-2.png",
+      "w2-post-3.png",
+      "w2-post-4.png",
+      "w2-post-5.png"
+    ],
+    "aiLabel": false
+  },
+  {
+    "id": "note-my-life-3-w2-follow",
+    "title": "Follow founders posting LessonsFrom2026",
+    "platforms": [
+      "instagram"
+    ],
+    "type": "follow",
+    "targets": [
+      {
+        "url": "https://www.instagram.com/p/DgoZm6aEWtV"
+      },
+      {
+        "url": "https://www.instagram.com/p/DgDgZVwMWPz"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DgnBRKctnzq"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DgvEM3rBaLE"
+      },
+      {
+        "url": "https://www.instagram.com/p/Df6c3LZF8hh"
+      },
+      {
+        "url": "https://www.instagram.com/reel/Dd6K0G5yrHa"
+      },
+      {
+        "url": "https://www.instagram.com/growwithrish"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DbLTS1XD8dD"
+      }
+    ]
+  },
+  {
+    "id": "note-my-life-3-w2-comment",
+    "title": "Comment on Wrapped and never-again posts",
+    "platforms": [
+      "instagram"
+    ],
+    "type": "comment",
+    "targets": [
+      {
+        "url": "https://www.instagram.com/p/DgpD0nPMSja",
+        "comment": "'Learn from it and let it go' is the tricky pair. How do you keep the lesson once you've let the mistake go, so the same thing doesn't quietly happen again next year?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DgwGsb_tPMJ",
+        "comment": "Good to see debunked assumptions listed as milestones next to the funding rounds. Which assumption did the most founders in the community have to drop this year?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/Dgd0YncTFLw",
+        "comment": "'How much runway do we have?' as the question on repeat says a lot about the year. Did founders ask it less once the books closed faster, or is it the same worry every month?"
+      },
+      {
+        "url": "https://www.instagram.com/reel9/reel/DgpGDU6BQyK",
+        "comment": "Saying the harder part wasn't the money but the people waiting for you to fail is honest. Which lesson from that first business at 17 still shapes how you decide things now?"
+      },
+      {
+        "url": "https://www.instagram.com/p/DghYzf4G6PX",
+        "comment": "'If I were choosing today, would I still choose this?' separates money already spent from what someone actually wants. Do clients answer it more honestly when they write it down than when they say it out loud?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/Df9zlRmBUCa",
+        "comment": "'Revenue is not profit' is the one many owners only learn after a bad quarter. If someone could track just one number from day one, would you pick cash flow or margins?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DgXNn51xDuJ",
+        "comment": "The point that AI in a weak structure just pushes the weakness forward faster is a useful test for any 2027 plan. What is the first sign Sadek looks for that a structure isn't ready to scale?"
+      },
+      {
+        "url": "https://www.instagram.com/p/Dgh9gR0DSAM",
+        "comment": "A list of things you stopped doing is more useful than another list of things to start. Which one was hardest to actually stop, not just decide to stop?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DgB2oBwRn1C",
+        "comment": "'One job you hand to AI this month. Not ten. One.' is the part most people skip. For someone whose every sale still runs through them, what is a sensible first job to hand off?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/Dgutz49yj3W",
+        "comment": "Treating each shutdown as a case study is a good way to make the money spent worth something. Will each episode name the one decision that could have changed the outcome?"
+      }
+    ]
+  }
+]
