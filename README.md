@@ -7,6 +7,11 @@
 </p>
 
 <p align="center">
+  <a href="https://hire-barker.vercel.app"><img src="docs/readme/live.svg" width="260" alt="See it live at hire-barker.vercel.app"></a><br>
+  <sub>Click around a finished, simulated campaign. Nothing to install, no sign-up.</sub>
+</p>
+
+<p align="center">
   <a href="#see-it-work">Watch the video</a> &nbsp;·&nbsp;
   <a href="#the-solution">How it works</a> &nbsp;·&nbsp;
   <a href="#run-it">Run it</a> &nbsp;·&nbsp;
@@ -18,7 +23,7 @@
 <p align="center">
   <a href="https://nadvolod.github.io/miami-build-dec12/watch.html"><img src="docs/readme/poster.jpg" width="100%" alt="Play the tour of Hire Barker"></a>
   <br>
-  <sub>A short tour of the real app, with music and on-screen text. The results it shows are simulated. <a href="https://nadvolod.github.io/miami-build-dec12/watch.html">Press play</a></sub>
+  <sub>A short tour of the real app, with music and on-screen text. The results it shows are simulated. <a href="https://nadvolod.github.io/miami-build-dec12/watch.html">Press play</a>, or <a href="https://hire-barker.vercel.app">explore the live demo</a>.</sub>
 </p>
 
 ## The problem
