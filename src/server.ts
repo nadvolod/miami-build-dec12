@@ -9,7 +9,7 @@ import { connectSheet, readFollowers, sheetState, syncSheet } from "./sheets.ts"
 import { COLOURS, isFont, isHex, setStyle, styleOf } from "./style.ts";
 import { accounts, connect, connections, siteId } from "./connect.ts";
 import { addFollowers, mergeFollowers, pullBusiness } from "./metrics.ts";
-import { approve, autopilotMayPass, brief, create, currentWeek, DATA_DIR, fileFor, isDemo, list, load, nextStep, setBrief, slugify, update } from "./store.ts";
+import { approve, autopilotMayPass, brief, create, currentWeek, DATA_DIR, fileFor, isDemo, list, load, nextStep, setBrief, slugify, update, type Row } from "./store.ts";
 
 // This file wins over the shell, which node --env-file does not do: a stale key there would break every run.
 if (existsSync(".env.local")) Object.assign(process.env, parseEnv(readFileSync(".env.local", "utf8")));
@@ -71,6 +71,7 @@ async function api(req: IncomingMessage, res: ServerResponse, [slug, action]: st
       name: text("name"), website: site.toString(), location: text("location"), goal: text("goal"),
       autopilot: b.autopilot === true ? "on" : "off", mode: b.demo === true ? "demo" : "live",
     });
+    if (b.demo !== true) await keepFollowers(free, site.toString());
     if (text("style")) await update(free, (c) => setStyle(c, { notes: text("style").slice(0, 5000) }));
     start(free, () => run(free));
     return json(res, { slug: free });
@@ -254,6 +255,17 @@ async function refreshFollowers() {
       console.error(`${slug} followers:`, e instanceof Error ? e.message : e);
     }
   }
+}
+
+/** A business that starts over keeps the follower counts from its earlier campaigns. */
+async function keepFollowers(slug: string, website: string) {
+  const counts: Row[] = [];
+  for (const other of await list()) {
+    const c = await load(other);
+    if (other !== slug && !isDemo(c) && siteId(brief(c).website) === siteId(website)) counts.push(...c.Business.filter((b) => b.metric === "followers" && b.value !== ""));
+  }
+  const rows = [...new Map(counts.map((b) => [b.weekEnding, b])).values()].sort((a, b) => String(a.weekEnding).localeCompare(String(b.weekEnding)));
+  if (rows.length) await update(slug, (c) => void c.Business.push(...rows));
 }
 
 async function refresh(website = "") {
