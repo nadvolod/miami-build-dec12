@@ -21,9 +21,9 @@
 ## See it work
 
 <p align="center">
-  <a href="https://nadvolod.github.io/miami-build-dec12/watch.html"><img src="docs/readme/poster.jpg" width="100%" alt="Play the tour of Hire Barker"></a>
+  <a href="https://nadvolod.github.io/miami-build-dec12/watch.html"><img src="docs/readme/poster.jpg" width="100%" alt="Play the narrated tour of Hire Barker"></a>
   <br>
-  <sub>A short tour of the real app, with music and on-screen text. The results it shows are simulated. <a href="https://nadvolod.github.io/miami-build-dec12/watch.html">Press play</a>, or <a href="https://hire-barker.vercel.app">explore the live demo</a>.</sub>
+  <sub>A 90-second narrated tour of the real app, with sound and captions. The results it shows are simulated. <a href="https://nadvolod.github.io/miami-build-dec12/watch.html">Press play</a>, or <a href="https://hire-barker.vercel.app">explore the live demo</a>.</sub>
 </p>
 
 ## The problem
