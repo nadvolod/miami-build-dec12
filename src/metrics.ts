@@ -2,7 +2,7 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { actionByName } from "./actions.ts";
-import { approvalOf, brief, isDemo, load, update, type Campaign, type Row } from "./store.ts";
+import { approvalOf, brief, DEMO_WEEKS, isDemo, load, update, type Campaign, type Row } from "./store.ts";
 
 const run = promisify(execFile);
 export const connections = () => ({
@@ -117,7 +117,7 @@ export async function pullBusiness(slug: string, newWeek = false) {
     for (const [metric, key] of BUSINESS) {
       const old = c.Business.filter((b) => b.metric === metric);
       let value = old.length ? Number(old.at(-1)!.value) : start[metric];
-      let end = old.length ? Date.parse(String(old.at(-1)!.weekEnding)) : Date.now() - WEEKS * 7 * DAY;
+      let end = old.length ? Date.parse(String(old.at(-1)!.weekEnding)) : Date.now() - (WEEKS + DEMO_WEEKS) * 7 * DAY; // the last demo week ends today
       for (let i = old.length ? WEEKS - 1 : 0; i < WEEKS; i++) {
         end += 7 * DAY;
         value = Math.max(1, Math.round(value * (metric === "followers" ? between(1.02, 1.08) : between(0.96, 1.16))));

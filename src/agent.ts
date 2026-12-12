@@ -139,7 +139,7 @@ async function research(slug: string, at: Next) {
 const Strategy = z.object({
   positioning: z.string().describe("One sentence under 25 words: for whom, what, and why this instead of the alternatives"),
   audience: z.string().describe("The single most winnable audience, under 20 words"),
-  insight: z.string().describe("The gap the research shows, naming competitors"),
+  insight: z.string().describe("The gap the research shows, naming competitors. Under 35 words"),
   goal: z.string().describe("A measurable four-week goal, under 12 words"),
   messages: z.array(z.object({ message: z.string(), proof: z.string() })).describe("Three core messages, each backed by a listed fact"),
   notDoing: z.string().describe("What to skip for now and why, under 20 words"),
@@ -311,7 +311,7 @@ async function review(slug: string, at: Next) {
       whatChanged: z.string().describe("What changed in the strategy and why, under 30 words"),
       strategy: Strategy,
     }),
-    `${context(c)}\n\n${tag("objective", c.Objectives.filter((o) => o.week === at.week))}\n\n${tag("scorecard", card)}\n\n${tag("totals", c.Metrics.filter((m) => m.week === at.week))}\n\n${tag("whole_business_by_week", c.Business)}\n\nReview week ${at.week}. Draw no lesson from an action that was not carried out or has no data. New MRR can be zero while free trials run. Give three or four learnings, with at least one of each type if the data allows, then the updated strategy. Keep the parts the numbers do not argue against.`,
+    `${context(c)}\n\n${tag("objective", c.Objectives.filter((o) => o.week === at.week))}\n\n${tag("scorecard", card)}\n\n${tag("totals", c.Metrics.filter((m) => m.week === at.week))}\n\n${tag("whole_business_by_week", c.Business)}\n\nReview week ${at.week}. Draw no lesson from an action that was not carried out or has no data. New MRR can be zero while free trials run. Give three or four learnings, with at least one of each type if the data allows, then the updated strategy. Copy every part the numbers do not argue against word for word, and change only what they do.`,
   );
   if (!r.learnings.length) throw new Error("The review came back empty. Try again.");
   await update(slug, (x) => {
