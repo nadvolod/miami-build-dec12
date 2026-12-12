@@ -1,6 +1,6 @@
 // Draws a Reel (MP4 and poster) or carousel slides (PNG) from lines of text.
 import { execFile } from "node:child_process";
-import { mkdir, mkdtemp, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
@@ -12,6 +12,55 @@ const TEMPLATE = fileURLToPath(new URL("./media.html", import.meta.url));
 const FPS = 24;
 const PAGES = 5;
 const RATE = 44_100;
+
+/** How a business looks: #rrggbb colours, the font family on its website, and a path to a local logo file. */
+export type Brand = { background: string; text: string; accent: string; secondary: string; font: string; logo?: string };
+
+const fonts = new Map<string, string>();
+/** The bold font file from Google Fonts as a data URL, or nothing when it is unknown there or we are offline. */
+async function fontData(name: string) {
+  if (fonts.has(name)) return fonts.get(name);
+  const signal = AbortSignal.timeout(4000);
+  for (const weight of [":wght@700", ""]) {
+    try {
+      const css = await fetch(`https://fonts.googleapis.com/css2?family=${encodeURIComponent(name)}${weight}`, { signal });
+      if (!css.ok) continue;
+      const url = /url\((https:\/\/fonts\.gstatic\.com\/[^)\s]+)\)/.exec(await css.text())?.[1];
+      const file = url && (await fetch(url, { signal }));
+      if (!file || !file.ok) continue;
+      const data = `data:font/ttf;base64,${Buffer.from(await file.arrayBuffer()).toString("base64")}`;
+      fonts.set(name, data);
+      return data;
+    } catch {
+      return;
+    }
+  }
+}
+
+async function logoData(file: string) {
+  try {
+    const data = await readFile(file);
+    if (data.length > 5_000_000) return;
+    const head = data.subarray(0, 12).toString("latin1");
+    const type = head.startsWith("\x89PNG") ? "png" : head.startsWith("\xff\xd8") ? "jpeg" : head.startsWith("RIFF") && head.endsWith("WEBP") ? "webp" : /<svg[\s>]/i.test(data.subarray(0, 4000).toString()) ? "svg+xml" : "";
+    return type && `data:image/${type};base64,${data.toString("base64")}`;
+  } catch {
+    return; // a missing logo must not stop the post
+  }
+}
+
+/** Keeps only what is valid. Without one usable colour, the standard look is used. */
+async function prepare(brand: Brand | undefined) {
+  if (!brand) return;
+  const colour = (c: unknown) => (/^#[0-9a-f]{6}$/i.test(String(c)) ? String(c).toLowerCase() : undefined);
+  const [background, text, accent, secondary] = [brand.background, brand.text, brand.accent, brand.secondary].map(colour);
+  if (!background && !accent && !secondary) return;
+  const name = String(brand.font ?? "").trim();
+  const font = /^[A-Za-z0-9][A-Za-z0-9 -]{0,59}$/.test(name) ? name : undefined;
+  const [fontFile, logo] = await Promise.all([font && fontData(font), brand.logo && logoData(brand.logo)]);
+  return { background, text, accent, secondary, font, fontData: fontFile, logoData: logo };
+}
+type Look = Awaited<ReturnType<typeof prepare>>;
 
 /** When each line starts, and the total length: long enough to read, always 15 to 25 seconds. */
 export function timing(lines: string[]) {
@@ -79,12 +128,12 @@ async function open(browser: Browser, w: number, h: number, options: object) {
   return page;
 }
 
-async function video(browser: Browser, tmp: string, lines: string[], scene: string) {
+async function video(browser: Browser, tmp: string, lines: string[], scene: string, brand: Look) {
   const { starts, total } = timing(lines);
   const frames = Math.round(total * FPS);
   const name = (i: number) => path.join(tmp, `${String(i).padStart(5, "0")}.jpg`);
   await Promise.all(Array.from({ length: PAGES }, async (_, k) => {
-    const page = await open(browser, 1080, 1920, { lines, scene, video: true, starts, total });
+    const page = await open(browser, 1080, 1920, { lines, scene, video: true, starts, total, brand });
     for (let i = k; i < frames; i += PAGES) {
       await page.evaluate((t) => (window as any).seek(t), i / FPS);
       await page.screenshot({ path: name(i), type: "jpeg", quality: 94 });
@@ -101,7 +150,8 @@ async function video(browser: Browser, tmp: string, lines: string[], scene: stri
   return { mp4: path.join(tmp, "out.mp4"), jpg: name(Math.min(frames - 1, Math.round(1.6 * FPS))) };
 }
 
-async function render(slug: string, id: string, lines: string[], scene: string, isVideo: boolean) {
+async function render(slug: string, id: string, lines: string[], scene: string, isVideo: boolean, look?: Brand) {
+  const brand = await prepare(look);
   const dir = path.join(DATA_DIR, "media", slug);
   await mkdir(dir, { recursive: true });
   // Beside the target, so the final rename stays on one disk.
@@ -110,12 +160,12 @@ async function render(slug: string, id: string, lines: string[], scene: string, 
   try {
     browser = await chromium.launch();
     if (isVideo) {
-      const v = await video(browser, tmp, lines, scene);
+      const v = await video(browser, tmp, lines, scene, brand);
       await rename(v.mp4, path.join(dir, `${id}.mp4`));
       await rename(v.jpg, path.join(dir, `${id}.jpg`));
       return [`${id}.mp4`, `${id}.jpg`];
     }
-    const page = await open(browser, 1080, 1350, { lines, scene, video: false });
+    const page = await open(browser, 1080, 1350, { lines, scene, video: false, brand });
     const names: string[] = [];
     for (let i = 0; i < lines.length; i++) {
       const name = `${id}-${i + 1}.png`;
@@ -133,11 +183,11 @@ async function render(slug: string, id: string, lines: string[], scene: string, 
 
 let queue: Promise<unknown> = Promise.resolve();
 
-export async function renderMedia(slug: string, id: string, lines: string[], scene: string, isVideo: boolean): Promise<string[]> {
+export async function renderMedia(slug: string, id: string, lines: string[], scene: string, isVideo: boolean, brand?: Brand): Promise<string[]> {
   if (![slug, id].every((x) => /^[a-z0-9-]+$/.test(x))) throw new Error("Invalid media name");
   const clean = lines.map((l) => l.trim()).filter(Boolean);
   if (!clean.length || clean.length > 10) throw new Error("Media needs 1 to 10 lines of text");
-  const work = () => render(slug, id, clean, scene, isVideo);
+  const work = () => render(slug, id, clean, scene, isVideo, brand);
   if (!isVideo) return work();
   const next = queue.then(work, work); // one video at a time
   queue = next.catch(() => {});

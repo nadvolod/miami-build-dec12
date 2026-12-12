@@ -29,3 +29,9 @@ test("slides are 1080 by 1350 PNG files", async () => {
   const png = readFileSync(path.join(dir, "media", "shop", names[0]));
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1080, 1350]);
 });
+
+test("a brand with bad values or missing files still renders", async () => {
+  const brand = { background: "white", text: "#111111", accent: "#e11d48", secondary: "red", font: "x'); evil", logo: "/nope.png" };
+  assert.equal((await renderMedia("shop", "brand", ["One"], "gold", false, brand)).length, 1);
+  assert.equal((await renderMedia("shop", "brand", ["One"], "gold", false, { ...brand, accent: "" })).length, 1);
+});

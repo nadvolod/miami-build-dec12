@@ -8,12 +8,14 @@ export const DATA_DIR = process.env.DATA_DIR ?? path.resolve("data");
 
 export const SHEETS = {
   Brief: ["key", "value"],
+  Style: ["key", "value"],
   Facts: ["fact", "source"],
   Sources: ["week", "kind", "query", "title", "url", "date", "snippet"],
   Trends: ["week", "name", "url", "date", "fit", "decision", "why"],
   Strategy: ["version", "section", "item", "detail"],
   Objectives: ["week", "objective", "targetViews", "targetSignups"],
   Actions: ["id", "week", "action", "title", "why", "hypothesis", "inspiredBy", "target", "unit", "doneBy", "status", "result", "resultSource", "text", "link", "media", "check", "postUrl", "pr", "data"],
+  PullRequests: ["number", "week", "state", "title", "reports", "url", "checkedAt"],
   Metrics: ["week", "source", "metric", "value", "note", "pulledAt"],
   Business: ["weekEnding", "metric", "source", "value", "note"],
   Learnings: ["week", "type", "insight", "evidence", "action"],
@@ -26,7 +28,7 @@ export type Row = Record<string, string | number>;
 export type Campaign = Record<SheetName, Row[]>;
 
 const WIDE = new Set(["value", "fact", "snippet", "detail", "why", "hypothesis", "text", "check", "insight", "evidence", "message", "objective"]);
-const NUMERIC = new Set(["version", "week", "target", "targetViews", "targetSignups"]);
+const NUMERIC = new Set(["version", "week", "number", "reports", "target", "targetViews", "targetSignups"]);
 // Blank means "no data"; it must never turn into a zero.
 const OPTIONAL_NUMBER = new Set(["result"]);
 
@@ -137,7 +139,7 @@ export const latestStrategy = (c: Campaign) => {
   return c.Strategy.filter((r) => r.version === v);
 };
 
-export type StepName = "research" | "strategy" | "plan" | "do" | "review";
+export type StepName = "research" | "branding" | "strategy" | "plan" | "do" | "review";
 export type Next = { step: StepName; week: number; kind: "work" | "gate" | "end" };
 export const DEMO_WEEKS = 2;
 export const isDemo = (c: Campaign) => brief(c).mode === "demo";
@@ -153,6 +155,8 @@ export function setBrief(c: Campaign, key: string, value: string) {
 /** What happens next follows from what the workbook holds; nothing else tracks progress. */
 export function nextStep(c: Campaign): Next {
   if (!c.Facts.length) return { step: "research", week: 0, kind: "work" };
+  // Campaigns from before branding existed already have a strategy, and are not sent back.
+  if (!c.Strategy.length && !c.Style.some((r) => r.key === "source" && r.value)) return { step: "branding", week: 0, kind: "work" };
   if (!c.Strategy.length) return { step: "strategy", week: 0, kind: "work" };
   if (!approvalOf(c, "strategy", 0)) return { step: "strategy", week: 0, kind: "gate" };
   const week = currentWeek(c);

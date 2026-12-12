@@ -5,6 +5,7 @@ import { z } from "zod";
 import { ACTIONS, actionByName } from "./actions.ts";
 import { publish } from "./github.ts";
 import { renderMedia } from "./media.ts";
+import { brandOf, isFont, isHex, lookAtSite, setStyle, styleOf } from "./style.ts";
 import { pullBusiness, pullMetrics } from "./metrics.ts";
 import {
   approve, autopilotMayPass, brief, currentWeek, latestStrategy, load, nextStep, update,
@@ -22,6 +23,7 @@ const SYSTEM = `You are part of the marketing team for a small business. The tea
 - State outside facts, such as statistics, only when a listed source supports them, and name the source. Prefer the organization that did the study over a site repeating it.
 - The team can only do the weekly actions. It cannot change the website or signup page, so offer that as advice to the owner, never as planned work.
 - Write like a person who knows this customer. Be specific and plain. No hype, no filler, no emoji, no em dashes.
+- Follow <style_guide>: its voice, and above all the owner's notes in it. The rules here about facts still win.
 - Borrow the format of a trend, never anyone's words, video or music. Avoid tragedies, politics and health claims.
 - Every action tests a hypothesis that its numbers could prove wrong. Small samples prove little: say "inconclusive" when that is what the numbers show.
 - Each action is measured only in its own unit: views, visits, people followed or posts commented on. Nobody records follow-backs, replies or likes, so never plan to.
@@ -31,6 +33,7 @@ const SYSTEM = `You are part of the marketing team for a small business. The tea
 // Each specialist is its own Claude agent with one job. They share facts through the workbook, not a chat.
 const TEAM = {
   Researcher: "You are the Researcher. Find what is true about the business, its market and its customers. Report only what the sources show.",
+  Designer: "You are the Designer. Describe how this business already looks and sounds, so that everything the team makes fits beside its website.",
   Strategist: "You are the Strategist. Choose the fight this business can win, and plan the week that tests it.",
   Creator: "You are a Creator. Make one piece of content that its channel's regulars would be glad to find.",
   "Fact checker": "You are the Fact checker. You did not write this and have no stake in it. Be strict about claims and leave style alone.",
@@ -38,7 +41,7 @@ const TEAM = {
 };
 type Role = keyof typeof TEAM;
 
-async function ask<T extends z.ZodType>(role: Role, schema: T, prompt: string): Promise<z.infer<T>> {
+async function ask<T extends z.ZodType>(role: Role, schema: T, prompt: string, jpeg?: string): Promise<z.infer<T>> {
   claude ??= new Anthropic();
   const res = await claude.beta.messages.parse({
     model: MODEL,
@@ -47,7 +50,13 @@ async function ask<T extends z.ZodType>(role: Role, schema: T, prompt: string): 
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default",
     output_config: { effort: "medium", format: zodOutputFormat(schema) },
-    messages: [{ role: "user", content: `Today is ${new Date().toDateString()}.\n\n${prompt}` }],
+    messages: [{
+      role: "user",
+      content: [
+        ...(jpeg ? [{ type: "image" as const, source: { type: "base64" as const, media_type: "image/jpeg" as const, data: jpeg } }] : []),
+        { type: "text", text: `Today is ${new Date().toDateString()}.\n\n${prompt}` },
+      ],
+    }],
   });
   if (res.stop_reason === "refusal") throw new Error("Claude declined this request");
   if (res.stop_reason === "max_tokens") throw new Error("The answer was cut off. Try again.");
@@ -62,7 +71,7 @@ export const log = (slug: string, at: { step: StepName; week: number }, who: str
 const context = (c: Campaign) => {
   const { autopilot, mode, ...about } = brief(c);
   return [
-    tag("brief", about), tag("facts", c.Facts),
+    tag("brief", about), tag("style_guide", styleOf(c)), tag("facts", c.Facts),
     tag("sources", c.Sources.map(({ kind, title, url, date, snippet }) => ({ kind, title, url, date, snippet: String(snippet).slice(0, 600) }))),
     tag("trends", c.Trends), tag("strategy", latestStrategy(c)), tag("learnings", c.Learnings),
   ].join("\n\n");
@@ -97,6 +106,55 @@ async function trends(slug: string, at: Next, week: number, facts?: Row[]) {
     x.Sources.push(...found.map((f) => ({ week, kind: "trend", ...f })));
   });
   await log(slug, at, "Researcher", `Kept ${rows.filter((r) => r.decision === "use").length} of ${rows.length} trends`);
+}
+
+/** Read the look and voice from the website. What the owner wrote wins over what the website shows. */
+export async function readStyle(slug: string, at: { step: StepName; week: number }) {
+  const c = await load(slug);
+  const b = brief(c);
+  const notes = styleOf(c).notes ?? "";
+  await log(slug, at, "Designer", "Matching the look and voice of your website");
+  const site = await lookAtSite(slug, b.website);
+  const hex = z.string().describe("#rrggbb");
+  const s = await ask("Designer",
+    z.object({
+      background: hex, text: hex, accent: hex.describe("#rrggbb. The colour of the main button"), secondary: hex.describe("#rrggbb. A second brand colour that goes with the accent"),
+      font: z.string().describe("The heading font's plain family name, such as Space Grotesk"),
+      voice: z.string().describe("How the copy sounds, under 30 words, with one thing it never does"),
+      look: z.string().describe("The visual style, under 20 words"),
+    }),
+    `The image shows the top of the website.\n\n${tag("website", site.measured)}\n\n${tag("owner_notes", notes || "none")}\n\nWrite this business's style guide. Use colours that are really on the page, and take the measured values over your reading of the image. Ignore cookie banners, chat bubbles and browser defaults. Where the owner's notes name a colour, font or voice, use theirs.`,
+    site.screenshot,
+  );
+  if (![s.background, s.text, s.accent, s.secondary].every(isHex)) throw new Error("The website's colours could not be read");
+  await update(slug, (x) => setStyle(x, { ...s, font: isFont(s.font) ? s.font : "", notes, logo: site.logo, source: notes ? "website and owner" : "website" }));
+}
+
+async function branding(slug: string, at: Next) {
+  try {
+    await readStyle(slug, at);
+    const s = styleOf(await load(slug));
+    await log(slug, at, "Designer", `Built the brand: ${s.font || "your font"}, ${s.accent} on ${s.background}`);
+  } catch (e) {
+    // Some websites block automated browsers. The campaign can go on in our own look, and the owner can set theirs.
+    console.error(e);
+    await log(slug, at, "Designer", "Could not read your website's style, so we use our own look for now");
+    await update(slug, (x) => setStyle(x, { source: "default" }));
+  }
+}
+
+/** Draw this week's images again in the current style. The words stay as they are. */
+export async function redraw(slug: string) {
+  const c = await load(slug);
+  const n = nextStep(c);
+  if (n.kind !== "gate" || n.step !== "plan") return;
+  for (const a of c.Actions.filter((x) => x.week === n.week && x.media)) {
+    await log(slug, n, "Studio", `Drawing again in your style: ${a.action}`);
+    const d = JSON.parse(String(a.data));
+    await renderMedia(slug, String(a.id), d.lines, d.scene, a.action === "Instagram Reel", brandOf(slug, c));
+  }
+  // The page uses this to drop the old pictures it has kept.
+  await update(slug, (x) => setStyle(x, { drawnAt: new Date().toISOString() }));
 }
 
 async function research(slug: string, at: Next) {
@@ -262,7 +320,7 @@ async function prepare(slug: string, at: Next, c: Campaign, a: Row, change?: str
   let media: string[] = [];
   if (draft.lines) {
     await log(slug, at, "Studio", a.action === "Instagram Reel" ? "Rendering the Reel" : "Rendering the slides");
-    media = await renderMedia(slug, String(a.id), draft.lines, draft.scene, a.action === "Instagram Reel");
+    media = await renderMedia(slug, String(a.id), draft.lines, draft.scene, a.action === "Instagram Reel", brandOf(slug, await load(slug)));
   }
   await update(slug, (x) => {
     const row = x.Actions.find((r) => r.id === a.id);
@@ -284,6 +342,9 @@ async function doWeek(slug: string, at: Next) {
           if (a.doneBy === "Meta Muse") a.pr = pr.url;
           a.status = a.doneBy === "GitHub" ? "done" : "sent";
           if (a.doneBy === "GitHub") a.postUrl = pr.pages[String(a.id)];
+        }
+        if (pr.number && !x.PullRequests.some((p) => p.url === pr.url)) {
+          x.PullRequests.push({ number: pr.number, week: at.week, state: "open", title: `For Meta Muse: week ${at.week}`, reports: 0, url: pr.url, checkedAt: new Date().toISOString() });
         }
       });
       await log(slug, at, "GitHub", `${pr.number ? `Pull request #${pr.number} is open for Meta Muse. ` : ""}Published and handed over: ${forGitHub.map((a) => a.action).join(", ")}`);
@@ -323,7 +384,7 @@ async function review(slug: string, at: Next) {
   });
 }
 
-const WORK: Record<StepName, (slug: string, at: Next, change?: string) => Promise<void>> = { research, strategy, plan, do: doWeek, review };
+const WORK: Record<StepName, (slug: string, at: Next, change?: string) => Promise<void>> = { research, branding, strategy, plan, do: doWeek, review };
 
 /** Work until a person is needed, or keep going on Autopilot. */
 export async function run(slug: string) {

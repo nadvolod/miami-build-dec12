@@ -9,6 +9,7 @@ Built at the Claude Community x Tavily Build Day in Miami, December 12, 2026.
 | Agent | Job |
 | --- | --- |
 | Researcher | Reads the website, competitors, customer complaints and this week's trends with Tavily |
+| Designer | Builds the brand from a look at the website: colours, font, logo and voice. Your own style guide wins |
 | Strategist | Chooses who to win first and plans the week |
 | Creators | Make each action, all working at the same time |
 | Fact checker | Checks every claim against the website. It did not write the content |
@@ -20,7 +21,7 @@ You approve the strategy and each week's plan. **Autopilot** skips those approva
 
 | Action | Who finishes it |
 | --- | --- |
-| Instagram Reel, Instagram Post, Follow 10 people, Comment on 10 posts | Meta Muse, from an open GitHub pull request, which Muse closes when done |
+| Instagram Reel, Instagram Post, Follow 10 people, Comment on 10 posts | Meta Muse, from an open GitHub pull request. The app follows it until Muse closes it |
 | Blog Post | GitHub Pages, as soon as you approve |
 | Email, Reddit Post | You, with everything prepared |
 
