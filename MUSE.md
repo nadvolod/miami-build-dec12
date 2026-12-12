@@ -2,7 +2,7 @@
 
 Paste the prompt below into Meta Muse once. Before you do, replace the two account names in angle brackets.
 
-When the owner approves a week, Main Street CMO opens one pull request titled "For Meta Muse". It holds the posts, the people to follow, the comments to make, and step-by-step instructions. Muse does the work, reports in comments on the pull request, then closes it. The app reads those comments.
+When the owner approves a week, Hire Barker opens one pull request titled "For Meta Muse". It holds the posts, the people to follow, the comments to make, and step-by-step instructions. Muse does the work, reports in comments on the pull request, then closes it. The app reads those comments.
 
 The app accepts a comment only from the owner of this repository, so Muse must use that GitHub account. If another Muse task posts to the same accounts, the limit of one post a day covers both: pause that task, or use a test account.
 

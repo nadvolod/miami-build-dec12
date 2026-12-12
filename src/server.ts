@@ -173,7 +173,7 @@ createServer(async (req, res) => {
   } catch (e) {
     if (!res.headersSent) json(res, { error: e instanceof Error ? e.message : "Something went wrong" }, 400);
   }
-}).listen(PORT, "127.0.0.1", () => console.log(`Main Street CMO: http://localhost:${PORT}`));
+}).listen(PORT, "127.0.0.1", () => console.log(`Hire Barker: http://localhost:${PORT}`));
 
 /** Follow each pull request until it is closed, and record what Muse reported. */
 async function followPulls(slug: string) {
