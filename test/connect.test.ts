@@ -36,8 +36,8 @@ test("a full secret key is never sent or saved", async () => {
 
 test("a refused key is not saved", async () => {
   answer(401);
-  await assert.rejects(connect("instagram", { key: "x".repeat(30) }), /refused this token/);
-  assert.equal(connections().instagram, false);
+  await assert.rejects(connect("stripe", { key: "rk_test_bad" }), /refused this key/);
+  assert.equal(connections().stripe, false);
 });
 
 test("Google Analytics needs a property number and a real key file", async () => {

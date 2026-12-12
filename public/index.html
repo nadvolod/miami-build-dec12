@@ -151,9 +151,7 @@ const CN={
   stripe:{name:'Stripe',why:'Shows free trials and MRR. The app can only read subscriptions, and cannot move money.',
     steps:()=>[`Open ${a('https://dashboard.stripe.com/apikeys','API keys in Stripe')} and create a new key.`,'Choose custom permissions, not full access. Set Subscriptions to Read and leave the rest at None.','Create the key and copy it. It starts with rk_live_.'],
     fields:[['key','Restricted key','rk_live_...','secret']]},
-  instagram:{name:'Instagram',why:'Shows followers and the views on your posts. You need a Business or Creator account.',
-    steps:()=>[`Open ${a('https://developers.facebook.com/apps','your Meta apps')}. Create an app of type Business if you have none.`,'Choose Instagram, then API setup with Instagram business login.','Press Generate token next to your account, sign in, and copy the token. It lasts 60 days.'],
-    fields:[['key','Access token','','secret']]},
+  instagram:{name:'Meta Muse, weekly'},
   sheet:{name:'Google Sheet',why:'Every step, decision and result goes into your Sheet as it happens. Share its link with anyone you like.',google:1,
     steps:()=>[...(D.connections.google?[`Turn on the ${a('https://console.cloud.google.com/apis/library/sheets.googleapis.com','Google Sheets API')}.`]:KEYSTEPS(['sheets.googleapis.com','Google Sheets API'])),
       `Create a ${a('https://sheets.new','new Google Sheet')} and share it with the address below as an Editor.`,'Copy the link of the Sheet.'],
@@ -186,7 +184,7 @@ function biz(){
   return`<div><h3>Your business, week by week</h3>${B.some(r=>sim(r.note))?SIM:''}</div><ul tabindex="0" aria-label="Business metrics">${BIZ.map(([m,label])=>{
     const R=B.filter(r=>r.metric==m).slice(-8),last=R[R.length-1],prev=R[R.length-2];
     const note=last?.note&&!sim(last.note)?String(last.note):'';
-    if(!last||!has(last.value))return`<li><span class="sm s">${label}</span><strong class="none">${esc(D.connections[SRC[m]]?(note&&!/^not connected/i.test(note)?note.charAt(0).toUpperCase()+note.slice(1):'No data yet'):'Not connected')}</strong><span class="sm s">${CN[SRC[m]].name}</span>${D.connections[SRC[m]]?'':`<button type="button" class="b mini" style="margin-top:10px" data-a="connect" data-id="${SRC[m]}" aria-label="Connect ${CN[SRC[m]].name} for ${label}">Connect</button>`}</li>`;
+    if(!last||!has(last.value))return`<li><span class="sm s">${label}</span><strong class="none">${m=='followers'&&!D.connections.instagram?'Not reported yet':esc(D.connections[SRC[m]]?(note&&!/^not connected/i.test(note)?note.charAt(0).toUpperCase()+note.slice(1):'No data yet'):'Not connected')}</strong><span class="sm s">${CN[SRC[m]].name}</span>${D.connections[SRC[m]]||m=='followers'?'':`<button type="button" class="b mini" style="margin-top:10px" data-a="connect" data-id="${SRC[m]}" aria-label="Connect ${CN[SRC[m]].name} for ${label}">Connect</button>`}</li>`;
     const f=v=>(m=='mrr'?'$':'')+Number(v).toLocaleString('en-US',{maximumFractionDigits:2}),v=Number(last.value);
     const ch=prev&&has(prev.value)&&Number(prev.value)!==0?Math.round(100*(v-Number(prev.value))/Math.abs(Number(prev.value))):null;
     const V=R.filter(r=>has(r.value)).map(r=>Number(r.value)),lo=Math.min(...V),hi=Math.max(...V),pt=V.map((y,i)=>[V.length>1?i*100/(V.length-1):50,hi>lo?30-26*(y-lo)/(hi-lo):17]);

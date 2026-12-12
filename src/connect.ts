@@ -98,14 +98,6 @@ export async function connect(source: string, v: Record<string, string>) {
       throw failed(e, "Stripe refused this key. Check that Subscriptions is set to Read.");
     });
     await saveSettings({ STRIPE_RESTRICTED_KEY: key });
-  } else if (source === "instagram") {
-    const key = v.key ?? "";
-    if (!/^[\w.|-]{20,}$/.test(key)) throw new Error("Paste the whole access token");
-    const me = await json("https://graph.instagram.com/me?fields=username,followers_count", { headers: { authorization: `Bearer ${key}` } }).catch((e) => {
-      throw failed(e, "Instagram refused this token. Generate a new one and paste it here.");
-    });
-    if (!Number.isFinite(Number(me.followers_count))) throw new Error("Instagram did not share your follower count. The account must be a Business or Creator account.");
-    await saveSettings({ INSTAGRAM_ACCESS_TOKEN: key });
   } else if (source === "analytics") {
     const property = (v.property ?? "").replace(/^properties\//, "");
     if (!/^\d{6,12}$/.test(property)) throw new Error("The property ID is a number, such as 123456789. It is not the G- code.");

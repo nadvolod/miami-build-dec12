@@ -15,7 +15,7 @@ export const SHEETS = {
   Strategy: ["version", "section", "item", "detail"],
   Objectives: ["week", "objective", "targetViews", "targetSignups"],
   Actions: ["id", "week", "action", "title", "why", "hypothesis", "inspiredBy", "target", "unit", "doneBy", "status", "result", "resultSource", "text", "link", "media", "check", "postUrl", "pr", "data"],
-  PullRequests: ["number", "week", "state", "title", "reports", "url", "checkedAt"],
+  PullRequests: ["number", "week", "state", "title", "reports", "url", "checkedAt", "numbersAt"],
   Metrics: ["week", "source", "metric", "value", "note", "pulledAt"],
   Business: ["weekEnding", "metric", "source", "value", "note"],
   Learnings: ["week", "type", "insight", "evidence", "action"],

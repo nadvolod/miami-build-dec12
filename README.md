@@ -46,7 +46,7 @@ Open http://localhost:4321. Choose **Demo mode** to see two weeks without waitin
 
 ## Optional connections
 
-Press **Connect** on a number in the app to link Google Analytics, Stripe or Instagram. Each one is tested before it is saved, and read-only access is enough. The keys stay on this computer, in `.env.local` and `data/`. Anything missing is shown as "Not connected", never as zero.
+Press **Connect** on a number in the app to link Google Analytics or Stripe. Meta Muse reports Instagram followers and post views in each week's pull request, so there is nothing to connect. Each one is tested before it is saved, and read-only access is enough. The keys stay on this computer, in `.env.local` and `data/`. Anything missing is shown as "Not connected", never as zero.
 
 Press **Connect Google Sheet** to have the app keep a Sheet up to date. The app writes to the Sheet and does not read changes back; to edit what the team uses, edit the Excel file.
 

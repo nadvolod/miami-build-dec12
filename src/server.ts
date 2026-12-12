@@ -8,8 +8,8 @@ import { readPull } from "./github.ts";
 import { connectSheet, sheetState, syncSheet } from "./sheets.ts";
 import { COLOURS, isFont, isHex, setStyle, styleOf } from "./style.ts";
 import { connect, connections } from "./connect.ts";
-import { pullBusiness } from "./metrics.ts";
-import { approve, autopilotMayPass, brief, create, currentWeek, DATA_DIR, fileFor, list, load, nextStep, setBrief, slugify, update } from "./store.ts";
+import { addFollowers, pullBusiness } from "./metrics.ts";
+import { approve, autopilotMayPass, brief, create, currentWeek, DATA_DIR, fileFor, isDemo, list, load, nextStep, setBrief, slugify, update } from "./store.ts";
 
 // This file wins over the shell, which node --env-file does not do: a stale key there would break every run.
 if (existsSync(".env.local")) Object.assign(process.env, parseEnv(readFileSync(".env.local", "utf8")));
@@ -200,6 +200,14 @@ async function followPulls(slug: string) {
           Object.assign(a, { status: "held", check: r ? "Meta Muse could not post this" : "The pull request was closed without a report on this" });
           news.push(["Meta Muse", `Not done: ${a.title}`, week]);
         }
+      }
+      const n = pull.numbers;
+      const seen = x.PullRequests.find((p) => p.url === url)!;
+      if (n && n.at !== seen.numbersAt && !isDemo(x)) {
+        seen.numbersAt = n.at;
+        if (!connections().instagram) addFollowers(x, n.at, n.followers);
+        for (const a of mine) if (a.unit === "views" && n.views[String(a.id)] !== undefined) Object.assign(a, { result: n.views[String(a.id)], resultSource: "Meta Muse" });
+        news.push(["Meta Muse", `Reported ${n.followers} followers and the views on ${Object.keys(n.views).length} posts`, week]);
       }
       for (const [who, message, w] of news) x.Log.push({ time: new Date().toISOString(), step: "do", week: w, who, message });
     });

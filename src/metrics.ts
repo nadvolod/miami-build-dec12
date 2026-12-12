@@ -150,9 +150,17 @@ export async function pullBusiness(slug: string, newWeek = false) {
     }
   }
   await update(slug, (x) => {
-    const history = x.Business.filter((b) => b.metric === "followers" && b.value !== "" && Date.parse(String(b.weekEnding)) <= now - 6.5 * DAY);
-    x.Business = [...history, ...rows];
+    const connected = connections().instagram;
+    const history = x.Business.filter((b) => b.metric === "followers" && b.value !== "" && (!connected || Date.parse(String(b.weekEnding)) <= now - 6.5 * DAY));
+    x.Business = [...history, ...rows.filter((r) => connected || r.metric !== "followers" || !history.length)];
   });
+}
+
+/** Follower counts from Muse, one a week: a newer count within the same week replaces the older one. */
+export function addFollowers(c: Campaign, at: string, value: number) {
+  const time = Date.parse(at);
+  c.Business = c.Business.filter((b) => b.metric !== "followers" || (b.value !== "" && Math.abs(time - Date.parse(String(b.weekEnding))) >= 6 * DAY));
+  c.Business.push({ weekEnding: day(time), metric: "followers", source: "Meta Muse", value, note: "" });
 }
 
 export async function pullMetrics(slug: string, week: number, log: (who: string, message: string) => Promise<unknown>) {
@@ -166,10 +174,16 @@ export async function pullMetrics(slug: string, week: number, log: (who: string,
   const results: Record<string, number> = {};
   const pulledAt = new Date().toISOString();
   for (const key of Object.keys(SOURCES) as (keyof typeof SOURCES)[]) {
-    await log(SOURCES[key], `Pulling ${METRICS[key].join(" and ")}`);
+    const fromMuse = key === "instagram" && !demo && !connections().instagram;
+    const source = fromMuse ? "Meta Muse" : SOURCES[key];
+    await log(source, fromMuse ? "Reading the views it reported" : `Pulling ${METRICS[key].join(" and ")}`);
     let pulled: Pulled | undefined = fake?.[key];
     let note = demo ? "simulated" : "";
-    if (!demo) {
+    if (fromMuse) {
+      const reported = actions.filter((a) => a.unit === "views" && a.result !== "");
+      if (reported.length) pulled = { metrics: [["views", reported.reduce((n, a) => n + Number(a.result), 0)]] };
+      else note = "not reported yet";
+    } else if (!demo) {
       if (!connections()[key]) note = "not connected";
       else {
         try {
@@ -183,7 +197,7 @@ export async function pullMetrics(slug: string, week: number, log: (who: string,
     const unit = key === "instagram" ? "views" : "visits";
     for (const a of actions) if (a.unit === unit && pulled?.perAction?.[String(a.id)] !== undefined) results[String(a.id)] = pulled.perAction[String(a.id)];
     const values = new Map(pulled?.metrics);
-    for (const metric of METRICS[key]) rows.push({ week, source: SOURCES[key], metric, value: values.get(metric) ?? "", note, pulledAt });
+    for (const metric of METRICS[key]) rows.push({ week, source, metric, value: values.get(metric) ?? "", note, pulledAt });
   }
   await update(slug, (x) => {
     x.Metrics = [...x.Metrics.filter((m) => m.week !== week), ...rows];

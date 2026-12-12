@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { mrrAt } from "../src/metrics.ts";
+import { addFollowers, mrrAt } from "../src/metrics.ts";
+import { emptyCampaign } from "../src/store.ts";
 
 const at = (d: string) => Date.parse(d) / 1000;
 const sub = (o: object = {}, interval = "month", unit_amount = 1499) => ({
@@ -17,4 +18,12 @@ test("MRR leaves out trials, ended subscriptions and unpaid ones", () => {
 });
 test("MRR in the past includes a subscription that ended later", () => {
   assert.equal(mrrAt([sub({ status: "canceled", ended_at: at("2026-12-01") })], Date.parse("2026-11-20")), 14.99);
+});
+
+test("Muse's follower counts build one point a week", () => {
+  const c = emptyCampaign();
+  c.Business.push({ weekEnding: "2026-12-12", metric: "followers", value: "", note: "not connected" }, { weekEnding: "2026-12-12", metric: "visits", value: 5 });
+  for (const [at, n] of [["2026-12-12T15:00:00Z", 100], ["2026-12-14T15:00:00Z", 104], ["2026-12-21T15:00:00Z", 110]] as const) addFollowers(c, at, n);
+  assert.deepEqual(c.Business.filter((b) => b.metric === "followers").map((b) => [b.weekEnding, b.value]), [["2026-12-14", 104], ["2026-12-21", 110]]);
+  assert.equal(c.Business.length, 3);
 });
