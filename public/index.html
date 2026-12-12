@@ -70,9 +70,10 @@ thead{display:none}tr{display:grid;grid-template-columns:1fr auto;gap:8px 12px;p
 <button class="b go" id="sub" style="min-height:54px;font-size:17px">Build my marketing plan</button>
 <p class="sm s" id="hint"></p></form><div class="past" id="past" hidden><h3>Your campaigns</h3><ul id="list"></ul></div></div><div class="art" id="hero"></div></section>
 <section id="biz" aria-label="Business this week" hidden></section>
-<main id="run" hidden><div class="rail"><h3 id="who"></h3><ol id="rail" aria-label="Steps"></ol><div class="more"><p class="sm s" id="mode"></p><p style="margin-top:12px"><a class="b mini" id="xl" download>Open spreadsheet</a></p></div></div><div id="feed"></div></main>
+<main id="run" hidden><div class="rail"><h3 id="who"></h3><ol id="rail" aria-label="Steps"></ol><div class="more"><p class="sm s" id="mode"></p><p style="margin-top:12px"><span id="gs"></span></p><p class="sm s" id="gn" style="margin-top:8px"></p><p class="sm" style="margin-top:8px"><a id="xl" download>Download Excel</a></p></div></div><div id="feed"></div></main>
 <p class="sr" id="live" role="status"></p><div id="toast" role="alert" hidden></div>
 <dialog id="d" aria-labelledby="dt"></dialog>
+<dialog id="cx" aria-labelledby="cxt"></dialog>
 <script>{
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -136,6 +137,47 @@ function summary(x){
   return(wk('Metrics',x.w).find(r=>r.metric=='headline')||{}).value||'Reviewed';
 }
 
+// Connecting accounts
+const SRC={visits:'analytics',signups:'analytics',trials:'stripe',mrr:'stripe',followers:'instagram'};
+const KEYSTEPS=api=>[
+  `Turn on the ${a('https://console.cloud.google.com/apis/library/'+api[0],api[1])}. Create a project if Google asks.`,
+  `Open ${a('https://console.cloud.google.com/iam-admin/serviceaccounts','Service accounts')} in the same project and create one. It is a robot user for this app and needs no roles.`,
+  'Open it, go to Keys, choose Add key, Create new key, JSON. A file downloads.'];
+const CN={
+  analytics:{name:'Google Analytics',why:'Shows website visits and signups. The app can only read them.',google:1,
+    steps:()=>[...(D.connections.google?[`Turn on the ${a('https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com','Google Analytics Data API')}.`]:KEYSTEPS(['analyticsdata.googleapis.com','Google Analytics Data API'])),
+      'In Google Analytics, open Admin, then Access Management under Property. Add the address below as a Viewer.','Copy the number in Property settings, under Property ID.'],
+    fields:[['property','Property ID','123456789','numeric']]},
+  stripe:{name:'Stripe',why:'Shows free trials and MRR. The app can only read subscriptions, and cannot move money.',
+    steps:()=>[`Open ${a('https://dashboard.stripe.com/apikeys','API keys in Stripe')} and create a new key.`,'Choose custom permissions, not full access. Set Subscriptions to Read and leave the rest at None.','Create the key and copy it. It starts with rk_live_.'],
+    fields:[['key','Restricted key','rk_live_...','secret']]},
+  instagram:{name:'Instagram',why:'Shows followers and the views on your posts. You need a Business or Creator account.',
+    steps:()=>[`Open ${a('https://developers.facebook.com/apps','your Meta apps')}. Create an app of type Business if you have none.`,'Choose Instagram, then API setup with Instagram business login.','Press Generate token next to your account, sign in, and copy the token. It lasts 60 days.'],
+    fields:[['key','Access token','','secret']]},
+  sheet:{name:'Google Sheet',why:'Every step, decision and result goes into your Sheet as it happens. Share its link with anyone you like.',google:1,
+    steps:()=>[...(D.connections.google?[`Turn on the ${a('https://console.cloud.google.com/apis/library/sheets.googleapis.com','Google Sheets API')}.`]:KEYSTEPS(['sheets.googleapis.com','Google Sheets API'])),
+      `Create a ${a('https://sheets.new','new Google Sheet')} and share it with the address below as an Editor.`,'Copy the link of the Sheet.'],
+    fields:[['url','Link of the Sheet','https://docs.google.com/spreadsheets/d/...','url']]}
+};
+const sheetBtn=c=>D.sheet?.url?a(D.sheet.url,'Open Google Sheet','b '+c):`<button type="button" class="b ${c}" data-a="connect" data-id="sheet">Connect Google Sheet</button>`;
+let cxKey='';
+function openConnect(k){
+  const c=CN[k],mail=D.connections.google;cxKey='';
+  $('cx').innerHTML=`<button type="button" class="x" data-a="cxshut" aria-label="Close">&times;</button><form id="cxf" data-k="${k}" style="margin:0;padding:28px"><div style="padding-right:48px"><h2 id="cxt">Connect ${c.name}</h2><p class="s" style="margin-top:6px">${c.why}</p></div><ol style="display:grid;gap:8px;margin:0;padding-left:20px;list-style:decimal">${c.steps().map(x=>`<li>${x}</li>`).join('')}</ol>${c.google?`${mail?'':'<label>Google key file<input type="file" id="cxfile" accept=".json,application/json" required style="padding:12px 16px"></label>'}<p id="cxmail" class="sm" ${mail?'':'hidden'}></p>`:''}${c.fields.map(([id,l,ph,t])=>`<label>${l}<input name="${id}" required autocomplete="off" spellcheck="false" placeholder="${ph}" ${t=='secret'?'type="password"':t=='numeric'?'inputmode="numeric"':'type="url"'}></label>`).join('')}<p id="cxe" class="sm" role="alert" style="color:var(--hot)" hidden></p><div class="gate" style="margin:0"><p class="sm s">${k=='sheet'?'The key stays on this computer.':'The key is tested first and stays on this computer.'}</p><button class="b go" id="cxgo">Connect</button></div></form>`;
+  const show=m=>{$('cxmail').hidden=false;$('cxmail').innerHTML=`<strong>Share with this address:</strong> <span style="overflow-wrap:anywhere">${esc(m)}</span> <button type="button" class="b mini" data-copy="${esc(m)}">Copy</button>`};
+  if(mail)show(mail);
+  $('cxfile')?.addEventListener('change',async e=>{const f=e.target.files[0];cxKey='';$('cxe').hidden=true;if(!f)return;
+    try{cxKey=f.size<20000?await f.text():'';show(JSON.parse(cxKey).client_email||(()=>{throw 0})())}catch{cxKey='';$('cxmail').hidden=true;$('cxe').textContent='That file is not a Google key. Choose the .json file you downloaded.';$('cxe').hidden=false}});
+  $('cx').showModal();
+}
+document.addEventListener('submit',async e=>{if(e.target.id!='cxf')return;e.preventDefault();
+  const k=e.target.dataset.k,v=Object.fromEntries([...new FormData(e.target)].filter(x=>typeof x[1]=='string').map(([n,t])=>[n,t.trim()]));
+  $('cxgo').disabled=true;$('cxgo').textContent='Testing';$('cxe').hidden=true;
+  try{await api(k=='sheet'?'/'+encodeURIComponent(slug)+'/sheet':'/connections',k=='sheet'?{...v,file:cxKey}:{source:k,...v,file:cxKey});
+    cxKey='';$('cx').close();$('cx').innerHTML='';toast(CN[k].name+' is connected');poll()}
+  catch(x){if($('cxe')){$('cxe').textContent=x.message;$('cxe').hidden=false;$('cxgo').disabled=false;$('cxgo').textContent='Connect'}}
+});
+
 // Business cards
 const BIZ=[['visits','Website visits'],['signups','Signups'],['trials','Free trials'],['mrr','MRR'],['followers','Instagram followers']];
 const has=v=>v!==''&&v!=null&&!isNaN(Number(v));
@@ -144,7 +186,7 @@ function biz(){
   return`<div><h3>Your business, week by week</h3>${B.some(r=>sim(r.note))?SIM:''}</div><ul tabindex="0" aria-label="Business metrics">${BIZ.map(([m,label])=>{
     const R=B.filter(r=>r.metric==m).slice(-8),last=R[R.length-1],prev=R[R.length-2];
     const note=last?.note&&!sim(last.note)?String(last.note):'';
-    if(!last||!has(last.value))return`<li><span class="sm s">${label}</span><strong class="none">${esc(note||(last?'No data yet':'Not connected'))}</strong><span class="sm s">${esc(last?.source||'')}</span></li>`;
+    if(!last||!has(last.value))return`<li><span class="sm s">${label}</span><strong class="none">${esc(D.connections[SRC[m]]?(note&&!/^not connected/i.test(note)?note.charAt(0).toUpperCase()+note.slice(1):'No data yet'):'Not connected')}</strong><span class="sm s">${CN[SRC[m]].name}</span>${D.connections[SRC[m]]?'':`<button type="button" class="b mini" style="margin-top:10px" data-a="connect" data-id="${SRC[m]}" aria-label="Connect ${CN[SRC[m]].name} for ${label}">Connect</button>`}</li>`;
     const f=v=>(m=='mrr'?'$':'')+Number(v).toLocaleString('en-US',{maximumFractionDigits:2}),v=Number(last.value);
     const ch=prev&&has(prev.value)&&Number(prev.value)!==0?Math.round(100*(v-Number(prev.value))/Math.abs(Number(prev.value))):null;
     const V=R.filter(r=>has(r.value)).map(r=>Number(r.value)),lo=Math.min(...V),hi=Math.max(...V),pt=V.map((y,i)=>[V.length>1?i*100/(V.length-1):50,hi>lo?30-26*(y-lo)/(hi-lo):17]);
@@ -275,7 +317,7 @@ function card(x){
   }
   return(done?`<button type="button" class="hd" data-o="${x.id}" aria-expanded="${!!open[x.id]}">${head}</button>`:`<div class="hd">${head}</div>`)+body;
 }
-const endCard=()=>{const v=maxV();return`<div class="hd">${ic('done')}<div><h2>Two weeks done</h2><span class="s sm">The demo stops here. A live campaign keeps going every week.</span></div></div><div class="bd">${strategy(v)}<div class="gate"><p class="sm s">Every step, decision and result is in the spreadsheet.</p><a class="b" href="#">Start another campaign</a><a class="b go" href="/sheet/${encodeURIComponent(slug)}" download>Open spreadsheet</a></div></div>`};
+const endCard=()=>{const v=maxV();return`<div class="hd">${ic('done')}<div><h2>Two weeks done</h2><span class="s sm">The demo stops here. A live campaign keeps going every week.</span></div></div><div class="bd">${strategy(v)}<div class="gate"><p class="sm s">Every step, decision and result is in the spreadsheet.</p><a class="b" href="#">Start another campaign</a>${sheetBtn('go')}</div></div>`};
 
 // Patch one element without losing focus, typed text or scroll position
 function put(el,html){
@@ -291,6 +333,8 @@ function draw(){
   const b=brief(),L=steps(),on=b.autopilot=='on';
   $('auto').setAttribute('aria-checked',on);$('who').textContent=b.name||slug;document.title=(b.name||slug)+' | Main Street CMO';
   $('xl').href='/sheet/'+encodeURIComponent(slug);
+  const gs=sheetBtn('mini');if($('gs').dataset.h!=gs){$('gs').dataset.h=gs;$('gs').innerHTML=gs}
+  $('gn').textContent=D.sheet?.error||(D.sheet?.url?'Updates by itself as the team works.':'');
   $('mode').textContent=on?'Autopilot is on. Steps run and content is published without asking you. Actions that need your own account wait in your list.':'You approve the strategy and each week before anything is published.';
   put($('rail'),L.map(x=>`<li class="${x.s}" ${!['done','wait','unset'].includes(x.s)?'aria-current="step"':''}>${ic(x.s)}<div><b>${title(x)}</b><small>${{done:'Done',work:'Working',ready:'Needs you',error:'Stopped',paused:'Paused',unset:'Not set'}[x.s]||''}</small>${x.k=='do'?prs(x.w).map(r=>`<small class="prl ${prState(r)}">${svg(prState(r))}PR #${esc(r.number)} ${PR[prState(r)].toLowerCase()}</small>`).join(''):''}</div></li>`).join(''));
   {const h=biz(),e=$('biz'),l=e.querySelector('ul')?.scrollLeft;e.hidden=!h;put(e,h);if(l)e.querySelector('ul').scrollLeft=l}
@@ -361,6 +405,8 @@ async function post(path,body,ok){
   busyPost=false;draw();drawDialog();await poll();
 }
 const ACT={
+  connect:b=>openConnect(b.dataset.id),
+  cxshut:()=>{cxKey='';$('cx').close();$('cx').innerHTML=''},
   approve:()=>post('/approve',{},()=>{ask='';draft=''}),
   run:()=>post('/run',{}),
   ask:b=>{ask=ask?'':b.dataset.id;draw();$('ask')?.focus()},

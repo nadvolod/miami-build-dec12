@@ -1,39 +1,17 @@
 // Results come from the business's own accounts. A source without access is recorded as "not connected", never as zero.
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
 import { actionByName } from "./actions.ts";
+import { analyticsReport, connections, json } from "./connect.ts";
 import { approvalOf, brief, DEMO_WEEKS, isDemo, load, update, type Campaign, type Row } from "./store.ts";
-
-const run = promisify(execFile);
-export const connections = () => ({
-  analytics: Boolean(process.env.GA4_PROPERTY_ID),
-  instagram: Boolean(process.env.INSTAGRAM_ACCESS_TOKEN),
-  stripe: Boolean(process.env.STRIPE_RESTRICTED_KEY),
-  publishing: Boolean(process.env.GITHUB_REPO),
-  email: false,
-});
-
-async function json(url: string, init: RequestInit = {}) {
-  const res = await fetch(url, { ...init, signal: AbortSignal.timeout(20_000) });
-  // The body can repeat a token, so report only the status.
-  if (!res.ok) throw new Error(`${new URL(url).hostname} answered ${res.status}`);
-  return res.json() as Promise<any>;
-}
 
 type Pulled = { metrics: [metric: string, value: number][]; perAction?: Record<string, number> };
 
 async function analytics(slug: string, week: number, since: Date): Promise<Pulled> {
-  const { stdout } = await run("gcloud", ["auth", "application-default", "print-access-token"]);
-  const report = await json(`https://analyticsdata.googleapis.com/v1beta/properties/${process.env.GA4_PROPERTY_ID}:runReport`, {
-    method: "POST",
-    headers: { authorization: `Bearer ${stdout.trim()}`, "content-type": "application/json" },
-    body: JSON.stringify({
+  const report = await analyticsReport({
       dateRanges: [{ startDate: since.toISOString().slice(0, 10), endDate: "today" }],
       dimensions: [{ name: "sessionManualAdContent" }],
       metrics: [{ name: "sessions" }, { name: "keyEvents" }],
       dimensionFilter: { filter: { fieldName: "sessionCampaignName", stringFilter: { value: `${slug}-w${week}` } } },
-    }),
-  });
+    });
   const rows: [string, number, number][] = (report.rows ?? []).map((r: any) => [r.dimensionValues[0].value, Number(r.metricValues[0].value), Number(r.metricValues[1].value)]);
   return {
     metrics: [["visits", rows.reduce((n, r) => n + r[1], 0)], ["signups", rows.reduce((n, r) => n + r[2], 0)]],
@@ -134,12 +112,7 @@ export async function pullBusiness(slug: string, newWeek = false) {
   const series = () => Array<number>(WEEKS).fill(0);
   const live = {
     analytics: async () => {
-      const { stdout } = await run("gcloud", ["auth", "application-default", "print-access-token"]);
-      const r = await json(`https://analyticsdata.googleapis.com/v1beta/properties/${process.env.GA4_PROPERTY_ID}:runReport`, {
-        method: "POST",
-        headers: { authorization: `Bearer ${stdout.trim()}`, "content-type": "application/json" },
-        body: JSON.stringify({ dateRanges: [{ startDate: day(since.getTime()), endDate: day(now) }], dimensions: [{ name: "date" }], metrics: [{ name: "sessions" }, { name: "keyEvents" }] }),
-      });
+      const r = await analyticsReport({ dateRanges: [{ startDate: day(since.getTime()), endDate: day(now) }], dimensions: [{ name: "date" }], metrics: [{ name: "sessions" }, { name: "keyEvents" }] });
       const visits = series(), signups = series();
       for (const row of r.rows ?? []) {
         const i = bucket(row.dimensionValues[0].value.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3"));

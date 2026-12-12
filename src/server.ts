@@ -5,8 +5,10 @@ import path from "node:path";
 import { parseEnv } from "node:util";
 import { changeAction, changeStep, log, readStyle, redraw, run } from "./agent.ts";
 import { readPull } from "./github.ts";
+import { connectSheet, sheetState, syncSheet } from "./sheets.ts";
 import { COLOURS, isFont, isHex, setStyle, styleOf } from "./style.ts";
-import { connections, pullBusiness } from "./metrics.ts";
+import { connect, connections } from "./connect.ts";
+import { pullBusiness } from "./metrics.ts";
 import { approve, autopilotMayPass, brief, create, currentWeek, DATA_DIR, fileFor, list, load, nextStep, setBrief, slugify, update } from "./store.ts";
 
 // This file wins over the shell, which node --env-file does not do: a stale key there would break every run.
@@ -37,14 +39,17 @@ function start(slug: string, work: () => Promise<void>) {
       console.error(e);
       job.error = e instanceof Error ? e.message : String(e);
     })
-    .finally(() => (job.busy = false));
+    .finally(() => {
+      job.busy = false;
+      void syncSheet(slug);
+    });
 }
 
 async function api(req: IncomingMessage, res: ServerResponse, [slug, action]: string[]) {
   if (req.method === "GET") {
     if (!slug) return json(res, { campaigns: await Promise.all((await list()).map(async (s) => ({ slug: s, name: brief(await load(s)).name }))) });
     const c = await load(slug);
-    return json(res, { sheets: c, next: nextStep(c), week: currentWeek(c), job: jobs.get(slug) ?? { busy: false, error: "" }, connections: connections() });
+    return json(res, { sheets: c, next: nextStep(c), week: currentWeek(c), job: jobs.get(slug) ?? { busy: false, error: "" }, connections: connections(), sheet: sheetState(slug, c) });
   }
   if (req.method !== "POST") return json(res, { error: "Not allowed" }, 405);
   // A JSON body forces a CORS preflight, so other websites cannot post here.
@@ -52,6 +57,11 @@ async function api(req: IncomingMessage, res: ServerResponse, [slug, action]: st
   const b = await body(req);
   const text = (k: string) => String(b[k] ?? "").trim();
 
+  if (slug === "connections") {
+    await connect(text("source"), { key: text("key"), property: text("property"), file: text("file") });
+    await refresh();
+    return json(res, { ok: true, connections: connections() });
+  }
   if (!slug) {
     const id = slugify(text("name"));
     if (!id) throw new Error("Enter a business name");
@@ -92,6 +102,10 @@ async function api(req: IncomingMessage, res: ServerResponse, [slug, action]: st
       await log(slug, nextStep(c), "You", `Finished: ${c.Actions.find((a) => a.id === text("id"))!.action}`);
       break;
     }
+    case "sheet":
+      free(slug);
+      await connectSheet(slug, text("url"), text("file"));
+      break;
     case "style": {
       free(slug);
       const at = nextStep(await load(slug));
@@ -198,6 +212,7 @@ async function tick() {
   if (ticking) return;
   ticking = true;
   for (const slug of await list()) {
+    await syncSheet(slug); // also while the team works, so the sheet fills in step by step
     if (busy(slug)) continue;
     try {
       if (process.env.GITHUB_REPO) await followPulls(slug);

@@ -69,7 +69,7 @@ export const log = (slug: string, at: { step: StepName; week: number }, who: str
   update(slug, (c) => void c.Log.push({ time: new Date().toISOString(), step: at.step, week: at.week, who, message }));
 
 const context = (c: Campaign) => {
-  const { autopilot, mode, ...about } = brief(c);
+  const { autopilot, mode, sheet, ...about } = brief(c);
   return [
     tag("brief", about), tag("style_guide", styleOf(c)), tag("facts", c.Facts),
     tag("sources", c.Sources.map(({ kind, title, url, date, snippet }) => ({ kind, title, url, date, snippet: String(snippet).slice(0, 600) }))),

@@ -46,14 +46,15 @@ Open http://localhost:4321. Choose **Demo mode** to see two weeks without waitin
 
 ## Optional connections
 
-Anything missing is shown as "not connected", never as zero.
+Press **Connect** on a number in the app to link Google Analytics, Stripe or Instagram. Each one is tested before it is saved, and read-only access is enough. The keys stay on this computer, in `.env.local` and `data/`. Anything missing is shown as "Not connected", never as zero.
+
+Press **Connect Google Sheet** to have the app keep a Sheet up to date. The app writes to the Sheet and does not read changes back; to edit what the team uses, edit the Excel file.
+
+Publishing is set in `.env.local`:
 
 | Setting | What it adds |
 | --- | --- |
 | `GITHUB_REPO=owner/name` | Publishing. Needs the `gh` CLI signed in, and GitHub Pages serving `/docs` on `main` |
-| `GA4_PROPERTY_ID` | Visits and signups. Also run `gcloud auth application-default login --scopes=https://www.googleapis.com/auth/analytics.readonly,https://www.googleapis.com/auth/cloud-platform` |
-| `INSTAGRAM_ACCESS_TOKEN` | Views for each post |
-| `STRIPE_RESTRICTED_KEY` | Trials and MRR. Use a restricted key that can only read subscriptions |
 
 For Meta Muse, paste the prompt in [`MUSE.md`](./MUSE.md) once.
 
