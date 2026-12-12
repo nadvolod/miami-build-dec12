@@ -1,0 +1,126 @@
+[
+  {
+    "id": "note-my-life-3-w3-reel",
+    "title": "What a part-time co-founder taught one founder",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "type": "reel",
+    "caption": "One of the anonymous stories on our site: a founder's startup failed after they chose a co-founder who was not committed full-time. If 2026 taught you something that costly, write it down once and let it come back daily. Sign up needs no card. Daily reminders start with the 30 day free trial, which needs a card. Link in bio. #LessonsFrom2026 #FounderLessons #StartupLessons #NoteMyLife",
+    "altText": "A silent Reel on a near-black background with warm amber-to-orange gradient highlights. Six lines of bold white text appear one at a time: a question asking if your co-founder is in this full-time, a short story of a founder whose startup failed after picking a co-founder who was not, a reminder that some lessons cost too much to forget, and a prompt to write it down once and see it daily. It ends on the name Note My Life and its tagline.",
+    "mediaUrls": [
+      "w3-reel.mp4"
+    ],
+    "aiLabel": false
+  },
+  {
+    "id": "note-my-life-3-w3-post",
+    "title": "Dear Santa, I want to stop repeating this",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "type": "carousel",
+    "caption": "You already paid for these lessons. The hard part is keeping them. Note My Life sorts what you learned into work, money, relationships and growth, then resurfaces your past lessons once a day. Your notes stay private to you. Sign up needs no card, and you can save your first 3 lessons before any trial. Which lesson goes on your list? Link in bio. #LessonsFrom2026 #DearSanta #YearInReview #NoteMyLife",
+    "altText": "A five-slide carousel on a near-black background with bold white grotesk text and warm amber-to-orange gradient highlights. Slide 1 reads: Dear Santa, this year I want fewer repeats. The next three slides each name a life area in amber, Money, Work and Relationships, followed by a wish to remember a past lesson. The last slide reads: Note My Life: write it once, see it daily, with the brand logo.",
+    "mediaUrls": [
+      "w3-post-1.png",
+      "w3-post-2.png",
+      "w3-post-3.png",
+      "w3-post-4.png",
+      "w3-post-5.png"
+    ],
+    "aiLabel": false
+  },
+  {
+    "id": "note-my-life-3-w3-follow",
+    "title": "Follow founders sharing what they learned this year",
+    "platforms": [
+      "instagram"
+    ],
+    "type": "follow",
+    "targets": [
+      {
+        "url": "https://www.instagram.com/p/DgDgZVwMWPz"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DgnBRKctnzq"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DgvEM3rBaLE"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DRs56lzDTxX"
+      },
+      {
+        "url": "https://www.instagram.com/reel/Db_VaDwxEA3"
+      },
+      {
+        "url": "https://www.instagram.com/juliojrjackson/reel/DcJna6ROB8D"
+      },
+      {
+        "url": "https://www.instagram.com/reel9/reel/DgpGDU6BQyK"
+      },
+      {
+        "url": "https://www.instagram.com/reel/Db6hdeNS8dU"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DfHkmOoOFhh?hl=en"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DPMkr8GElV5"
+      }
+    ]
+  },
+  {
+    "id": "note-my-life-3-w3-comment",
+    "title": "Ask one pointed question on founder lesson posts",
+    "platforms": [
+      "instagram"
+    ],
+    "type": "comment",
+    "targets": [
+      {
+        "url": "https://www.instagram.com/p/DgqOZmAEwOI",
+        "comment": "Putting systems in place sooner and not doing everything yourself seem tied together, since doing it all is usually what leaves no time to build the systems. Which system do you wish you had set up first?"
+      },
+      {
+        "url": "https://www.instagram.com/p/DgQSMmEiHF3",
+        "comment": "\"A repeated mistake is a choice\" is a sharp line, though a lot of repeats seem to happen because the lesson faded before the same situation came back around. What helps you keep a lesson in view once the sting wears off?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/Dgn4HSEtAdA",
+        "comment": "Treating a test as a way to find problems faster, not to prove you were right, is a useful reframe. What was the one problem in the Bahamas test that no plan would have caught?"
+      },
+      {
+        "url": "https://www.instagram.com/reel9/reel/DgpGDU6BQyK",
+        "comment": "Separating the money you lost from the people waiting to say they were right is a useful split, because the second can make you want to hide the lesson instead of using it. Looking back, which of the two taught you more?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/Dgo9mQRTxCf",
+        "comment": "Building features one person asked for once is a sneaky one, because in the moment it feels like listening to customers. How do you decide now when a request is worth building?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DghLIx5TUrD",
+        "comment": "\"Write down why you started. You'll need it in month 7\" might be the most practical line on the list. What tends to happen around month 7 that makes founders lose sight of it?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DgPogUzBYIB",
+        "comment": "Not hiring just to make today easier is hard advice to follow when you are stretched thin. What sign do you look for that someone will own an outcome rather than just take tasks off your plate?"
+      },
+      {
+        "url": "https://www.instagram.com/p/DgXyohYkYiW",
+        "comment": "Moving the question away from \"why do African startups fail\" makes sense, since failure is not unique to any one region. Do you think founders learn more from their own failures or from studying other people's, given the second costs a lot less?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DgkdHxdtnKN",
+        "comment": "Not letting survival depend on one funding round is easy to agree with and hard to act on during a good quarter. What would keeping the numbers clean have looked like in practice for a company like Rocket?"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DgJ6KSLThFR",
+        "comment": "Jumping straight to execution feels productive, which is probably why skipping strategy and design is so common. What is a quick check a founder can run to know they have thought it through enough before building?"
+      }
+    ]
+  }
+]
