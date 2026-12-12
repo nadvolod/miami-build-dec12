@@ -6,20 +6,21 @@ import { approvalOf, brief, DEMO_WEEKS, isDemo, load, update, type Campaign, typ
 
 type Pulled = { metrics: [metric: string, value: number][]; perAction?: Record<string, number> };
 
-/** Signups are the website's own signup event. A site without one uses whatever its owner marked as a key event. */
-const signupsMetric = (a: Accounts) => ({ metrics: [{ name: a.signupEvent ? "eventCount" : "keyEvents" }], filter: a.signupEvent ? { filter: { fieldName: "eventName", stringFilter: { value: a.signupEvent } } } : undefined });
+/** Visits where someone stayed or looked around. Plain sessions also count robots and automated tests. */
+const VISITS = [{ name: "engagedSessions" }];
+/** Signups are the website's own signup event. Without one they stay unknown: other key events are not signups. */
+const signupFilter = (a: Accounts) => ({ filter: { fieldName: "eventName", stringFilter: { value: a.signupEvent! } } });
 
 async function analytics(a: Accounts, slug: string, week: number, since: Date): Promise<Pulled> {
   const campaign = { filter: { fieldName: "sessionCampaignName", stringFilter: { value: `${slug}-w${week}` } } };
   const common = { dateRanges: [{ startDate: since.toISOString().slice(0, 10), endDate: "today" }], dimensions: [{ name: "sessionManualAdContent" }] };
-  const s = signupsMetric(a);
   const [visits, signups] = await Promise.all([
-    analyticsReport(a, { ...common, metrics: [{ name: "sessions" }], dimensionFilter: campaign }),
-    analyticsReport(a, { ...common, metrics: s.metrics, dimensionFilter: s.filter ? { andGroup: { expressions: [campaign, s.filter] } } : campaign }),
+    analyticsReport(a, { ...common, metrics: VISITS, dimensionFilter: campaign }),
+    a.signupEvent ? analyticsReport(a, { ...common, metrics: [{ name: "eventCount" }], dimensionFilter: { andGroup: { expressions: [campaign, signupFilter(a)] } } }) : undefined,
   ]);
   const rows = (report: any): [string, number][] => (report.rows ?? []).map((r: any) => [r.dimensionValues[0].value, Number(r.metricValues[0].value)]);
   const total = (report: any) => rows(report).reduce((n, r) => n + r[1], 0);
-  return { metrics: [["visits", total(visits)], ["signups", total(signups)]], perAction: Object.fromEntries(rows(visits)) };
+  return { metrics: [["visits", total(visits)], ...(signups ? [["signups", total(signups)] as [string, number]] : [])], perAction: Object.fromEntries(rows(visits)) };
 }
 
 const MONTHLY: Record<string, number> = { day: 365 / 12, week: 52 / 12, month: 1, year: 1 / 12 };
@@ -100,7 +101,7 @@ export async function pullBusiness(slug: string, newWeek = false) {
   const ends = Array.from({ length: WEEKS }, (_, i) => day(now - (WEEKS - 1 - i) * 7 * DAY));
   const bucket = (date: string) => ends.findIndex((e) => date <= e);
   const series = () => Array<number>(WEEKS).fill(0);
-  const live = {
+  const live: Record<"analytics" | "stripe", () => Promise<Record<string, number[]>>> = {
     analytics: async () => {
       const weekly = async (metrics: object[], dimensionFilter?: object) => {
         const r = await analyticsReport(a, { dateRanges: [{ startDate: day(since.getTime()), endDate: day(now) }], dimensions: [{ name: "date" }], metrics, dimensionFilter });
@@ -111,9 +112,10 @@ export async function pullBusiness(slug: string, newWeek = false) {
         }
         return weeks;
       };
-      const s = signupsMetric(a);
-      const [visits, signups] = await Promise.all([weekly([{ name: "sessions" }]), weekly(s.metrics, s.filter)]);
-      return { visits, signups };
+      const [visits, signups] = await Promise.all([weekly(VISITS), a.signupEvent ? weekly([{ name: "eventCount" }], signupFilter(a)) : undefined]);
+      const weeks: Record<string, number[]> = { visits };
+      if (signups) weeks.signups = signups;
+      return weeks;
     },
     stripe: async () => {
       const subs = await subscriptions(a);
@@ -167,10 +169,18 @@ export function saveGrowth(c: Campaign, week: number) {
 }
 
 /** Follower counts from Muse, one a week: a newer count within the same week replaces the older one. */
-export function addFollowers(c: Campaign, at: string, value: number) {
+export function addFollowers(c: Campaign, at: string, value: number, source = "Meta Muse") {
   const time = Date.parse(at);
   c.Business = c.Business.filter((b) => b.metric !== "followers" || (b.value !== "" && Math.abs(time - Date.parse(String(b.weekEnding))) >= 6 * DAY));
-  c.Business.push({ weekEnding: day(time), metric: "followers", source: "Meta Muse", value, note: "" });
+  c.Business.push({ weekEnding: day(time), metric: "followers", source, value, note: "" });
+}
+
+/** Take the counts from Muse's Sheet that are as new as the newest one here, or newer. */
+export function mergeFollowers(c: Campaign, counts: { at: string; value: number }[]) {
+  for (const { at, value } of counts) {
+    const newest = c.Business.filter((b) => b.metric === "followers" && b.value !== "").map((b) => String(b.weekEnding)).sort().at(-1) ?? "";
+    if (at >= newest) addFollowers(c, at, value);
+  }
 }
 
 export async function pullMetrics(slug: string, week: number, log: (who: string, message: string) => Promise<unknown>) {

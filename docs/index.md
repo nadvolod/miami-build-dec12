@@ -1,7 +1,7 @@
 ---
-title: Main Street CMO
+title: Hire Barker
 ---
 
-# Main Street CMO
+# Hire Barker
 
-Approved content published by [Main Street CMO](https://github.com/nadvolod/miami-build-dec12).
+Approved content published by [Hire Barker](https://github.com/nadvolod/miami-build-dec12).

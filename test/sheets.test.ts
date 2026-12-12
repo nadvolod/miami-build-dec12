@@ -47,3 +47,9 @@ test("a Sheet is saved only when every tab was written", async () => {
   const { readFileSync } = await import("node:fs");
   assert.ok(!readFileSync(path.join(dir, "env"), "utf8").includes("must-not-reach-claude"));
 });
+
+test("reads only rows with a date and a count from the follower Sheet", async () => {
+  const { parseFollowers } = await import("../src/sheets.ts");
+  const text = "### Sheet Name: Sheet1\n```\nDate,Followers\n2026-12-05,8\n2026-11-28,7,\nlast week,900\n2026-12-05,about 12\n2999-01-01,5\n```";
+  assert.deepEqual(parseFollowers(text), [{ at: "2026-11-28", value: 7 }, { at: "2026-12-05", value: 8 }]);
+});

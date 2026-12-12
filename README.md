@@ -1,4 +1,4 @@
-# Main Street CMO
+# Hire Barker
 
 A marketing team for a small business, made of AI agents. Enter a website, and the team researches the market, writes a strategy, plans a week of actions, carries them out, reads the results, and plans a better week.
 

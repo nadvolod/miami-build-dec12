@@ -4,11 +4,12 @@ import { createSign } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { chmod, mkdir, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { readFollowers, sheetId } from "./sheets.ts";
 import { DATA_DIR } from "./store.ts";
 import { readTotals, type TotalsLog } from "./totals.ts";
 
 type GoogleKey = { client_email: string; private_key: string };
-export type Accounts = { stripeKey?: string; google?: GoogleKey; property?: string; signupEvent?: string; publish?: boolean; totals?: TotalsLog };
+export type Accounts = { stripeKey?: string; google?: GoogleKey; property?: string; signupEvent?: string; publish?: boolean; totals?: TotalsLog; followersSheet?: string };
 
 /** Two businesses can share a host, such as a page on a social network, so the whole address counts. */
 export function siteId(website: string) {
@@ -104,6 +105,11 @@ export async function connect(website: string, source: string, v: Record<string,
     const totals = { repo: v.key ?? "", workflow: v.property ?? "" };
     await readTotals(totals);
     await save(website, { totals });
+  } else if (source === "followers") {
+    const id = sheetId(v.key ?? "");
+    if (!id) throw new Error("Paste the full link of the Google Sheet with the follower counts");
+    await readFollowers(id);
+    await save(website, { followersSheet: id });
   } else if (source === "publishing") {
     if (!process.env.GITHUB_REPO) throw new Error("Add GITHUB_REPO to .env.local first. The README explains how.");
     await save(website, { publish: true });

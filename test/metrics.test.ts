@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { addFollowers, mrrAt, saveGrowth } from "../src/metrics.ts";
+import { addFollowers, mergeFollowers, mrrAt, saveGrowth } from "../src/metrics.ts";
 import { emptyCampaign } from "../src/store.ts";
 
 const at = (d: string) => Date.parse(d) / 1000;
@@ -38,4 +38,11 @@ test("a reviewed week keeps its own growth, and missing numbers stay empty", () 
   saveGrowth(c, 2);
   assert.deepEqual(c.Growth.filter((g) => g.metric === "visits").map((g) => [g.week, g.previous, g.value]), [[1, 100, 80], [2, 80, 120]]);
   assert.equal(c.Growth.find((g) => g.metric === "mrr")!.value, "");
+});
+
+test("counts from the Sheet never replace a newer one", () => {
+  const c = emptyCampaign();
+  addFollowers(c, "2026-12-12", 9, "You");
+  mergeFollowers(c, [{ at: "2026-12-10", value: 7 }, { at: "2026-12-19", value: 14 }]);
+  assert.deepEqual(c.Business.map((b) => [b.weekEnding, b.value, b.source]), [["2026-12-12", 9, "You"], ["2026-12-19", 14, "Meta Muse"]]);
 });
